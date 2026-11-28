@@ -1,11 +1,11 @@
 /* ═══════════════════════════════════════════════════════════
-   SENEXPORT — SERVICE WORKER v1
+   SENMARCHÉ — SERVICE WORKER v3
    - Cache les assets statiques pour mode offline
    - Network-first pour les données Supabase
    - Cache-first pour les fonts et images
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'senmarche-v2';
+const CACHE_NAME = 'senmarche-v3';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -94,11 +94,22 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  /* Pages HTML et assets locaux → Stale-while-revalidate */
-  if (request.destination === 'document' ||
-      request.destination === 'style' ||
-      request.destination === 'script' ||
-      request.destination === 'image') {
+  /* Pages, styles et scripts → Network-first : toujours la dernière version, cache en secours hors ligne */
+  if (request.destination === 'document' || request.destination === 'style' || request.destination === 'script') {
+    event.respondWith(
+      fetch(request).then(res => {
+        if (res && res.status === 200 && res.type === 'basic') {
+          const clone = res.clone();
+          caches.open(CACHE_NAME).then(cache => cache.put(request, clone));
+        }
+        return res;
+      }).catch(() => caches.match(request).then(cached => cached || caches.match('/404.html')))
+    );
+    return;
+  }
+
+  /* Images → Stale-while-revalidate */
+  if (request.destination === 'image') {
     event.respondWith(
       caches.match(request).then(cached => {
         const networkFetch = fetch(request).then(res => {
@@ -108,7 +119,6 @@ self.addEventListener('fetch', event => {
           }
           return res;
         }).catch(() => null);
-
         return cached || networkFetch;
       })
     );

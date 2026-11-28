@@ -47,38 +47,32 @@
 </style>
 </head>
 <body>
-<header id="header">
-  <div class="w nav">
-    <a href="index.html" class="logo">Sen<span class="dot">·</span>Export<em>France → Sénégal</em></a>
-    <div class="search"><input type="text" placeholder="Rechercher..."></div>
-    <nav class="nav-links"><a href="catalogue.html" class="nav-link">Catalogue</a></nav>
-    <div class="nav-actions">
-      <a href="favoris.html" class="icon-btn">♡<span class="count" data-wish-count></span></a>
-      <a href="panier.html" class="icon-btn">🛒<span class="count" data-cart-count></span></a>
-      <a href="compte.html" class="icon-btn">◎</a>
-      <button class="burger">≡</button>
-    </div>
+<nav class="nav" id="nav">
+  <a href="index.html" class="nav-logo">Sen<em>Marché</em></a>
+  <ul class="nav-links">
+    <li><a href="mode.html">Mode</a></li><li><a href="fille.html">Fille</a></li>
+    
+    <li><a href="maison.html">Maison</a></li>
+    <li><a href="collections.html">Collections</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="favoris.html" class="nav-icon" aria-label="Favoris"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
+    <a href="panier.html" class="nav-icon" aria-label="Panier"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg><span class="nav-badge" id="cart-badge"></span></a>
+    <a href="compte.html" class="nav-icon" aria-label="Compte"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></a>
   </div>
-</header>
-<aside class="mobile-backdrop" id="mobile-backdrop"></aside>
-<aside class="mobile-menu" id="mobile-menu">
-  <button class="close-btn">×</button>
-  <a href="catalogue.html">📦 Catalogue</a>
-  <a href="panier.html">🛒 Panier</a>
-  <a href="compte.html">◎ Compte</a>
-</aside>
+</nav>
 
 <main>
 <div class="auth-layout">
   <div class="auth-visual">
-    <div class="tag fire" style="margin-bottom:16px">★ Programme fidélité</div>
+    <div class="tag fire" style="margin-bottom:16px">★ Cagnotte &amp; parrainage</div>
     <h2>Rejoignez SenMarché, <em>gagnez à chaque achat</em>.</h2>
-    <p>Créez votre compte et commencez à cumuler des points fidélité. 1000 FCFA dépensés = 1 point. 1 point = 10 FCFA de réduction. Bonus +5 pts à chaque palier.</p>
+    <p>Créez votre compte : votre cagnotte se débloque dès 10 000 FCFA d’achats, puis 1 % de chaque commande vous revient en FCFA. Parrainez vos amis : 500 FCFA offerts.</p>
     <div class="perks-list">
       <div class="perks-item"><div class="perks-icon">🎁</div><div><strong>Carte fidélité numérique</strong><span>Numéro de carte attribué automatiquement</span></div></div>
-      <div class="perks-item"><div class="perks-icon">🏅</div><div><strong>5 niveaux de statut</strong><span>Bronze → Argent → Or → Platine → VIP (jusqu'à −20% permanent)</span></div></div>
-      <div class="perks-item"><div class="perks-icon">📜</div><div><strong>Historique complet</strong><span>Toutes vos commandes et points au même endroit</span></div></div>
-      <div class="perks-item"><div class="perks-icon">⚡</div><div><strong>Checkout express</strong><span>Coordonnées pré-remplies à chaque achat</span></div></div>
+      <div class="perks-item"><div class="perks-icon">💰</div><div><strong>Cagnotte en FCFA</strong><span>Dès 10 000 F d’achats : 1 % (1,5 % et 1 000 F de bonus dès 50 000 F)</span></div></div>
+      <div class="perks-item"><div class="perks-icon">🤝</div><div><strong>Parrainage</strong><span>500 F quand un ami récupère sa première commande</span></div></div>
+      <div class="perks-item"><div class="perks-icon">📦</div><div><strong>Suivi détaillé</strong><span>Chaque étape de vos commandes, coordonnées pré-remplies à chaque achat</span></div></div>
     </div>
   </div>
 
@@ -218,17 +212,14 @@
 </div>
 </main>
 
-<footer>
-  <div class="w foot-grid">
-    <div class="foot-brand">
-      <a href="index.html" class="logo">Sen<span class="dot">·</span>Export<em>France → Sénégal</em></a>
-      <p>Boutique en ligne France → Sénégal.</p>
-    </div>
-    <div class="foot-col"><h4>Acheter</h4><ul><li><a href="catalogue.html">Catalogue</a></li></ul></div>
-    <div class="foot-col"><h4>Compte</h4><ul><li><a href="compte.html">Dashboard</a></li></ul></div>
-    <div class="foot-col foot-contact"><h4>Contact</h4><div class="contact-item"><div class="contact-icon">💬</div><div class="contact-info"><strong>WhatsApp</strong><span><a href="https://wa.me/221778038874">+221 77 803 88 74</a></span></div></div></div>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand"><div>Sen<em style="color:inherit;opacity:.75;font-style:italic">Marché</em></div><p>Mode, seconde main et maison. Paiement à la récupération.</p></div>
+    <nav class="footer-col"><h4>Univers</h4><ul><li><a href="mode.html">Mode</a></li><li><a href="fille.html">Fille</a></li><li><a href="maison.html">Maison</a></li><li><a href="collections.html">Collections</a></li></ul></nav>
+    <nav class="footer-col"><h4>Compte</h4><ul><li><a href="compte.html">Mon compte</a></li><li><a href="panier.html">Panier</a></li><li><a href="favoris.html">Favoris</a></li></ul></nav>
+    <nav class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/221778038874" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="cgv.html">CGV</a></li></ul></nav>
   </div>
-  <div class="w foot-bottom"><div>© 2026 SenMarché</div><div class="pay"><span>Wave</span><span>Orange Money</span><span>Espèces</span></div></div>
+  <div class="footer-bottom"><p>© 2026 SenMarché</p><a href="cgv.html">Conditions générales</a></div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
