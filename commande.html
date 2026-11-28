@@ -347,6 +347,7 @@ if (!cmdId){
 })();
 
 function render(cmd){
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   const items = Array.isArray(cmd.articles_json) ? cmd.articles_json : [];
   const isLivraison = cmd.mode_livraison === 'livraison';
   const isAnnulee = cmd.statut === 'annulee';
@@ -529,7 +530,6 @@ function render(cmd){
       <div class="art-price">${SE.fprix((it.prix||0) * (it.qte||1))}</div>
     </div>`).join('');
   
-  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   const waTo = txt => 'https://wa.me/221778038874?text=' + encodeURIComponent(txt);
   const fmtD = d => new Date(d).toLocaleString('fr-FR', {day:'2-digit', month:'short', hour:'2-digit', minute:'2-digit'});
   const frais = Number(cmd.frais_livraison) || 0;
@@ -754,7 +754,7 @@ function showInvoice(cmd, items) {
   const date = cmd.created_at ? new Date(cmd.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}) : '—';
   const rows = (items||[]).map(it => `
     <tr>
-      <td style="padding:.6rem 0;border-bottom:1px solid #e5e0d8">${it.nom||'—'}</td>
+      <td style="padding:.6rem 0;border-bottom:1px solid #e5e0d8">${String(it.nom||'—').replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]))}</td>
       <td style="padding:.6rem 0;border-bottom:1px solid #e5e0d8;text-align:center">${it.qte||1}</td>
       <td style="padding:.6rem 0;border-bottom:1px solid #e5e0d8;text-align:right">${SE.fprix(it.prix||0)}</td>
       <td style="padding:.6rem 0;border-bottom:1px solid #e5e0d8;text-align:right">${SE.fprix((it.prix||0)*(it.qte||1))}</td>
@@ -768,7 +768,7 @@ function showInvoice(cmd, items) {
       <button id="invoice-close" style="position:absolute;top:1rem;right:1rem;background:none;border:none;font-size:1.4rem;cursor:pointer;color:#888">×</button>
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
         <div>
-          <div style="font-size:1.4rem;font-weight:700">Sen·Export <span style="font-style:italic;color:#B8941E">Boutique</span></div>
+          <div style="font-size:1.4rem;font-weight:700">Sen·Marché <span style="font-style:italic;color:#B8941E">Boutique</span></div>
           <div style="font-size:.78rem;color:#666;margin-top:.3rem">Thiès, Sénégal · +221 77 803 88 74</div>
         </div>
         <div style="text-align:right">
@@ -789,7 +789,7 @@ function showInvoice(cmd, items) {
       <div style="display:flex;justify-content:flex-end;margin-bottom:2rem">
         <div style="width:220px">
           <div style="display:flex;justify-content:space-between;font-size:1.1rem;font-weight:700;padding-top:.5rem;border-top:2px solid #1a1a1a">
-            <span>Total</span><span>${SE.fprix(cmd.total_ttc||0)}</span>
+            <span>Total</span><span>${SE.fprix(Number(cmd.sous_total) ? Math.max(0,(cmd.sous_total||0)-(cmd.remise_fidelite||0))+(Number(cmd.frais_livraison)||0) : (cmd.total_ttc||0))}</span>
           </div>
         </div>
       </div>

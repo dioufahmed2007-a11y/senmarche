@@ -738,7 +738,33 @@
 }
 
 </style>
-<style>.bt-lbl,.tracker-lbl{font-size:.62rem;line-height:1.2}</style>
+<style>
+/* Carte SenMarché — style portefeuille */
+.wc{background:linear-gradient(160deg,#27211b 0%,#14110e 100%);color:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
+.wc[data-tier="bronze"]{background:linear-gradient(160deg,#9a6540 0%,#4a2b16 100%)}
+.wc[data-tier="argent"]{background:linear-gradient(160deg,#9a9a9a 0%,#3d3d3d 100%)}
+.wc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+.wc-brand{font-weight:700;letter-spacing:.02em}
+.wc-tier{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
+.wc-lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.wc-amt{font-size:1.9rem;font-weight:700;line-height:1.1;margin:2px 0 14px}
+.wc-qrbtn{display:block;width:100%;background:#fff;border:0;border-radius:14px;padding:12px;cursor:pointer;color:#111}
+.wc-qr svg{display:block;width:100%;height:auto;max-width:190px;margin:0 auto}
+.wc-qrbtn span{display:block;text-align:center;font-size:.72rem;color:#555;margin-top:8px;font-weight:600}
+.wc-foot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:.72rem;letter-spacing:.06em;opacity:.85}
+.wc-sheet{position:fixed;inset:0;z-index:10000;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
+.wc-sheet[hidden]{display:none}
+.wc-x{position:absolute;top:12px;right:16px;font-size:2.2rem;line-height:1;border:0;background:none;color:#111;cursor:pointer;padding:6px 10px}
+.wc-sheet-in{width:100%;max-width:420px;text-align:center}
+.wc-sheet-brand{font-weight:700;font-size:1.1rem;letter-spacing:.04em;margin-bottom:4px}
+.wc-sheet-name{font-size:1.2rem;font-weight:700;margin-bottom:18px;letter-spacing:.03em}
+.wc-qr-big svg{display:block;width:min(84vw,380px);height:auto;margin:0 auto}
+.wc-sheet-num{font-family:ui-monospace,Menlo,monospace;font-size:1rem;letter-spacing:.16em;margin:16px 0 10px}
+.wc-sheet-row{display:flex;justify-content:center;gap:36px;margin:8px 0 14px}
+.wc-sheet-row small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#777}
+.wc-sheet-row strong{font-size:1.05rem}
+.wc-sheet-hint{font-size:.78rem;color:#666;max-width:300px;margin:0 auto}
+</style>
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -820,52 +846,16 @@ setTimeout(() => {
       <div class="email" id="side-email">—</div>
     </div>
 
-    <!-- Carte fidélité — flip 3D recto/verso -->
-    <div class="loyalty-card-wrap" id="card-wrap">
-      <div class="loyalty-card-flipper" id="loyalty-card-flipper">
-
-        <!-- RECTO -->
-        <div class="loyalty-card-face-3d front" id="loyalty-card">
-          <div class="card-shine" id="card-shine"></div>
-          <div class="card-top">
-            <div class="card-brand">SenMarché<small>Carte Fidélité</small></div>
-            <div class="card-tier-badge" id="card-tier">Bronze</div>
-          </div>
-          <div class="card-chip"><div></div><div></div><div></div><div></div></div>
-          <div class="card-number" id="card-number">SE-CARTE-00000</div>
-          <div class="card-bottom">
-            <div class="card-info-block">
-              <div class="lbl">Titulaire</div>
-              <div class="val accent" id="card-name">—</div>
-            </div>
-            <div class="card-info-block" style="text-align:right">
-              <div class="lbl">Cagnotte</div>
-              <div class="val accent" id="card-points">0 F</div>
-            </div>
-          </div>
-          <div class="card-flip-hint">↺ Retourner</div>
-          <div class="card-contactless">
-            <svg viewBox="0 0 24 24"><path d="M8.5 8.5C9.4 9.4 10 10.6 10 12s-.6 2.6-1.5 3.5"/><path d="M11.5 5.5C13.7 7.7 15 10.7 15 14s-1.3 6.3-3.5 8.5"/><path d="M14.5 2.5C18 6 20 11 20 16s-2 10-5.5 13.5"/></svg>
-          </div>
-        </div>
-
-        <!-- VERSO -->
-        <div class="loyalty-card-face-3d back" id="card-back">
-          <div class="card-back-top">
-            <span class="card-back-brand-small">SenMarché <em>Boutique</em></span>
-            <div class="card-tier-badge" id="card-tier-back">Bronze</div>
-          </div>
-          <div class="card-qr-center">
-            <div class="card-qr-frame">
-              <img id="card-qr-img" alt="QR code" style="width:100%;height:100%;display:block"/>
-            </div>
-            <p class="card-qr-label">Présentez au dépôt pour identifier votre compte</p>
-          </div>
-          <div class="card-back-num" id="card-back-number">SE-CARTE-00000</div>
-          <div class="card-flip-hint">↺ Retourner</div>
-        </div>
-
-      </div>
+    <!-- Carte SenMarché (style portefeuille) : QR scannable, plein écran au toucher -->
+    <div class="wc" id="wc" data-tier="membre">
+      <div class="wc-top"><span class="wc-brand">SenMarché</span><span class="wc-tier" id="wc-tier">Membre</span></div>
+      <div class="wc-lbl">Cagnotte</div>
+      <div class="wc-amt" id="wc-amt">0 F</div>
+      <button type="button" class="wc-qrbtn" id="wc-open" aria-label="Afficher ma carte en grand">
+        <div class="wc-qr" id="wc-qr"></div>
+        <span>Toucher pour agrandir</span>
+      </button>
+      <div class="wc-foot"><span id="wc-name">—</span><span id="wc-num"></span></div>
     </div>
 
     <hr style="border:none;border-top:1px solid rgba(212,175,55,.1);margin:18px 0">
@@ -964,7 +954,7 @@ setTimeout(() => {
     <!-- Section Parrainage -->
     <section class="acc-card" id="sec-parrainage" style="display:none">
       <h2>🤝 Parrainage</h2>
-      <p class="sub">Parrainez vos amis : vous gagnez <strong>500 F</strong> quand un ami récupère une commande de plus de 3 000 F (5 amis maximum).</p>
+      <p class="sub">Parrainez vos amis : vous gagnez <strong>500 F</strong> quand un ami récupère une commande de plus de 3 000 F (5 amis maximum, 7 dès le palier Argent).</p>
       <div class="stats-grid">
         <div class="stat"><div class="stat-v" id="pa-att">0</div><div class="stat-l">Amis inscrits</div></div>
         <div class="stat"><div class="stat-v" id="pa-ok">0</div><div class="stat-l">Parrainages validés</div></div>
@@ -1040,96 +1030,69 @@ setTimeout(() => {
           </div>
           <input type="checkbox" id="pref-appel" checked style="width:20px;height:20px;accent-color:var(--or);flex-shrink:0">
         </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--or-line);border-radius:6px;cursor:pointer;gap:1rem">
+          <div>
+            <p style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:3px">Ma cagnotte et mes gains</p>
+            <p style="font-size:.75rem;color:var(--stone)">Être prévenu quand ma cagnotte est créditée, quand j’atteins un palier ou quand un parrainage est validé</p>
+          </div>
+          <input type="checkbox" id="pref-cagnotte" checked style="width:20px;height:20px;accent-color:var(--or);flex-shrink:0">
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--or-line);border-radius:6px;cursor:pointer;gap:1rem">
+          <div>
+            <p style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:3px">Offres de lancement et événements</p>
+            <p style="font-size:.75rem;color:var(--stone)">Recevoir de temps en temps les offres limitées, comme celles du lancement</p>
+          </div>
+          <input type="checkbox" id="pref-offres" checked style="width:20px;height:20px;accent-color:var(--or);flex-shrink:0">
+        </label>
       </div>
+
+      <div class="divider" style="margin:28px 0"></div>
+
+      <h3 style="font-family:var(--ff-d);font-weight:400;font-size:1.1rem;margin-bottom:4px;color:var(--ink)">Comment vous contacter</h3>
+      <p style="font-size:.82rem;color:var(--stone);margin-bottom:16px">Pour que nous vous joignions comme vous préférez, à propos de vos commandes.</p>
+      <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-bottom:8px">
+        <div style="flex:1;min-width:200px"><label style="font-size:.75rem;color:var(--stone);display:block;margin-bottom:4px">Moyen préféré</label>
+          <select class="input" id="pref-canal"><option value="whatsapp">WhatsApp</option><option value="appel">Appel téléphonique</option><option value="sms">SMS</option></select></div>
+        <div style="flex:1;min-width:200px"><label style="font-size:.75rem;color:var(--stone);display:block;margin-bottom:4px">Meilleur moment</label>
+          <select class="input" id="pref-creneau"><option value="indifferent">Peu importe</option><option value="matin">Le matin</option><option value="apres-midi">L’après-midi</option><option value="soir">Le soir</option></select></div>
+      </div>
+      <p style="font-size:.72rem;color:var(--stone);margin:0 0 4px">N’oubliez pas de cliquer sur « Enregistrer » en haut de cette page.</p>
 
       <div class="divider" style="margin:28px 0"></div>
 
       <h3 style="font-family:var(--ff-d);font-weight:400;font-size:1.1rem;margin-bottom:4px;color:var(--ink)">Apparence</h3>
       <p style="font-size:.82rem;color:var(--stone);margin-bottom:16px">Personnalisez l'affichage du site.</p>
       <div id="se-theme-widget"></div>
+      <div class="divider" style="margin:28px 0"></div>
+      <h3 style="font-family:var(--ff-d);font-weight:400;font-size:1.1rem;margin-bottom:4px;color:var(--ink)">Mes données</h3>
+      <p style="font-size:.82rem;color:var(--stone);margin-bottom:12px">Vous pouvez demander la suppression de votre compte et de vos données à tout moment.</p>
+      <a id="btn-del" target="_blank" rel="noopener" style="display:inline-block;font-size:.82rem;color:var(--red);text-decoration:underline;cursor:pointer">Demander la suppression de mon compte</a>
+
     </section>
   </div>
 </div>
 </div>
 
-<!-- ════════ MODALE CARTE FIDÉLITÉ PLEIN ÉCRAN ════════ -->
-<div class="lc-modal" id="lc-modal" onclick="closeLoyaltyModal(event)">
-  <button class="lc-close" onclick="closeLoyaltyModal()" aria-label="Fermer">×</button>
-  
-  <div class="lc-modal-inner">
-    <!-- Carte simple moderne (style Wave) - sans QR, sans flip -->
-    <div class="lc-card-modern" id="lc-card-big">
-      <!-- Pattern décoratif -->
-      <div class="lc-pattern"></div>
-      
-      <!-- Top : marque + tier -->
-      <div class="lc-card-top">
-        <div class="lc-brand-block">
-          <div class="lc-brand">SenMarché</div>
-          <div class="lc-sub">Carte Fidélité</div>
-        </div>
-        <div class="lc-tier-pill" id="lc-tier-pill">BRONZE</div>
-      </div>
-      
-      <!-- Centre : SOLDE CAGNOTTE en gros -->
-      <div class="lc-points-block">
-        <div class="lc-pts-label">Cagnotte disponible</div>
-        <div class="lc-pts-big" id="lc-pts">0 F</div>
-        <div class="lc-pts-value" id="lc-pts-value">Utilisable au site ou au dépôt</div>
-      </div>
-      
-      <!-- Bottom : titulaire + numéro -->
-      <div class="lc-card-bottom">
-        <div class="lc-card-bottom-info" style="flex:1">
-          <div>
-            <div class="lc-lbl">TITULAIRE</div>
-            <div class="lc-name" id="lc-name">—</div>
-          </div>
-        </div>
-        <div style="text-align:right">
-          <div class="lc-lbl">N° MEMBRE</div>
-          <div class="lc-num" id="lc-num">SE-•••••</div>
-        </div>
-      </div>
-    </div>
-    
-    <!-- Infos en dessous (pas dans la carte) -->
-    <div class="lc-info-grid">
-      <div class="lc-info-cell">
-        <div class="lc-info-lbl">Membre depuis</div>
-        <div class="lc-info-val" id="lc-back-since">—</div>
-      </div>
-      <div class="lc-info-cell">
-        <div class="lc-info-lbl">Achats</div>
-        <div class="lc-info-val" id="lc-back-nb">0</div>
-      </div>
-      <div class="lc-info-cell">
-        <div class="lc-info-lbl">Total dépensé</div>
-        <div class="lc-info-val" id="lc-back-spent">0 F</div>
-      </div>
-    </div>
-    
-    <!-- QR code scannable -->
-    <div class="lc-qr-section">
-      <div class="lc-qr-box">
-        <img id="lc-qr-img" alt="QR code carte fidélité" />
-      </div>
-      <div class="lc-qr-info">
-        <div class="lc-qr-title">📱 Présentez ce QR au vendeur</div>
-        <div class="lc-qr-sub">Pour identifier votre compte rapidement</div>
-      </div>
-    </div>
-    
-    <p class="lc-hint">💡 Ou indiquez votre numéro de membre</p>
+<!-- ════════ CARTE EN GRAND (plein écran, à faire scanner) ════════ -->
+<div class="wc-sheet" id="wc-sheet" role="dialog" aria-modal="true" aria-label="Ma carte SenMarché" hidden>
+  <button type="button" class="wc-x" id="wc-close" aria-label="Fermer">×</button>
+  <div class="wc-sheet-in">
+    <div class="wc-sheet-brand">SenMarché</div>
+    <div class="wc-sheet-name" id="wcs-name">—</div>
+    <div class="wc-qr-big" id="wcs-qr"></div>
+    <div class="wc-sheet-num" id="wcs-num"></div>
+    <div class="wc-sheet-row"><div><small>Palier</small><strong id="wcs-tier">Membre</strong></div><div><small>Cagnotte</small><strong id="wcs-amt">0 F</strong></div></div>
+    <p class="wc-sheet-hint">Présentez ce code au dépôt. L’écran reste allumé tant que la carte est ouverte.</p>
   </div>
 </div>
+
 
 </main>
 
 <footer class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <div style="font-family:var(--ff-d);font-size:1.4rem;font-weight:500;margin-bottom:.9rem">Sen·Export <em style="color:var(--or);font-style:italic;font-weight:300">Boutique</em></div>
+      <div style="font-family:var(--ff-d);font-size:1.4rem;font-weight:500;margin-bottom:.9rem">Sen·Marché <em style="color:var(--or);font-style:italic;font-weight:300">Boutique</em></div>
       <p style="font-size:.84rem;color:var(--stone);line-height:1.65;max-width:240px;margin-bottom:1.25rem">Produits français importés. Dépôt à Thiès, Sénégal.</p>
       <div class="pay-tags"><span class="pay-tag">Wave</span><span class="pay-tag">Orange Money</span><span class="pay-tag">Espèces</span></div>
     </div>
@@ -1146,6 +1109,7 @@ setTimeout(() => {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="qrcode-generator.js"></script>
 <script src="app.js"></script>
 <script src="animations.js" defer></script>
 <script>
@@ -1181,39 +1145,36 @@ function formatCardNumber(num){
   return num;
 }
 
-/* Génération QR : différée pour ne PAS bloquer la page principale */
-function generateCardQR(clientId, numCarte){
-  // Le QR n'est pas affiché sur la carte mini, juste dans la modale
-  // (voir fillModalQR ci-dessous)
+/* ═══ Carte SenMarché (style portefeuille) : QR généré dans le navigateur, plein écran au toucher ═══ */
+function qrSvg(text){
+  try { const q = qrcode(0, 'M'); q.addData(text); q.make(); return q.createSvgTag({ cellSize: 4, margin: 0, scalable: true }); }
+  catch (e) { return ''; }
 }
-
-/* QR de la grande modale — utilise un service externe avec timeout court */
-function fillModalQR(c){
-  const qrImg = document.getElementById('lc-qr-img');
-  if (!qrImg) return;
-  if (!c || (!c.id && !c.numero_carte)) {
-    qrImg.style.display = 'none';
-    return;
+function carteNumero(n){ const m = String(n || '').match(/(\d+)$/); return m ? 'N° ' + m[1].padStart(5, '0') : (n || ''); }
+let _wl = null;
+async function wcLockOn(){ try { if ('wakeLock' in navigator) _wl = await navigator.wakeLock.request('screen'); } catch (e) {} }
+function wcLockOff(){ try { if (_wl) _wl.release(); } catch (e) {} _wl = null; }
+function wcOpen(){ const s = document.getElementById('wc-sheet'); if (!s) return; s.hidden = false; document.body.style.overflow = 'hidden'; wcLockOn(); }
+function wcClose(){ const s = document.getElementById('wc-sheet'); if (!s) return; s.hidden = true; document.body.style.overflow = ''; wcLockOff(); }
+function renderCarteNom(nom){ ['wc-name', 'wcs-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = (nom || '—').toUpperCase(); }); }
+function renderCarte(c, nom, tier, solde){
+  const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+  const wc = document.getElementById('wc'); if (wc) wc.dataset.tier = tier.name.toLowerCase();
+  set('wc-tier', tier.name); set('wcs-tier', tier.name);
+  set('wc-amt', SE.fprix(solde)); set('wcs-amt', SE.fprix(solde));
+  renderCarteNom(nom);
+  const num = carteNumero(c && c.numero_carte); set('wc-num', num); set('wcs-num', num);
+  /* Même contenu qu'avant : le lecteur du dépôt reconnaît toujours le QR */
+  const payload = JSON.stringify({ type: 'senexport_card', id: (c && c.id) || '', n: (c && c.numero_carte) || '', v: 1 });
+  const svg = (c && (c.id || c.numero_carte)) ? qrSvg(payload) : '';
+  ['wc-qr', 'wcs-qr'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = svg || '<p style="font-size:.8rem;color:#777;margin:0;text-align:center">Carte indisponible</p>'; });
+  const open = document.getElementById('wc-open'); if (open) open.onclick = wcOpen;
+  const x = document.getElementById('wc-close'); if (x) x.onclick = wcClose;
+  if (!window._wcBound) {
+    window._wcBound = true;
+    document.addEventListener('keydown', e => { if (e.key === 'Escape') wcClose(); });
+    if (new URLSearchParams(location.search).get('carte') === '1') wcOpen();
   }
-  const data = JSON.stringify({
-    type: 'senexport_card',
-    id: c.id || '',
-    n: c.numero_carte || '',
-    v: 1
-  });
-  // On tente 2 services QR en parallèle, on garde le plus rapide
-  const encoded = encodeURIComponent(data);
-  const services = [
-    `https://api.qrserver.com/v1/create-qr-code/?size=260x260&margin=10&format=png&data=${encoded}`,
-    `https://quickchart.io/qr?text=${encoded}&size=260`,
-  ];
-  qrImg.src = services[0];
-  qrImg.onerror = () => {
-    // Si le premier échoue, essaie le second
-    if (qrImg.src !== services[1]) qrImg.src = services[1];
-    else qrImg.style.display = 'none';
-  };
-  qrImg.style.display = 'block';
 }
 
 (async () => {
@@ -1278,66 +1239,11 @@ function fillModalQR(c){
   const solde = c?.cagnotte_solde || 0;
   const totalDepense = c?.total_depense || 0;
   const tier = getTier(totalDepense);
-  const cardEl    = document.getElementById('loyalty-card');
-  const cardBack  = document.getElementById('card-back');
-  const flipper   = document.getElementById('loyalty-card-flipper');
-  const tierClass = tier.class; // e.g. 'tier-bronze'
-
-  // Applique le gradient de tier sur le recto ET le verso
-  if (cardEl) {
-    TIERS.forEach(t => cardEl.classList.remove(t.class));
-    cardEl.classList.add(tierClass);
-  }
-  if (cardBack) {
-    TIERS.forEach(t => cardBack.classList.remove(t.class));
-    cardBack.classList.add(tierClass);
-  }
-
-  document.getElementById('card-tier').textContent = tier.name;
-  document.getElementById('card-number').textContent = formatCardNumber(c?.numero_carte);
-  document.getElementById('card-name').textContent = (nom || '—').toUpperCase();
-  document.getElementById('card-points').textContent = SE.fprix(solde);
-
-  // Synchronise aussi le badge palier au verso
-  const tierBack = document.getElementById('card-tier-back');
-  if (tierBack) tierBack.textContent = tier.name;
-  const numBack = document.getElementById('card-back-number');
-  if (numBack) numBack.textContent = formatCardNumber(c?.numero_carte);
+  renderCarte(c, nom, tier, solde);
 
   /* Date d'inscription */
   const sinceDate = c?.created_at ? new Date(c.created_at) : (u.created_at ? new Date(u.created_at) : new Date());
 
-  /* QR code au verso */
-  if (c?.id || c?.numero_carte) {
-    generateCardQR(c?.id || '', c?.numero_carte || '');
-  }
-
-  /* Clic → flip 3D recto/verso (+ vibration sur mobile) */
-  if (flipper) {
-    flipper.addEventListener('click', () => {
-      if (navigator.vibrate) navigator.vibrate(8);
-      flipper.classList.toggle('flipped');
-    });
-  }
-
-  /* ── Reflet doré — desktop souris — désactivé sur le flipper (conflits 3D) ── */
-  if (window.matchMedia('(hover: hover)').matches && !flipper) {
-    const shine = document.getElementById('card-shine');
-    const wrap = cardEl?.closest('.loyalty-card-wrap') || cardEl;
-    if (cardEl) {
-      cardEl.addEventListener('mousemove', (e) => {
-        const r = cardEl.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top)  / r.height;
-        if (shine) {
-          shine.style.background = `radial-gradient(circle at ${(x*100).toFixed(0)}% ${(y*100).toFixed(0)}%, rgba(255,255,255,.28) 0%, rgba(255,215,0,.15) 28%, transparent 60%)`;
-          shine.style.opacity = '1';
-        }
-      });
-      cardEl.addEventListener('mouseleave', () => { if (shine) shine.style.opacity = '0'; });
-    }
-  }
-  
   /* ─── Stats fidélité ─── */
   document.getElementById('s-points').textContent = SE.fprix(solde);
   document.getElementById('s-nb').textContent = c?.nb_achats || 0;
@@ -1378,6 +1284,11 @@ function fillModalQR(c){
     setCheck('pref-arrivages', 'notif_produits');
     setCheck('pref-commandes', 'notif_commandes');
     setCheck('pref-appel',     'notif_appel');
+    setCheck('pref-cagnotte',  'notif_cagnotte');
+    setCheck('pref-offres',    'notif_offres');
+    const sCan = document.getElementById('pref-canal'); if (sCan) sCan.value = prefs.canal_contact || 'whatsapp';
+    const sCre = document.getElementById('pref-creneau'); if (sCre) sCre.value = prefs.creneau_contact || 'indifferent';
+    const del = document.getElementById('btn-del'); if (del) del.href = 'https://wa.me/221778038874?text=' + encodeURIComponent('Bonjour, je souhaite supprimer mon compte SenMarché (' + (c.email || u.email || '') + ').');
   } else {
     document.getElementById('p-email').value = u.email || '';
     document.getElementById('p-nom').value = u.user_metadata?.full_name || '';
@@ -1573,7 +1484,8 @@ async function renderParrainage(c){
     const { data } = await SE.sb.from('parrainages').select('statut,montant').eq('parrain_id', SE.Auth.currentUser.id);
     const rows = data || [], ok = rows.filter(r => r.statut === 'credite');
     document.getElementById('pa-att').textContent = rows.length;
-    document.getElementById('pa-ok').textContent = ok.length;
+    const cap = ((c && c.total_depense) || 0) >= 50000 ? 7 : 5;
+    document.getElementById('pa-ok').textContent = ok.length + ' / ' + cap;
     document.getElementById('pa-gain').textContent = SE.fprix(ok.reduce((s, r) => s + (r.montant || 0), 0));
   } catch (e) {}
 }
@@ -1599,6 +1511,10 @@ document.getElementById('btn-save').addEventListener('click', async () => {
     notif_produits:   document.getElementById('pref-arrivages')?.checked ?? true,
     notif_commandes:  document.getElementById('pref-commandes')?.checked ?? true,
     notif_appel:      document.getElementById('pref-appel')?.checked ?? true,
+    notif_cagnotte:   document.getElementById('pref-cagnotte')?.checked ?? true,
+    notif_offres:     document.getElementById('pref-offres')?.checked ?? true,
+    canal_contact:    document.getElementById('pref-canal')?.value || 'whatsapp',
+    creneau_contact:  document.getElementById('pref-creneau')?.value || 'indifferent',
   };
 
   const updates = {
@@ -1613,7 +1529,7 @@ document.getElementById('btn-save').addEventListener('click', async () => {
     SE.toast('Préférences enregistrées ✓');
     SE.Auth.currentClient = { ...(SE.Auth.currentClient||{}), ...updates };
     document.getElementById('side-nom').textContent = updates.nom_complet;
-    document.getElementById('card-name').textContent = updates.nom_complet.toUpperCase();
+    renderCarteNom(updates.nom_complet);
   } catch (err){
     SE.toast('Erreur : ' + err.message, false);
   }
@@ -1628,83 +1544,6 @@ document.getElementById('btn-logout').addEventListener('click', async e => {
   setTimeout(() => location.href = 'index.html', 500);
 });
 
-/* ════════ MODALE CARTE FIDÉLITÉ ════════ */
-function openLoyaltyModal(tier, c, nom, sinceDate){
-  const modal = document.getElementById('lc-modal');
-  const cardBig = document.getElementById('lc-card-big');
-  
-  // Apply tier class to the card
-  TIERS.forEach(t => cardBig.classList.remove(t.class));
-  cardBig.classList.add(tier.class);
-  
-  // Fill data
-  document.getElementById('lc-tier-pill').textContent = tier.name.toUpperCase();
-  document.getElementById('lc-name').textContent = (nom || '—').toUpperCase();
-  document.getElementById('lc-num').textContent = c?.numero_carte || 'SE-•••••';
-  
-  // Cagnotte : grand affichage
-  const solde = c?.cagnotte_solde || 0;
-  document.getElementById('lc-pts').textContent = SE.fprix(solde);
-  document.getElementById('lc-pts-value').textContent = 'Utilisable au site ou au dépôt';
-  
-  // Infos en dessous
-  const dateStr = sinceDate.toLocaleDateString('fr-FR', {month:'long', year:'numeric'});
-  document.getElementById('lc-back-since').textContent = dateStr;
-  document.getElementById('lc-back-nb').textContent = c?.nb_achats || 0;
-  const totalSpent = c?.total_depense || 0;
-  document.getElementById('lc-back-spent').textContent = SE.fnum(totalSpent) + ' F';
-  
-  // Show modal
-  modal.classList.add('open');
-  document.body.style.overflow = 'hidden';
-
-  // ── Tilt 3D + reflet sur la grande carte (desktop) ──
-  if (window.matchMedia('(hover: hover)').matches) {
-    setTimeout(() => {
-      const bigCard = document.getElementById('lc-card-big');
-      if (!bigCard) return;
-
-      bigCard.addEventListener('mousemove', function(e) {
-        const r = bigCard.getBoundingClientRect();
-        const x = (e.clientX - r.left) / r.width;
-        const y = (e.clientY - r.top) / r.height;
-        const dx = x - .5, dy = y - .5;
-        bigCard.style.transform = `perspective(900px) rotateX(${(-dy*12).toFixed(1)}deg) rotateY(${(dx*12).toFixed(1)}deg) scale(1.02)`;
-        bigCard.style.transition = 'transform .08s ease';
-        bigCard.style.boxShadow = `
-          ${-dx*20}px ${-dy*20}px 60px -15px rgba(0,0,0,.7),
-          0 40px 80px -20px rgba(0,0,0,.6),
-          inset 0 1px 0 rgba(255,255,255,.25)
-        `;
-      });
-
-      bigCard.addEventListener('mouseleave', function() {
-        bigCard.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) scale(1)';
-        bigCard.style.transition = 'transform .5s cubic-bezier(.16,1,.3,1), box-shadow .5s';
-        bigCard.style.boxShadow = '';
-      });
-    }, 100);
-  }
-
-  // Générer le QR de la modale (lib locale, offline)
-  fillModalQR(c);
-}
-
-function closeLoyaltyModal(event){
-  // Si event existe, ne fermer que si click sur le fond ou bouton X
-  if (event && event.target.closest('.lc-card-modern')) return;
-  
-  const modal = document.getElementById('lc-modal');
-  modal.classList.remove('open');
-  document.body.style.overflow = '';
-}
-
-/* Fermer avec Échap */
-document.addEventListener('keydown', (e) => {
-  if (e.key === 'Escape'){
-    closeLoyaltyModal();
-  }
-});
 
 </script>
 <script>if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(()=>{}));</script>

@@ -1,15 +1,37 @@
 {
-  "name": "SenExport Boutique — Le monde dans votre panier",
-  "short_name": "SenExport",
-  "description": "Les meilleurs produits sélectionnés pour vous. Paiement à la récupération.",
+  "name": "SenMarché — Mode, seconde main et maison",
+  "short_name": "SenMarché",
+  "description": "Mode, seconde main et maison à Thiès. Paiement à la récupération.",
   "start_url": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#08090E",
-  "theme_color": "#D4AF37",
+  "background_color": "#FAF6F0",
+  "theme_color": "#FAF6F0",
   "lang": "fr",
   "icons": [
-    { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+    {
+      "src": "logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ma carte",
+      "short_name": "Ma carte",
+      "url": "/compte.html?carte=1"
+    },
+    {
+      "name": "Catalogue",
+      "short_name": "Catalogue",
+      "url": "/catalogue.html"
+    }
   ]
 }
