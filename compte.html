@@ -739,19 +739,24 @@
 
 </style>
 <style>
-/* Carte SenMarché — style portefeuille */
-.wc{background:linear-gradient(160deg,#27211b 0%,#14110e 100%);color:#fff;border-radius:20px;padding:18px;box-shadow:0 10px 30px -12px rgba(0,0,0,.45)}
-.wc[data-tier="bronze"]{background:linear-gradient(160deg,#9a6540 0%,#4a2b16 100%)}
-.wc[data-tier="argent"]{background:linear-gradient(160deg,#9a9a9a 0%,#3d3d3d 100%)}
-.wc-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.wc-brand{font-weight:700;letter-spacing:.02em}
-.wc-tier{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border:1px solid rgba(255,255,255,.35);border-radius:999px}
-.wc-lbl{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
-.wc-amt{font-size:1.9rem;font-weight:700;line-height:1.1;margin:2px 0 14px}
-.wc-qrbtn{display:block;width:100%;background:#fff;border:0;border-radius:14px;padding:12px;cursor:pointer;color:#111}
-.wc-qr svg{display:block;width:100%;height:auto;max-width:190px;margin:0 auto}
-.wc-qrbtn span{display:block;text-align:center;font-size:.72rem;color:#555;margin-top:8px;font-weight:600}
-.wc-foot{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:.72rem;letter-spacing:.06em;opacity:.85}
+/* Carte SenMarché — carte normale, le QR s'ouvre au toucher */
+.wc{--wc-bg:#A3193F;--wc-fg:#FFF4EA;--wc-sub:rgba(255,244,234,.78);--wc-pill:rgba(255,244,234,.6);position:relative;aspect-ratio:85.6/54;min-height:172px;background:var(--wc-bg);color:var(--wc-fg);border-radius:18px;padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;overflow:hidden;box-shadow:0 14px 30px -16px rgba(0,0,0,.55);transition:transform .15s ease}
+.wc:hover{transform:translateY(-2px)}.wc:active{transform:scale(.985)}.wc:focus-visible{outline:2px solid var(--or,#d4af37);outline-offset:3px}
+.wc::after{content:"";position:absolute;right:-46px;top:-46px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.wc[data-style="creme"]{--wc-bg:#FAF6F0;--wc-fg:#1B1B1B;--wc-sub:#6B6258;--wc-pill:#A3193F;border:1px solid #E3D9CB}
+.wc[data-style="creme"] .wc-tier{background:#A3193F;color:#FFF4EA}
+.wc[data-style="noir"]{--wc-bg:#141414;--wc-fg:#F3EDE4;--wc-sub:#A59C90;--wc-pill:#FF86A5}
+.wc[data-style="noir"] .wc-tier{color:#FF86A5}
+.wc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.wc-brand{font-weight:700;letter-spacing:.02em;font-size:1.05rem}
+.wc-tier{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--wc-pill);border-radius:999px}
+.wc-lbl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-sub)}
+.wc-amt{font-size:1.9rem;font-weight:700;line-height:1.1}
+.wc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;position:relative;z-index:1}
+.wc-name{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.wc-num{font-size:.72rem;letter-spacing:.1em;color:var(--wc-sub);margin-top:2px}
+.wc-hint{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;color:var(--wc-fg);font-weight:600;white-space:nowrap}
+.wc-hint svg{width:18px;height:18px}
 .wc-sheet{position:fixed;inset:0;z-index:10000;background:#fff;color:#111;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto}
 .wc-sheet[hidden]{display:none}
 .wc-x{position:absolute;top:12px;right:16px;font-size:2.2rem;line-height:1;border:0;background:none;color:#111;cursor:pointer;padding:6px 10px}
@@ -764,7 +769,9 @@
 .wc-sheet-row small{display:block;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:#777}
 .wc-sheet-row strong{font-size:1.05rem}
 .wc-sheet-hint{font-size:.78rem;color:#666;max-width:300px;margin:0 auto}
+@media (min-width:700px){.wc-sheet{background:rgba(20,17,14,.62)}.wc-sheet-in{background:#fff;border-radius:22px;padding:30px 28px 24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}.wc-qr-big svg{width:300px}}
 </style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -847,15 +854,13 @@ setTimeout(() => {
     </div>
 
     <!-- Carte SenMarché (style portefeuille) : QR scannable, plein écran au toucher -->
-    <div class="wc" id="wc" data-tier="membre">
+    <div class="wc" id="wc" data-tier="membre" data-style="bissap" role="button" tabindex="0" aria-label="Agrandir ma carte et afficher mon QR code">
       <div class="wc-top"><span class="wc-brand">SenMarché</span><span class="wc-tier" id="wc-tier">Membre</span></div>
-      <div class="wc-lbl">Cagnotte</div>
-      <div class="wc-amt" id="wc-amt">0 F</div>
-      <button type="button" class="wc-qrbtn" id="wc-open" aria-label="Afficher ma carte en grand">
-        <div class="wc-qr" id="wc-qr"></div>
-        <span>Toucher pour agrandir</span>
-      </button>
-      <div class="wc-foot"><span id="wc-name">—</span><span id="wc-num"></span></div>
+      <div><div class="wc-lbl">Cagnotte</div><div class="wc-amt" id="wc-amt">0 F</div></div>
+      <div class="wc-foot">
+        <div><div class="wc-name" id="wc-name">—</div><div class="wc-num" id="wc-num"></div></div>
+        <span class="wc-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3m4 0v4h-4m-3 0h-1v-3"/></svg>Afficher mon QR</span>
+      </div>
     </div>
 
     <hr style="border:none;border-top:1px solid rgba(212,175,55,.1);margin:18px 0">
@@ -863,6 +868,7 @@ setTimeout(() => {
     <nav class="side-nav">
       <a data-section="overview" class="active">📊 Programme fidélité</a>
       <a data-section="parrainage">🤝 Parrainage</a>
+      <a data-section="adresses">📍 Mes adresses</a>
       <a data-section="commandes">🛒 Mes commandes</a>
       <a data-section="parametres">⚙ Paramètres</a>
       <hr>
@@ -971,6 +977,29 @@ setTimeout(() => {
       <p style="font-size:.78rem;color:var(--stone);line-height:1.6;margin-top:14px">Votre ami crée son compte avec votre lien. Votre gain est ajouté quand sa commande est récupérée : directement dans votre cagnotte si elle est débloquée, sinon il compte comme 500 F d’achats vers les 10 000 F.</p>
     </section>
 
+    <!-- Section Adresses -->
+    <section class="acc-card" id="sec-adresses" style="display:none">
+      <h2>📍 Mes adresses</h2>
+      <p class="sub">Enregistrez votre domicile ou un autre lieu avec sa position : il sera proposé automatiquement à la commande.</p>
+      <div id="ad-list"></div>
+      <div style="margin-top:16px;padding:16px;border:1px solid var(--border);border-radius:10px">
+        <p style="font-weight:600;margin:0 0 10px">Ajouter une adresse</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
+          <select class="input" id="ad-nom" style="flex:1;min-width:120px"><option>Domicile</option><option>Travail</option><option>Autre</option></select>
+          <input class="input" id="ad-ville" placeholder="Ville" value="Thiès" style="flex:1;min-width:120px">
+          <input class="input" id="ad-quartier" placeholder="Quartier" style="flex:1;min-width:120px">
+        </div>
+        <input class="input" id="ad-adresse" placeholder="Rue, repère, indications pour vous trouver" style="width:100%">
+        <div id="ad-map" style="height:240px;margin:10px 0;border-radius:10px;overflow:hidden;background:#e9e4da"></div>
+        <p style="font-size:.76rem;color:var(--stone);margin:0 0 10px">Touchez la carte ou déplacez le repère pour placer votre position exacte.</p>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="ad-loc" style="padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--ink);font-weight:600;cursor:pointer">📍 Utiliser ma position</button>
+          <button type="button" id="ad-save" style="padding:10px 16px;border-radius:8px;border:0;background:var(--or);color:#fff;font-weight:600;cursor:pointer">Enregistrer cette adresse</button>
+        </div>
+        <p id="ad-msg" style="font-size:.8rem;color:var(--stone);margin:8px 0 0"></p>
+      </div>
+    </section>
+
     <!-- Section Commandes -->
     <section class="acc-card" id="sec-commandes" style="display:none">
       <h2>🛒 Mes commandes</h2>
@@ -1029,20 +1058,6 @@ setTimeout(() => {
             <p style="font-size:.75rem;color:var(--stone)">En plus du message WhatsApp, recevoir un appel téléphonique de confirmation</p>
           </div>
           <input type="checkbox" id="pref-appel" checked style="width:20px;height:20px;accent-color:var(--or);flex-shrink:0">
-        </label>
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--or-line);border-radius:6px;cursor:pointer;gap:1rem">
-          <div>
-            <p style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:3px">Ma cagnotte et mes gains</p>
-            <p style="font-size:.75rem;color:var(--stone)">Être prévenu quand ma cagnotte est créditée, quand j’atteins un palier ou quand un parrainage est validé</p>
-          </div>
-          <input type="checkbox" id="pref-cagnotte" checked style="width:20px;height:20px;accent-color:var(--or);flex-shrink:0">
-        </label>
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--or-line);border-radius:6px;cursor:pointer;gap:1rem">
-          <div>
-            <p style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:3px">Offres de lancement et événements</p>
-            <p style="font-size:.75rem;color:var(--stone)">Recevoir de temps en temps les offres limitées, comme celles du lancement</p>
-          </div>
-          <input type="checkbox" id="pref-offres" checked style="width:20px;height:20px;accent-color:var(--or);flex-shrink:0">
         </label>
       </div>
 
@@ -1109,6 +1124,7 @@ setTimeout(() => {
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="qrcode-generator.js"></script>
 <script src="app.js"></script>
 <script src="animations.js" defer></script>
@@ -1154,7 +1170,7 @@ function carteNumero(n){ const m = String(n || '').match(/(\d+)$/); return m ? '
 let _wl = null;
 async function wcLockOn(){ try { if ('wakeLock' in navigator) _wl = await navigator.wakeLock.request('screen'); } catch (e) {} }
 function wcLockOff(){ try { if (_wl) _wl.release(); } catch (e) {} _wl = null; }
-function wcOpen(){ const s = document.getElementById('wc-sheet'); if (!s) return; s.hidden = false; document.body.style.overflow = 'hidden'; wcLockOn(); }
+function wcOpen(){ const s = document.getElementById('wc-sheet'); if (!s) return; if (s.parentElement !== document.body) document.body.appendChild(s); s.hidden = false; document.body.style.overflow = 'hidden'; wcLockOn(); }
 function wcClose(){ const s = document.getElementById('wc-sheet'); if (!s) return; s.hidden = true; document.body.style.overflow = ''; wcLockOff(); }
 function renderCarteNom(nom){ ['wc-name', 'wcs-name'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = (nom || '—').toUpperCase(); }); }
 function renderCarte(c, nom, tier, solde){
@@ -1167,8 +1183,9 @@ function renderCarte(c, nom, tier, solde){
   /* Même contenu qu'avant : le lecteur du dépôt reconnaît toujours le QR */
   const payload = JSON.stringify({ type: 'senexport_card', id: (c && c.id) || '', n: (c && c.numero_carte) || '', v: 1 });
   const svg = (c && (c.id || c.numero_carte)) ? qrSvg(payload) : '';
-  ['wc-qr', 'wcs-qr'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = svg || '<p style="font-size:.8rem;color:#777;margin:0;text-align:center">Carte indisponible</p>'; });
-  const open = document.getElementById('wc-open'); if (open) open.onclick = wcOpen;
+  ['wcs-qr'].forEach(id => { const el = document.getElementById(id); if (el) el.innerHTML = svg || '<p style="font-size:.8rem;color:#777;margin:0;text-align:center">Carte indisponible</p>'; });
+  if (wc) { wc.onclick = wcOpen; wc.ondblclick = wcOpen; wc.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); wcOpen(); } }; }
+  const shEl = document.getElementById('wc-sheet'); if (shEl) shEl.onclick = e => { if (e.target === shEl) wcClose(); };
   const x = document.getElementById('wc-close'); if (x) x.onclick = wcClose;
   if (!window._wcBound) {
     window._wcBound = true;
@@ -1235,6 +1252,7 @@ function renderCarte(c, nom, tier, solde){
   document.getElementById('side-email').textContent = u.email || u.phone || '';
   
   renderParrainage(c);
+  adLoad(); adBind();
   /* ─── Carte fidélité (cagnotte) ─── */
   const solde = c?.cagnotte_solde || 0;
   const totalDepense = c?.total_depense || 0;
@@ -1284,8 +1302,6 @@ function renderCarte(c, nom, tier, solde){
     setCheck('pref-arrivages', 'notif_produits');
     setCheck('pref-commandes', 'notif_commandes');
     setCheck('pref-appel',     'notif_appel');
-    setCheck('pref-cagnotte',  'notif_cagnotte');
-    setCheck('pref-offres',    'notif_offres');
     const sCan = document.getElementById('pref-canal'); if (sCan) sCan.value = prefs.canal_contact || 'whatsapp';
     const sCre = document.getElementById('pref-creneau'); if (sCre) sCre.value = prefs.creneau_contact || 'indifferent';
     const del = document.getElementById('btn-del'); if (del) del.href = 'https://wa.me/221778038874?text=' + encodeURIComponent('Bonjour, je souhaite supprimer mon compte SenMarché (' + (c.email || u.email || '') + ').');
@@ -1387,7 +1403,7 @@ async function loadCommandes(){
     // Le client voit 4 étapes simples : Reçue → Confirmée → En route → Reçue
     // Mode livraison : Reçue → Confirmée → En route → Livrée
     // Mode retrait   : Reçue → Confirmée → Prête au dépôt → Récupérée
-    const map = { 'nouvelle':0, 'confirmee':1, 'en_preparation':2, 'prete_retrait':3, 'en_livraison':3, 'livree':4, 'annulee':-1 };
+    const map = { 'nouvelle':0, 'confirmee':0, 'en_preparation':0, 'prete_retrait':1, 'en_livraison':1, 'livree':2, 'annulee':-1 };
     return map[statut] !== undefined ? map[statut] : 0;
   }
   
@@ -1401,8 +1417,8 @@ async function loadCommandes(){
     
     // Labels selon mode
     const stepLabels = isLivraison
-      ? ['Reçue', 'Confirmée', 'Préparation', 'En route', 'Livrée']
-      : ['Reçue', 'Confirmée', 'Préparation', 'Prête', 'Récupérée'];
+      ? ['En cours de traitement', 'Prête', 'Reçue']
+      : ['En cours de traitement', 'Prête', 'Reçue'];
     
     // Construire le tracker
     let trackerHTML = '';
@@ -1490,6 +1506,63 @@ async function renderParrainage(c){
   } catch (e) {}
 }
 
+/* ═══ Mes adresses : liste + ajout avec position sur la carte ═══ */
+const escAd = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+let _adMap = null, _adMk = null, _adPin = null;
+async function adReverse(ll){
+  try {
+    const j = await (await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=fr&lat=' + ll.lat + '&lon=' + ll.lng)).json();
+    const a = (j && j.address) || {};
+    const set = (id, v) => { const el = document.getElementById(id); if (el && !el.value && v) el.value = v; };
+    set('ad-quartier', a.neighbourhood || a.suburb || a.quarter || a.city_district || '');
+    set('ad-adresse', [a.road, a.house_number].filter(Boolean).join(' '));
+  } catch (e) {}
+}
+function adSetPin(ll, reverse){
+  _adPin = { lat: ll.lat, lng: ll.lng };
+  if (!_adMap) return;
+  if (_adMk) _adMk.setLatLng(ll);
+  else { _adMk = L.marker(ll, { draggable: true }).addTo(_adMap); _adMk.on('dragend', e => adSetPin(e.target.getLatLng(), true)); }
+  if (reverse) adReverse(ll);
+}
+function adInitMap(){
+  const el = document.getElementById('ad-map'); if (!el || !window.L) return;
+  if (_adMap) { setTimeout(() => _adMap.invalidateSize(), 80); return; }
+  _adMap = L.map('ad-map', { zoomControl: true, attributionControl: false }).setView([14.791, -16.926], 13);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(_adMap);
+  _adMap.on('click', e => adSetPin(e.latlng, true));
+  setTimeout(() => _adMap.invalidateSize(), 120);
+}
+async function adLoad(){
+  const box = document.getElementById('ad-list'); if (!box) return;
+  let rows = [];
+  try { const { data } = await SE.sb.from('adresses_clients').select('*').eq('client_id', SE.Auth.currentUser.id).order('id'); rows = data || []; } catch (e) {}
+  box.innerHTML = rows.length ? rows.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px"><div><strong>${escAd(a.nom)}</strong><div style="font-size:.82rem;color:var(--stone)">${escAd([a.adresse, a.quartier, a.ville].filter(Boolean).join(', '))}</div></div><div style="display:flex;gap:12px;flex-shrink:0">${a.lat ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${a.lat},${a.lng}" style="font-size:.8rem;color:var(--or)">Voir</a>` : ''}<button type="button" data-ad-del="${escAd(a.id)}" style="font-size:.8rem;color:var(--red);background:none;border:0;cursor:pointer">Supprimer</button></div></div>`).join('') : '<p style="font-size:.85rem;color:var(--stone)">Aucune adresse enregistrée pour le moment.</p>';
+  box.querySelectorAll('[data-ad-del]').forEach(b => b.onclick = async () => { try { await SE.sb.from('adresses_clients').delete().eq('id', b.dataset.adDel); } catch (e) {} adLoad(); });
+}
+function adBind(){
+  if (window._adBound) return; window._adBound = true;
+  document.querySelectorAll('.side-nav a[data-section="adresses"]').forEach(a => a.addEventListener('click', () => setTimeout(adInitMap, 60)));
+  const msg = m => { const el = document.getElementById('ad-msg'); if (el) el.textContent = m; };
+  const loc = document.getElementById('ad-loc');
+  if (loc) loc.onclick = () => {
+    if (!navigator.geolocation) { msg('Position indisponible sur cet appareil.'); return; }
+    msg('Recherche de votre position…');
+    navigator.geolocation.getCurrentPosition(p => { adInitMap(); const ll = { lat: p.coords.latitude, lng: p.coords.longitude }; if (_adMap) _adMap.setView(ll, 17); adSetPin(ll, true); msg('Position trouvée. Vous pouvez déplacer le repère.'); },
+      () => msg('Position refusée : touchez la carte pour placer le repère.'), { enableHighAccuracy: true, timeout: 12000 });
+  };
+  const sv = document.getElementById('ad-save');
+  if (sv) sv.onclick = async () => {
+    const v = id => (document.getElementById(id) || {}).value || '';
+    if (!_adPin && !v('ad-adresse').trim()) { msg('Placez votre position sur la carte ou écrivez une adresse.'); return; }
+    try {
+      const { error } = await SE.sb.from('adresses_clients').insert([{ client_id: SE.Auth.currentUser.id, nom: v('ad-nom'), ville: v('ad-ville').trim(), quartier: v('ad-quartier').trim(), adresse: v('ad-adresse').trim(), lat: _adPin ? _adPin.lat : null, lng: _adPin ? _adPin.lng : null }]);
+      if (error) throw error;
+      msg('Adresse enregistrée ✓'); ['ad-quartier', 'ad-adresse'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); adLoad();
+    } catch (e) { msg('Impossible d’enregistrer pour le moment. Réessayez ou écrivez-nous sur WhatsApp.'); }
+  };
+}
+
 /* Navigation entre sections */
 document.querySelectorAll('.side-nav a[data-section]').forEach(a => {
   a.addEventListener('click', e => {
@@ -1497,7 +1570,7 @@ document.querySelectorAll('.side-nav a[data-section]').forEach(a => {
     const sec = a.dataset.section;
     document.querySelectorAll('.side-nav a[data-section]').forEach(x => x.classList.remove('active'));
     a.classList.add('active');
-    ['overview','parrainage','commandes','parametres'].forEach(s => {
+    ['overview','parrainage','adresses','commandes','parametres'].forEach(s => {
       document.getElementById('sec-'+s).style.display = (s===sec) ? 'block' : 'none';
     });
   });
@@ -1511,8 +1584,6 @@ document.getElementById('btn-save').addEventListener('click', async () => {
     notif_produits:   document.getElementById('pref-arrivages')?.checked ?? true,
     notif_commandes:  document.getElementById('pref-commandes')?.checked ?? true,
     notif_appel:      document.getElementById('pref-appel')?.checked ?? true,
-    notif_cagnotte:   document.getElementById('pref-cagnotte')?.checked ?? true,
-    notif_offres:     document.getElementById('pref-offres')?.checked ?? true,
     canal_contact:    document.getElementById('pref-canal')?.value || 'whatsapp',
     creneau_contact:  document.getElementById('pref-creneau')?.value || 'indifferent',
   };

@@ -1,5 +1,5 @@
 /* ═══════════════════════════════════════════════════════════════
-   SENEXPORT — ANIMATIONS.JS v4 (refactorisé)
+   SENMARCHÉ — ANIMATIONS.JS v4 (refactorisé)
    Sons · Splash · Transitions · Vol panier · Reveal · Menu mobile
    ═══════════════════════════════════════════════════════════════ */
 (function () {
@@ -99,7 +99,7 @@
     el.innerHTML = `
       <canvas id="sp-canvas"></canvas>
       <div class="sp-center">
-        <div class="sp-logo">Sen<span>·</span>Export</div>
+        <div class="sp-logo">Sen<span>·</span>Marché</div>
         <div class="sp-sub">Boutique</div>
         <div class="sp-line"></div>
         <div class="sp-tag">Le monde dans votre panier.</div>

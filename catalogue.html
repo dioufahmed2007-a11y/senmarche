@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="styles-dark.css">
+<link rel="stylesheet" href="marche.css">
 <style>
 body{background:var(--bg);color:var(--ink);font-family:var(--ff-b);padding-top:56px;overflow-x:hidden}
 button{cursor:pointer;font-family:inherit}
@@ -79,17 +80,45 @@ button{cursor:pointer;font-family:inherit}
 .wa{position:fixed;right:16px;bottom:20px;z-index:300}
 .footer h4{color:inherit;opacity:.75}
 @media(min-width:920px){.lay{min-height:calc(100vh - 56px)}}
+/* Même langage visuel que Mode / Maison : titres, pastilles, couleurs de marque */
+.lay>section{padding:0}
+.mono{font:600 .85rem/1.2 var(--m-body);letter-spacing:.01em}
+.sh{display:grid;grid-template-columns:auto 1fr;align-items:end;gap:.4rem 1.1rem;margin:1.4rem 0 1.2rem;padding-bottom:1rem;border-bottom:1px solid var(--border)}
+.sh-n{font:800 clamp(2.4rem,7vw,4rem)/.8 var(--m-display);color:transparent;-webkit-text-stroke:1.5px var(--m-safran)}
+.sh h2{font:800 clamp(1.9rem,5vw,3rem)/1.02 var(--m-display);font-variation-settings:"wdth" 92;letter-spacing:-.03em;color:var(--ink);margin:0;text-wrap:balance}
+.sh h2 i{font-family:var(--m-serif);font-style:italic;font-weight:500;font-variation-settings:normal;letter-spacing:-.02em;color:var(--m-acc-bissap)}
+.sh .mono{grid-column:1/-1;color:var(--stone)}
+.sbar input{border-radius:12px;font:600 .95rem var(--m-body)}
+.pr input:focus,.sbar input:focus,.sel:focus-visible{outline:2px solid var(--m-safran);outline-offset:1px}
+.fg{border-radius:14px}
+.fg h4{font:800 .95rem var(--m-display);text-transform:uppercase;letter-spacing:.03em}
+.fo input{accent-color:var(--m-safran)}
+.b{border-color:var(--m-safran);font-weight:700}
+.b.p{background:var(--m-safran);color:var(--m-on-safran)}
+.b.g{color:var(--ink);border-color:var(--border)}
+.chip{border-radius:12px;background:var(--m-safran);color:var(--m-on-safran);border-color:var(--m-safran);font-weight:700}
+.sel{font:600 .85rem var(--m-body);border-radius:12px}
+#f-open{border-radius:12px;font-weight:700}
+.rh .l span{font:600 .9rem var(--m-body)}
+/* Cartes produit : même ton que les pages Mode / Maison */
+.p-card{border-radius:16px;overflow:hidden;transition:transform .18s ease,box-shadow .18s ease}
+.p-card:hover{transform:translateY(-3px);box-shadow:0 18px 30px -18px rgba(0,0,0,.35)}
+.p-name{font:700 .98rem/1.25 var(--m-body)!important;letter-spacing:0!important;text-transform:none!important}
+.p-prices .main{font:800 1.1rem var(--m-display)!important}
+.p-action{font:700 .85rem/1 var(--m-body)!important;letter-spacing:0!important;text-transform:none!important;background:var(--ink)!important;color:var(--bg)!important;border:0!important;border-radius:12px!important;min-height:44px;width:100%}
+.p-action.added{background:var(--m-vert)!important;color:#fff!important}
+.p-action--out{background:transparent!important;color:var(--ink)!important;border:1px solid var(--border)!important}
+.p-badge{font:700 .64rem/1 var(--m-body)!important;letter-spacing:.05em!important;text-transform:uppercase;border-radius:999px!important;padding:4px 9px!important}
+.p-badge.low{background:var(--m-bissap)!important;color:#fff!important;border-color:transparent!important}
 </style>
 </head>
 <body>
 
 <nav class="nav" id="nav">
-  <a href="index.html" class="nav-logo">Sen<em>Marché</em></a>
+  <a href="index.html" class="nav-logo">Sen<span style="color:var(--m-acc-bissap)">·</span>Marché</a>
   <ul class="nav-links">
-    <li><a href="mode.html">Mode</a></li><li><a href="fille.html">Fille</a></li>
-    
-    <li><a href="maison.html">Maison</a></li>
-    <li><a href="collections.html">Collections</a></li>
+    <li><a href="mode.html">Mode</a></li><li><a href="maison.html">Maison</a></li><li><a href="fille.html">Fille</a></li>
+    <li><a href="sport.html">Sport</a></li><li><a href="catalogue.html" class="active">Catalogue</a></li><li><a href="collections.html">Collections</a></li>
   </ul>
   <div class="nav-right">
     <a href="favoris.html" class="nav-icon" aria-label="Favoris"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></a>
@@ -100,7 +129,7 @@ button{cursor:pointer;font-family:inherit}
 
 <main>
 <div class="pw">
-  <div class="head"><h1 id="h1">Tout le catalogue</h1><p id="sub">Tous les articles disponibles chez SenMarché.</p></div>
+  <div class="sh"><span class="sh-n" id="sh-count">0</span><h2 id="h1">Tout le <i>catalogue</i></h2><span class="mono" id="sub">Tous les articles disponibles chez SenMarché.</span></div>
   <div class="sbar" id="sbar"><input id="search" type="search" placeholder="Chercher un article, une référence…" autocomplete="off"><button id="s-x" aria-label="Effacer la recherche">×</button></div>
 
   <div class="lay">
@@ -180,7 +209,7 @@ function filtered() {
 
 function render() {
   const l = filtered(), n = l.length;
-  $('count').textContent = SE.fnum(n);
+  $('count').textContent = SE.fnum(n); $('sh-count').textContent = n;
   $('pl').textContent = n > 1 ? 's' : '';
   $('f-apply').textContent = n ? `Voir ${SE.fnum(n)} résultat${n > 1 ? 's' : ''}` : 'Aucun résultat';
   $('sbar').classList.toggle('has', !!S.q);
@@ -239,7 +268,7 @@ async function boot() {
   if (us.length > 1) { $('g-uni').classList.remove('hid'); $('f-uni').innerHTML = us.map(u => `<label class="fo"><input type="checkbox" data-u="${u}"> ${UNI[u]}<span class="n">${uc[u]}</span></label>`).join(''); }
 
   if (S.cats.length === 1 && catName[S.cats[0]]) {
-    const n = catName[S.cats[0]]; $('h1').textContent = n; $('sub').textContent = 'Tous les articles de la catégorie ' + n + '.'; document.title = n + ' — SenMarché';
+    const n = catName[S.cats[0]]; { const w = String(n).split(' '); $('h1').innerHTML = esc(w.slice(0, -1).join(' ')) + (w.length > 1 ? ' ' : '') + '<i>' + esc(w[w.length - 1]) + '</i>'; } $('sub').textContent = 'Tous les articles de la catégorie ' + n + '.'; document.title = n + ' — SenMarché';
   }
   $('search').value = S.q;
 

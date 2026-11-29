@@ -26,7 +26,7 @@
 
 /* Hero status */
 .hero-status{
-  background:linear-gradient(135deg,var(--card) 0%,#1A1B26 100%);
+  background:var(--card);
   border:1px solid rgba(212,175,55,.2);
   border-radius:16px;
   padding:24px 22px;margin-bottom:16px;
@@ -56,8 +56,8 @@
   line-height:1;margin-top:-4px;
 }
 .hero-status.cancelled{
-  background:linear-gradient(135deg,#1A0A0A 0%,#200D0D 100%);
-  border-color:rgba(231,76,60,.25);
+  background:var(--card);
+  border-color:rgba(231,76,60,.45);
 }
 .hero-status.cancelled::before{background:linear-gradient(90deg,#E74C3C,#C0392B)}
 
@@ -229,7 +229,9 @@
   .no-print,#invoice-close{display:none!important}
 }
 </style>
-<style>.bt-lbl{font-size:.62rem;line-height:1.2}</style>
+<style>.bt-lbl{font-size:.74rem;line-height:1.25}
+#edit-card input,#edit-card textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;margin:.25rem 0 .7rem;box-sizing:border-box}
+#edit-card label{font-size:.78rem;color:var(--stone);display:block}</style>
 </head>
 <body>
 
@@ -354,14 +356,14 @@ function render(cmd){
   const date = cmd.created_at ? new Date(cmd.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}) : '';
   
   // Mapping statut interne → étape client (4 étapes)
-  const stepMap = { 'nouvelle':0, 'confirmee':1, 'en_preparation':2, 'prete_retrait':3, 'en_livraison':3, 'livree':4 };
+  const stepMap = { 'nouvelle':0, 'confirmee':0, 'en_preparation':0, 'prete_retrait':1, 'en_livraison':1, 'livree':2 };
   const step = stepMap[cmd.statut] !== undefined ? stepMap[cmd.statut] : 0;
   
   // Labels et icônes selon mode
-  const stepData = isLivraison ? [
-    {lbl:'Reçue', icon:'📥'}, {lbl:'Confirmée', icon:'✓'}, {lbl:'Préparation', icon:'🛠'}, {lbl:'En route', icon:'🚚'}, {lbl:'Livrée', icon:'✅'},
-  ] : [
-    {lbl:'Reçue', icon:'📥'}, {lbl:'Confirmée', icon:'✓'}, {lbl:'Préparation', icon:'🛠'}, {lbl:'Prête', icon:'🏢'}, {lbl:'Récupérée', icon:'✅'},
+  const stepData = [
+    {lbl:'En cours de traitement', icon:'⏳'},
+    {lbl:'Prête', icon: isLivraison ? '🚚' : '🏢'},
+    {lbl:'Reçue', icon:'✅'},
   ];
   
   // Hero message selon statut
@@ -451,8 +453,8 @@ function render(cmd){
   const pointChoisi = cmd.point_retrait_choisi || (pointsRetrait.length === 1 ? pointsRetrait[0] : null);
 
   let mapHTML = '';
-  if (!isAnnulee && cmd.statut === 'prete_retrait' && !isLivraison) {
-    if (!pointChoisi && pointsRetrait.length > 1) {
+  if (!isAnnulee && cmd.statut !== 'livree' && !isLivraison) {
+    if (!pointChoisi && pointsRetrait.length > 1 && cmd.statut === 'prete_retrait') {
       // Plusieurs points proposés pour cette commande → le client choisit
       const choicesHTML = pointsRetrait.map(p => `
         <button type="button" class="btn-action btn-back pickup-choice" data-point-id="${p.id}"
@@ -472,10 +474,10 @@ function render(cmd){
       const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`;
       mapHTML = `
         <div class="detail-card" id="depot-map-card" data-lat="${point.lat}" data-lng="${point.lng}">
-          <h3>📍 Où récupérer votre commande</h3>
+          <h3>${cmd.statut === 'prete_retrait' ? '📍 Où récupérer votre commande' : '📍 Où vous pourrez la récupérer'}</h3>
           <div id="leaflet-map" style="height:260px;border-radius:8px;overflow:hidden;border:1px solid rgba(212,175,55,.1);margin-bottom:.85rem;background:#1a1a1a"></div>
           <p style="font-size:.85rem;color:var(--ink);margin-bottom:.15rem"><strong>${point.label||''}</strong></p>
-          <p style="font-size:.8rem;color:var(--stone);margin-bottom:.5rem">${point.adresse||''}</p>
+          <p style="font-size:.8rem;color:var(--stone);margin-bottom:.5rem">${point.adresse||''}${point.horaires ? ' · ' + escH(point.horaires) : ''}</p>
           <p id="depot-distance" style="font-size:.78rem;color:var(--muted);margin-bottom:.85rem"></p>
           <div style="display:flex;gap:.6rem;flex-wrap:wrap">
             <a href="${dirUrl}" target="_blank" rel="noopener" class="btn-action" style="background:var(--or);color:#fff;flex:1;text-align:center;min-width:160px">🧭 Ouvrir dans Maps</a>
@@ -483,6 +485,18 @@ function render(cmd){
           </div>
         </div>`;
     }
+  }
+
+  if (isLivraison && !isAnnulee && cmd.statut !== 'livree') {
+    let dl = Number(cmd.livraison_lat), dg = Number(cmd.livraison_lng);
+    if (!(dl && dg)) { const mm = String(cmd.notes || '').match(/maps\?q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/); if (mm) { dl = parseFloat(mm[1]); dg = parseFloat(mm[2]); } }
+    const gUrl = (dl && dg) ? 'https://www.google.com/maps?q=' + dl + ',' + dg : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cmd.adresse_livraison || '');
+    mapHTML = `<div class="detail-card" id="depot-map-card"${(dl && dg) ? ' data-lat="' + dl + '" data-lng="' + dg + '"' : ''}>
+      <h3>📍 Adresse de livraison</h3>
+      ${(dl && dg) ? '<div id="leaflet-map" style="height:220px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:.85rem;background:#e9e4da"></div>' : ''}
+      <p style="font-size:.9rem;color:var(--ink);margin:0 0 .75rem"><strong>${escH(cmd.adresse_livraison || 'Adresse à confirmer')}</strong></p>
+      <a href="${gUrl}" target="_blank" rel="noopener" class="btn-action btn-back" style="display:block;text-align:center">🧭 Ouvrir dans Maps</a>
+    </div>`;
   }
 
   // Facture auto-générée — affichée une fois la commande récupérée / livrée
@@ -563,6 +577,21 @@ function render(cmd){
     ? `<a class="btn-action btn-back" target="_blank" rel="noopener" href="${waTo('Bonjour, je souhaite annuler ma commande ' + cmd.numero)}">✖ Demander l’annulation</a>` : '';
   const histHTML = `<div class="detail-card" id="hist-card"><h3>🕒 Historique</h3><div id="hist-list" style="font-size:.85rem;color:var(--stone)">Commande passée le ${date}.</div></div>`;
 
+  let editHTML = '';
+  if (!isAnnulee && cmd.statut !== 'livree') {
+    editHTML = `<div class="detail-card" id="edit-card"><h3>✏️ Modifier mes informations</h3>
+      <p style="font-size:.85rem;color:var(--stone);margin:0 0 .75rem">Vous pouvez les changer tant que la commande n’est pas livrée.</p>
+      <button type="button" id="edit-toggle" class="btn-action btn-back" style="width:100%;text-align:center">Modifier</button>
+      <div id="edit-form" style="display:none;margin-top:.9rem">
+        <label for="e-tel">Téléphone</label><input id="e-tel" type="tel" value="${escH(cmd.client_tel || '')}">
+        ${isLivraison ? `<label for="e-adr">Adresse de livraison</label><input id="e-adr" value="${escH(cmd.adresse_livraison || '')}">
+        <button type="button" id="e-loc" class="btn-action btn-back" style="width:100%;text-align:center;margin-bottom:.7rem">📍 Utiliser ma position actuelle</button>` : ''}
+        <label for="e-note">Remarque pour nous</label><textarea id="e-note" rows="2" placeholder="Ex. appeler avant de venir"></textarea>
+        <button type="button" id="e-save" class="btn-action" style="background:var(--ink);color:#fff;width:100%;text-align:center">Enregistrer</button>
+        <p id="e-msg" style="font-size:.82rem;color:var(--stone);margin:.6rem 0 0"></p>
+      </div></div>`;
+  }
+
   const tel = '221778038874';
   const wamsg = encodeURIComponent(`Bonjour, je vous contacte au sujet de ma commande ${cmd.numero}`);
   
@@ -579,6 +608,7 @@ function render(cmd){
     ${nextHTML}
     ${feeHTML}
     ${mapHTML}
+    ${editHTML}
     ${histHTML}
     ${invoiceHTML}
 
@@ -641,6 +671,31 @@ function render(cmd){
   c.innerHTML = html;
   c.style.display = 'block';
 
+  /* Modification des informations tant que la commande n'est pas livrée */
+  const eT = document.getElementById('edit-toggle');
+  if (eT) {
+    let newPin = null;
+    const $e = id => document.getElementById(id), msgE = m => { $e('e-msg').innerHTML = m; };
+    eT.onclick = () => { const f = $e('edit-form'); f.style.display = f.style.display === 'none' ? 'block' : 'none'; };
+    const eL = $e('e-loc');
+    if (eL) eL.onclick = () => {
+      if (!navigator.geolocation) { msgE('Position indisponible sur cet appareil.'); return; }
+      msgE('Recherche de votre position…');
+      navigator.geolocation.getCurrentPosition(p => { newPin = { lat: p.coords.latitude, lng: p.coords.longitude }; msgE('Position enregistrée pour cette modification ✓'); }, () => msgE('Position refusée par le navigateur.'), { enableHighAccuracy: true, timeout: 12000 });
+    };
+    $e('e-save').onclick = async () => {
+      msgE('Enregistrement…');
+      try {
+        const { data, error } = await SE.sb.rpc('modifier_commande', { p_id: String(cmd.id), p_tel: $e('e-tel').value, p_adresse: $e('e-adr') ? $e('e-adr').value : null, p_lat: newPin ? newPin.lat : null, p_lng: newPin ? newPin.lng : null, p_note: $e('e-note').value });
+        if (error) throw error;
+        if (data !== 'ok') { msgE(data === 'trop_tard' ? 'Cette commande ne peut plus être modifiée.' : 'Modification impossible.'); return; }
+        msgE('Informations enregistrées ✓'); setTimeout(() => location.reload(), 900);
+      } catch (e) {
+        msgE('Modification indisponible pour le moment. <a target="_blank" rel="noopener" style="color:var(--or)" href="' + waTo('Bonjour, je souhaite modifier ma commande ' + cmd.numero) + '">Écrivez-nous sur WhatsApp</a>.');
+      }
+    };
+  }
+
   /* Historique détaillé des statuts (table commande_historique, voir SQL 01) */
   (async () => {
     try {
@@ -658,7 +713,7 @@ function render(cmd){
   if (mapCard && document.getElementById('leaflet-map')) {
     const lat = parseFloat(mapCard.dataset.lat);
     const lng = parseFloat(mapCard.dataset.lng);
-    leafletMap = initLeafletMap(lat, lng);
+    leafletMap = initLeafletMap(lat, lng, isLivraison ? 'Adresse de livraison' : 'Point de retrait');
   }
 
   const locateBtn = document.getElementById('btn-locate-me');
@@ -717,10 +772,10 @@ function render(cmd){
   }
 }
 
-function initLeafletMap(lat, lng) {
+function initLeafletMap(lat, lng, label) {
   const map = L.map('leaflet-map', { zoomControl: true, attributionControl: false }).setView([lat, lng], 14);
   L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
-  L.marker([lat, lng]).addTo(map).bindPopup('Point de retrait').openPopup();
+  L.marker([lat, lng]).addTo(map).bindPopup(label || 'Point de retrait').openPopup();
   return map;
 }
 
