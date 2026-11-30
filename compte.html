@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="styles-dark.css">
+<link rel="stylesheet" href="marche.css">
 <style>
 .acc-layout{display:grid;grid-template-columns:300px 1fr;gap:32px;padding:28px 0 56px}
 @media(max-width:920px){
@@ -772,6 +773,113 @@
 @media (min-width:700px){.wc-sheet{background:rgba(20,17,14,.62)}.wc-sheet-in{background:#fff;border-radius:22px;padding:30px 28px 24px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}.wc-qr-big svg{width:300px}}
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style id="compte-v2">
+/* ═══ Compte v2 — gros caractères, aplats, ombres franches : le même ton que Mode ═══ */
+:root{--hs:rgba(245,174,0,.85);--bd2:rgba(245,174,0,.5)}
+body.theme-clair{--hs:#1B1B1B;--bd2:#1B1B1B}
+body.theme-nuit-bleue{--hs:rgba(140,160,255,.85);--bd2:rgba(140,160,255,.5)}
+.w{max-width:1200px;margin:0 auto;padding:0 var(--pad,1.25rem)}
+.page-head{background:transparent;border-bottom:0;padding-bottom:0}
+.page-head h1{font:800 clamp(2.4rem,7vw,4.6rem)/.95 var(--m-display);letter-spacing:-.035em;font-variation-settings:"wdth" 92;margin:.4rem 0 .6rem}
+.page-head h1 em{font-family:var(--m-serif);font-style:italic;font-weight:500;font-variation-settings:normal;color:var(--m-acc-bissap);letter-spacing:-.02em}
+.page-head p{font:600 1rem var(--m-body)}
+.page-head .w{position:relative}
+@media(min-width:900px){.page-head .w::after{content:"Mon espace";position:absolute;right:var(--pad,1.25rem);top:2.4rem;transform:rotate(-4deg);background:var(--m-safran);color:var(--m-on-safran);font:800 .78rem var(--m-display);letter-spacing:.08em;text-transform:uppercase;padding:.55rem .95rem;border-radius:6px;box-shadow:3px 3px 0 var(--hs)}}
+.acc-layout{grid-template-columns:minmax(300px,340px) 1fr;gap:36px;align-items:start;padding:20px 0 72px}
+@media(max-width:920px){.acc-layout{grid-template-columns:1fr;gap:22px}}
+@media(min-width:921px){#logged .acc-side{position:sticky;top:76px}}
+#logged .acc-side{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
+.user-head{display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-items:center;text-align:left;padding:0 0 20px;margin:0;border:0}
+.avatar{grid-row:1/3;width:64px;height:64px;margin:0;border-radius:14px;background:var(--m-safran);color:var(--m-on-safran);box-shadow:3px 3px 0 var(--hs);font:800 1.6rem var(--m-display)}
+.user-head h3{align-self:end;font:800 1.2rem var(--m-display);letter-spacing:-.02em;margin:0}
+.user-head .email{align-self:start;margin:2px 0 0;font:600 .78rem var(--m-body)}
+.side-nav{margin-top:24px}
+.side-nav a{display:flex;align-items:baseline;gap:12px;border-radius:10px;border:2px solid transparent;border-left-width:2px;color:var(--ink);font:700 .98rem var(--m-body);padding:12px 14px;margin-bottom:6px;transition:transform .12s ease}
+.side-nav a b{font:800 .85rem var(--m-display);color:transparent;-webkit-text-stroke:1px var(--m-safran);min-width:1.7rem}
+.side-nav a:hover{background:transparent;border-color:var(--bd2);transform:translate(-1px,-1px)}
+.side-nav a.active{background:var(--m-safran);color:var(--m-on-safran);border:2px solid var(--bd2);padding-left:14px;box-shadow:3px 3px 0 var(--hs);font-weight:800}
+.side-nav a.active b{-webkit-text-stroke:1px var(--m-on-safran)}
+.side-nav hr{border:0;border-top:2px dashed var(--border);margin:16px 0}
+#logged .acc-card{background:var(--card);border:2px solid var(--bd2);border-radius:16px;box-shadow:6px 6px 0 var(--hs);padding:clamp(1.2rem,3vw,2rem)}
+.acc-card h2{display:flex;align-items:baseline;gap:.7rem;font:800 clamp(1.7rem,3.6vw,2.5rem)/1 var(--m-display);letter-spacing:-.03em;font-variation-settings:"wdth" 92;margin:0 0 .6rem}
+.acc-card h2::before{font:800 clamp(1.8rem,3.6vw,2.5rem)/1 var(--m-display);color:transparent;-webkit-text-stroke:1.5px var(--m-safran)}
+#sec-overview h2::before{content:"01"}#sec-parrainage h2::before{content:"02"}#sec-adresses h2::before{content:"03"}#sec-commandes h2::before{content:"04"}#sec-parametres h2::before{content:"05"}
+.acc-card h2 i{font-family:var(--m-serif);font-style:italic;font-weight:500;font-variation-settings:normal;color:var(--m-acc-bissap);letter-spacing:-.02em}
+.acc-card .sub{font:600 .92rem/1.5 var(--m-body);color:var(--stone);max-width:62ch;margin-bottom:1.5rem}
+.stats-grid{gap:14px}
+.stat{text-align:left;background:var(--card);border:2px solid var(--bd2);border-radius:12px;padding:16px 16px 14px;box-shadow:3px 3px 0 var(--hs)}
+.stat:first-child{background:var(--m-safran)}
+.stat:first-child .stat-v,.stat:first-child .stat-l{color:var(--m-on-safran)}
+.stat-v{font:800 clamp(1.5rem,3vw,2.2rem)/1 var(--m-display);letter-spacing:-.03em;color:var(--ink)}
+.stat-l{font:700 .68rem var(--m-body);letter-spacing:.1em}
+.cmd-card{border:2px solid var(--bd2);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--hs);transition:transform .12s ease,box-shadow .12s ease}
+.cmd-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hs);border-color:var(--bd2)}
+.cmd-num{background:var(--m-safran);color:var(--m-on-safran);padding:3px 8px;border-radius:5px;font-weight:800}
+.cmd-amount{color:var(--ink);font:800 1.5rem var(--m-display)}
+.footer-brand em{color:var(--m-safran)!important}
+.footer-col h4{color:rgba(255,255,255,.62)!important}
+/* Carte de fidélité : couleur du palier, relief et jeu de lumière discrets */
+#logged .wc{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;aspect-ratio:1.62;min-height:0;padding:20px 22px;border-radius:20px;
+  background:linear-gradient(150deg,#B8213F 0%,#A3193F 46%,#7C1130 100%);
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 26px 40px -22px rgba(0,0,0,.65),0 8px 14px -8px rgba(0,0,0,.4)}
+#logged .wc[data-tier="bronze"]{--wc-fg:#FFF3E6;--wc-sub:rgba(255,243,230,.82);--wc-pill:rgba(255,243,230,.7);background:linear-gradient(150deg,#CC8F58 0%,#9A6238 46%,#5B381C 100%)}
+#logged .wc[data-tier="argent"]{--wc-fg:#1B1F26;--wc-sub:rgba(27,31,38,.72);--wc-pill:rgba(27,31,38,.55);background:linear-gradient(150deg,#F3F5F8 0%,#C5CBD4 46%,#8C94A0 100%)}
+#logged .wc::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.24) 46%,transparent 62%);transform:translateX(-35%);transition:transform .9s ease;pointer-events:none}
+#logged .wc:hover::before{transform:translateX(35%)}
+#logged .wc .wc-amt{font-size:2.4rem}
+/* Adresses */
+.ad-grid{display:grid;grid-template-columns:minmax(280px,.9fr) 1.25fr;gap:24px;align-items:start}
+@media(max-width:900px){.ad-grid{grid-template-columns:1fr}.ad-right{order:-1}}
+.ad-count{font:600 .85rem var(--m-body);color:var(--stone);margin:0 0 10px}.ad-count b{color:var(--ink)}
+.ad-banner{padding:11px 14px;border-radius:10px;font:700 .86rem var(--m-body);margin-bottom:12px;border:2px solid var(--bd2)}
+.ad-banner.ok{background:#CFEBD9;color:#0B3B27}.ad-banner.err{background:#F9D5DC;color:#6B0F26}
+.ad-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:2px solid var(--bd2);border-left:8px solid var(--c);border-radius:12px;margin-bottom:10px;background:var(--card)}
+.ad-item.flash{animation:adflash 2s ease}@keyframes adflash{0%,60%{background:var(--m-safran)}100%{background:var(--card)}}
+.ad-txt strong{display:flex;align-items:center;gap:8px;font:800 .95rem var(--m-display)}.ad-txt strong i{width:11px;height:11px;border-radius:50%;background:var(--c);display:inline-block}
+.ad-txt span{display:block;font:700 .84rem var(--m-body)}.ad-txt small{display:block;color:var(--stone);font:600 .78rem var(--m-body);margin-top:2px}
+.ad-act{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.ad-act button,.ad-act a{font:700 .78rem var(--m-body);color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px 0}.ad-act .danger{color:var(--red)}
+.ad-empty{font:600 .86rem var(--m-body);color:var(--stone);margin:0 0 12px}
+.ad-form{margin-top:16px;padding:16px;border:2px dashed var(--bd2);border-radius:14px;display:grid;gap:10px}
+.ad-form.locked{opacity:.55}
+.ad-form-title{font:800 1.05rem var(--m-display);margin:0}
+.ad-row{display:flex;gap:8px;flex-wrap:wrap}.ad-row>*{flex:1;min-width:110px}
+.ad-form .input{width:100%;box-sizing:border-box}
+.ad-hint{font:600 .76rem/1.4 var(--m-body);color:var(--stone);margin:0}
+.ad-qsug{font:600 .8rem var(--m-body);background:var(--m-safran);color:var(--m-on-safran);padding:8px 10px;border-radius:8px}.ad-qsug button{margin-left:6px;font:800 .78rem var(--m-body);background:var(--m-on-safran);color:var(--m-safran);border:0;border-radius:6px;padding:3px 9px;cursor:pointer}
+.ad-btn{padding:11px 14px;border-radius:10px;border:2px solid var(--bd2);background:transparent;color:var(--ink);font:800 .85rem var(--m-body);cursor:pointer}
+.ad-btn-main{background:var(--m-safran);color:var(--m-on-safran);box-shadow:3px 3px 0 var(--hs)}.ad-btn:disabled{opacity:.5;cursor:not-allowed}
+.ad-right{position:sticky;top:76px}
+.ad-legend{display:flex;gap:14px;flex-wrap:wrap;font:700 .76rem var(--m-body);margin-bottom:8px}.ad-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.ad-map{height:min(520px,62vh);min-height:300px;border:2px solid var(--bd2);border-radius:14px;box-shadow:5px 5px 0 var(--hs);overflow:hidden;background:#e9e4da}
+.ad-pin{background:none;border:0}
+/* Autorisations */
+.perm-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-top:2px dashed var(--border)}
+.perm-t{font:800 .95rem var(--m-body);margin:0 0 3px}.perm-d{font:600 .8rem/1.45 var(--m-body);color:var(--stone);margin:0;max-width:52ch}
+.perm-s{display:flex;gap:10px;align-items:center;flex-shrink:0}.perm-s button{padding:9px 14px;border-radius:9px;border:2px solid var(--bd2);background:var(--m-safran);color:var(--m-on-safran);font:800 .8rem var(--m-body);cursor:pointer}
+.perm-ok{font:800 .78rem var(--m-body);color:#0B6B3F}.perm-no{font:700 .76rem var(--m-body);color:var(--red);max-width:180px}
+/* Blocs de la cagnotte : plus de beige lisse, des aplats et des traits francs */
+.cg-box{margin-top:22px;border:2px solid var(--bd2);border-radius:14px;overflow:hidden;background:var(--card)}
+.cg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;background:var(--m-safran);border-bottom:2px solid var(--bd2)}
+.cg-head span{color:var(--m-on-safran)!important;font:700 .72rem var(--m-body)!important}
+.cg-title{font:800 .82rem var(--m-display);letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--m-on-safran)}
+.cg-body{padding:4px 18px 8px}
+.cg-step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:2px dashed var(--border)}.cg-step:last-child{border-bottom:0}
+.cg-num{width:38px;height:38px;flex:none;display:grid;place-items:center;font:800 1.7rem/1 var(--m-display);color:transparent;-webkit-text-stroke:1.5px var(--m-acc-bissap)}
+.cg-st{font:800 .98rem var(--m-body);margin:0 0 4px}.cg-sd{font:600 .84rem/1.6 var(--m-body);color:var(--stone);margin:0}.cg-hl{color:var(--m-acc-bissap)}
+.tier-progress{border:2px solid var(--bd2);border-radius:14px;padding:14px 16px;background:var(--card);margin-top:16px}
+.tier-progress-head .current{font:800 1rem var(--m-display)}.tier-progress-head .next{font:700 .8rem var(--m-body)}
+.tier-progress-bar{height:16px;border:2px solid var(--bd2);border-radius:999px;background:transparent;overflow:hidden;margin:10px 0}
+.tier-progress-fill{height:100%;background:repeating-linear-gradient(135deg,var(--m-acc-bissap) 0 8px,#8C1236 8px 16px);border-radius:999px}
+.tier-progress-info{font:600 .82rem var(--m-body)}
+.stat-v{font-size:clamp(1.25rem,2.2vw,1.75rem)!important;white-space:nowrap}
+.side-nav a b{font-size:.95rem;-webkit-text-stroke:1.2px var(--m-acc-bissap)}
+.side-nav a.active b{-webkit-text-stroke:1.2px var(--m-on-safran)}
+#sec-parametres h3{font:800 1.15rem var(--m-display)!important;letter-spacing:-.02em}
+#btn-save{background:var(--m-safran);color:var(--m-on-safran);border:2px solid var(--bd2);border-radius:10px;box-shadow:3px 3px 0 var(--hs);padding:12px 18px;font:800 .85rem var(--m-body);cursor:pointer}
+@media(max-width:920px){#logged .acc-side{margin:0!important;width:auto;max-width:100%}.acc-layout{padding-top:8px}#logged .acc-card{box-shadow:4px 4px 0 var(--hs)}}
+@media(max-width:920px){.acc-layout{grid-template-columns:minmax(0,1fr)!important}.page-head .w{padding-left:0;padding-right:0}.acc-layout>*{min-width:0}}
+</style>
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -866,20 +974,20 @@ setTimeout(() => {
     <hr style="border:none;border-top:1px solid rgba(212,175,55,.1);margin:18px 0">
 
     <nav class="side-nav">
-      <a data-section="overview" class="active">📊 Programme fidélité</a>
-      <a data-section="parrainage">🤝 Parrainage</a>
-      <a data-section="adresses">📍 Mes adresses</a>
-      <a data-section="commandes">🛒 Mes commandes</a>
-      <a data-section="parametres">⚙ Paramètres</a>
+      <a data-section="overview" class="active"><b>01</b>Cagnotte</a>
+      <a data-section="parrainage"><b>02</b>Parrainage</a>
+      <a data-section="adresses"><b>03</b>Adresses</a>
+      <a data-section="commandes"><b>04</b>Commandes</a>
+      <a data-section="parametres"><b>05</b>Réglages</a>
       <hr>
-      <a id="btn-logout" style="color:var(--red)">→ Déconnexion</a>
+      <a id="btn-logout" style="color:var(--red)">Se déconnecter</a>
     </nav>
   </aside>
 
   <div>
     <!-- Section Overview / Fidélité -->
     <section class="acc-card" id="sec-overview">
-      <h2>💎 Cagnotte SenMarché</h2>
+      <h2>Ma <i>cagnotte</i></h2>
       <p class="sub">Dès 10 000 FCFA d’achats récupérés, 1 % de chaque commande est mis de côté dans votre cagnotte (1,5 % dès 50 000 F), utilisable au site ou au dépôt.</p>
 
       <div class="stats-grid">
@@ -899,43 +1007,43 @@ setTimeout(() => {
       </div>
 
       <!-- Historique de la cagnotte -->
-      <div style="margin-top:20px;border-radius:10px;overflow:hidden;border:1px solid rgba(212,175,55,.15)">
-        <div style="background:rgba(212,175,55,.08);padding:14px 18px;border-bottom:1px solid rgba(212,175,55,.12);display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap">
-          <p style="font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin:0">Historique de votre cagnotte</p>
+      <div class="cg-box">
+        <div class="cg-head">
+          <p class="cg-title">Historique de votre cagnotte</p>
           <span style="font-size:.68rem;color:var(--stone)">Une ligne par commande</span>
         </div>
-        <div id="points-history-list" style="background:var(--bg2)">
+        <div id="points-history-list">
           <div style="padding:24px;text-align:center;color:var(--stone);font-size:.85rem">Chargement…</div>
         </div>
       </div>
 
       <!-- Tuto fidélité -->
-      <div style="margin-top:20px;border-radius:10px;overflow:hidden;border:1px solid rgba(212,175,55,.15)">
-        <div style="background:rgba(212,175,55,.08);padding:14px 18px;border-bottom:1px solid rgba(212,175,55,.12)">
-          <p style="font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin:0">Comment ça marche</p>
+      <div class="cg-box">
+        <div class="cg-head">
+          <p class="cg-title">Comment ça marche</p>
         </div>
-        <div style="padding:18px;display:flex;flex-direction:column;gap:0;background:var(--bg2)">
+        <div class="cg-body">
 
-          <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.2);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--or);flex-shrink:0">1</div>
+          <div class="cg-step">
+            <div class="cg-num">1</div>
             <div>
-              <p style="font-weight:600;color:var(--ink);font-size:.9rem;margin-bottom:4px">Achetez, gagnez du cash directement</p>
-              <p style="font-size:.82rem;color:var(--stone);line-height:1.6">Une fois vos <strong style="color:var(--or)">10 000 F d’achats</strong> atteints, chaque commande récupérée vous fait gagner <strong style="color:var(--or)">1 % de son montant</strong>, ajouté directement à votre cagnotte en FCFA. Pas de points abstraits, pas de conversion.</p>
+              <p class="cg-st">Achetez, gagnez du cash directement</p>
+              <p class="cg-sd">Une fois vos <strong class="cg-hl">10 000 F d’achats</strong> atteints, chaque commande récupérée vous fait gagner <strong class="cg-hl">1 % de son montant</strong>, ajouté directement à votre cagnotte en FCFA. Pas de points abstraits, pas de conversion.</p>
             </div>
           </div>
 
-          <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.05)">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.2);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--or);flex-shrink:0">2</div>
+          <div class="cg-step">
+            <div class="cg-num">2</div>
             <div>
-              <p style="font-weight:600;color:var(--ink);font-size:.9rem;margin-bottom:4px">Utilisez votre cagnotte</p>
-              <p style="font-size:.82rem;color:var(--stone);line-height:1.6"><strong style="color:var(--ink)">Sur le site</strong> : appliquez tout votre solde au checkout.<br><strong style="color:var(--ink)">Au dépôt</strong> : présentez votre QR code, Le vendeur déduit le montant directement.<br>Vous pouvez utiliser tout votre solde d'un coup, aucun bon à imprimer.</p>
+              <p class="cg-st">Utilisez votre cagnotte</p>
+              <p class="cg-sd"><strong style="color:var(--ink)">Sur le site</strong> : appliquez tout votre solde au checkout.<br><strong style="color:var(--ink)">Au dépôt</strong> : présentez votre QR code, Le vendeur déduit le montant directement.<br>Vous pouvez utiliser tout votre solde d'un coup, aucun bon à imprimer.</p>
             </div>
           </div>
 
           <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.2);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--or);flex-shrink:0">3</div>
+            <div class="cg-num">3</div>
             <div>
-              <p style="font-weight:600;color:var(--ink);font-size:.9rem;margin-bottom:4px">Montez de palier</p>
+              <p class="cg-st">Montez de palier</p>
               <p style="font-size:.82rem;color:var(--stone);line-height:1.6;margin-bottom:10px">Le palier se base sur le total cumulé de vos achats. Le palier Argent vous offre un bonus de 1 000 F et un taux plus élevé.</p>
               <div style="display:flex;flex-direction:column;gap:5px">
                 <div style="display:flex;align-items:center;gap:8px;font-size:.78rem"><span style="padding:2px 10px;border-radius:3px;background:#5C3A1E;color:#FFD4A3;font-weight:600;min-width:70px;text-align:center">🥉 Bronze</span><span style="color:var(--stone)">10 000 F d’achats · 1 % de chaque commande</span></div>
@@ -945,10 +1053,10 @@ setTimeout(() => {
           </div>
 
           <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid rgba(255,255,255,.05)">
-            <div style="width:36px;height:36px;border-radius:50%;background:rgba(212,175,55,.12);border:1px solid rgba(212,175,55,.2);display:grid;place-items:center;font-size:.75rem;font-weight:700;color:var(--or);flex-shrink:0">📱</div>
+            <div class="cg-num">📱</div>
             <div>
-              <p style="font-weight:600;color:var(--ink);font-size:.9rem;margin-bottom:4px">Votre carte QR</p>
-              <p style="font-size:.82rem;color:var(--stone);line-height:1.6">Appuyez sur la carte à gauche pour afficher votre QR code. Présentez-le au vendeur lors de votre retrait pour identifier votre compte et utiliser votre cagnotte automatiquement.</p>
+              <p class="cg-st">Votre carte QR</p>
+              <p class="cg-sd">Appuyez sur la carte à gauche pour afficher votre QR code. Présentez-le au vendeur lors de votre retrait pour identifier votre compte et utiliser votre cagnotte automatiquement.</p>
             </div>
           </div>
 
@@ -959,7 +1067,7 @@ setTimeout(() => {
 
     <!-- Section Parrainage -->
     <section class="acc-card" id="sec-parrainage" style="display:none">
-      <h2>🤝 Parrainage</h2>
+      <h2>Le <i>parrainage</i></h2>
       <p class="sub">Parrainez vos amis : vous gagnez <strong>500 F</strong> quand un ami récupère une commande de plus de 3 000 F (5 amis maximum, 7 dès le palier Argent).</p>
       <div class="stats-grid">
         <div class="stat"><div class="stat-v" id="pa-att">0</div><div class="stat-l">Amis inscrits</div></div>
@@ -979,37 +1087,49 @@ setTimeout(() => {
 
     <!-- Section Adresses -->
     <section class="acc-card" id="sec-adresses" style="display:none">
-      <h2>📍 Mes adresses</h2>
-      <p class="sub">Enregistrez votre domicile ou un autre lieu avec sa position : il sera proposé automatiquement à la commande.</p>
-      <div id="ad-list"></div>
-      <div style="margin-top:16px;padding:16px;border:1px solid var(--border);border-radius:10px">
-        <p style="font-weight:600;margin:0 0 10px">Ajouter une adresse</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-          <select class="input" id="ad-nom" style="flex:1;min-width:120px"><option>Domicile</option><option>Travail</option><option>Autre</option></select>
-          <input class="input" id="ad-ville" placeholder="Ville" value="Thiès" style="flex:1;min-width:120px">
-          <input class="input" id="ad-quartier" placeholder="Quartier" style="flex:1;min-width:120px">
+      <h2>Mes <i>adresses</i></h2>
+      <p class="sub">Vos lieux enregistrés, avec leur position exacte. Ils sont proposés automatiquement à la commande.</p>
+      <div class="ad-grid">
+        <div class="ad-left">
+          <div id="ad-banner" class="ad-banner" hidden></div>
+          <div class="ad-count"><b id="ad-count">0</b> / <span id="ad-max">5</span> adresses enregistrées</div>
+          <div id="ad-list"></div>
+          <div id="ad-form" class="ad-form">
+            <p id="ad-form-title" class="ad-form-title">Ajouter une adresse</p>
+            <div class="ad-row">
+              <select class="input" id="ad-nom"><option>Domicile</option><option>Travail</option><option>Autre</option></select>
+              <input class="input" id="ad-ville" placeholder="Ville" value="Thiès">
+            </div>
+            <input class="input" id="ad-quartier" placeholder="Quartier (obligatoire)" list="ad-qlist" autocomplete="off">
+            <datalist id="ad-qlist"></datalist>
+            <div id="ad-qsug" class="ad-qsug" hidden></div>
+            <input class="input" id="ad-adresse" placeholder="Rue, numéro de villa">
+            <input class="input" id="ad-repere" placeholder="Repère pour vous trouver (ex. en face de la pharmacie)">
+            <p class="ad-hint">Touchez la carte pour placer le repère, ou déplacez-le. Plus il est précis, plus la livraison est facile.</p>
+            <div class="ad-row">
+              <button type="button" id="ad-loc" class="ad-btn">Ma position</button>
+              <button type="button" id="ad-save" class="ad-btn ad-btn-main">Enregistrer</button>
+              <button type="button" id="ad-cancel" class="ad-btn" hidden>Annuler</button>
+            </div>
+          </div>
         </div>
-        <input class="input" id="ad-adresse" placeholder="Rue, repère, indications pour vous trouver" style="width:100%">
-        <div id="ad-map" style="height:240px;margin:10px 0;border-radius:10px;overflow:hidden;background:#e9e4da"></div>
-        <p style="font-size:.76rem;color:var(--stone);margin:0 0 10px">Touchez la carte ou déplacez le repère pour placer votre position exacte.</p>
-        <div style="display:flex;gap:8px;flex-wrap:wrap">
-          <button type="button" id="ad-loc" style="padding:10px 16px;border-radius:8px;border:1px solid var(--border);background:transparent;color:var(--ink);font-weight:600;cursor:pointer">📍 Utiliser ma position</button>
-          <button type="button" id="ad-save" style="padding:10px 16px;border-radius:8px;border:0;background:var(--or);color:#fff;font-weight:600;cursor:pointer">Enregistrer cette adresse</button>
+        <div class="ad-right">
+          <div class="ad-legend"><span><i style="background:#A3193F"></i>Domicile</span><span><i style="background:#1F2C6B"></i>Travail</span><span><i style="background:#0E4D3A"></i>Autre</span><span><i style="background:#F5AE00"></i>Nouveau repère</span></div>
+          <div id="ad-map" class="ad-map"></div>
         </div>
-        <p id="ad-msg" style="font-size:.8rem;color:var(--stone);margin:8px 0 0"></p>
       </div>
     </section>
 
     <!-- Section Commandes -->
     <section class="acc-card" id="sec-commandes" style="display:none">
-      <h2>🛒 Mes commandes</h2>
+      <h2>Mes <i>commandes</i></h2>
       <p class="sub">Historique de toutes vos commandes SenMarché.</p>
       <div id="cmd-list"><div class="loading">Chargement...</div></div>
     </section>
 
     <!-- Section Paramètres -->
     <section class="acc-card" id="sec-parametres" style="display:none">
-      <h2>⚙ Paramètres du compte</h2>
+      <h2>Mes <i>réglages</i></h2>
       <p class="sub">Modifiez vos informations personnelles.</p>
       <div class="field">
         <label>Nom complet</label>
@@ -1072,6 +1192,12 @@ setTimeout(() => {
           <select class="input" id="pref-creneau"><option value="indifferent">Peu importe</option><option value="matin">Le matin</option><option value="apres-midi">L’après-midi</option><option value="soir">Le soir</option></select></div>
       </div>
       <p style="font-size:.72rem;color:var(--stone);margin:0 0 4px">N’oubliez pas de cliquer sur « Enregistrer » en haut de cette page.</p>
+
+      <div class="divider" style="margin:28px 0"></div>
+
+      <h3 style="font-family:var(--ff-d);font-weight:400;font-size:1.1rem;margin-bottom:4px;color:var(--ink)">Autorisations de cet appareil</h3>
+      <p style="font-size:.82rem;color:var(--stone);margin-bottom:14px">Vous pouvez les changer à tout moment.</p>
+      <div id="perm-list"></div>
 
       <div class="divider" style="margin:28px 0"></div>
 
@@ -1252,7 +1378,7 @@ function renderCarte(c, nom, tier, solde){
   document.getElementById('side-email').textContent = u.email || u.phone || '';
   
   renderParrainage(c);
-  adLoad(); adBind();
+  adLoad(); adBind(); renderPerms();
   /* ─── Carte fidélité (cagnotte) ─── */
   const solde = c?.cagnotte_solde || 0;
   const totalDepense = c?.total_depense || 0;
@@ -1506,61 +1632,165 @@ async function renderParrainage(c){
   } catch (e) {}
 }
 
-/* ═══ Mes adresses : liste + ajout avec position sur la carte ═══ */
+/* ═══ Mes adresses v2 : liste, modification, carte en couleurs ═══ */
+const AD_MAX = 5;
+const AD_COL = { Domicile: '#A3193F', Travail: '#1F2C6B', Autre: '#0E4D3A' };
 const escAd = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
-let _adMap = null, _adMk = null, _adPin = null;
-async function adReverse(ll){
-  try {
-    const j = await (await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&accept-language=fr&lat=' + ll.lat + '&lon=' + ll.lng)).json();
-    const a = (j && j.address) || {};
-    const set = (id, v) => { const el = document.getElementById(id); if (el && !el.value && v) el.value = v; };
-    set('ad-quartier', a.neighbourhood || a.suburb || a.quarter || a.city_district || '');
-    set('ad-adresse', [a.road, a.house_number].filter(Boolean).join(' '));
-  } catch (e) {}
+const adEl = id => document.getElementById(id);
+const gmapsUrl = (lat, lng) => 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
+let _adMap = null, _adRows = [], _adMk = {}, _adDraft = null, _adDraftMk = null, _adEditId = null, _adSug = '';
+function pinIcon(color, big){
+  const s = big ? 1.3 : 1;
+  return L.divIcon({ className: 'ad-pin', iconSize: [30 * s, 40 * s], iconAnchor: [15 * s, 39 * s],
+    html: '<svg width="' + 30 * s + '" height="' + 40 * s + '" viewBox="0 0 30 40"><path d="M15 39C15 39 28 25 28 14.5A13 13 0 0 0 2 14.5C2 25 15 39 15 39Z" fill="' + color + '" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14.5" r="5" fill="#fff"/></svg>' });
 }
-function adSetPin(ll, reverse){
-  _adPin = { lat: ll.lat, lng: ll.lng };
-  if (!_adMap) return;
-  if (_adMk) _adMk.setLatLng(ll);
-  else { _adMk = L.marker(ll, { draggable: true }).addTo(_adMap); _adMk.on('dragend', e => adSetPin(e.target.getLatLng(), true)); }
-  if (reverse) adReverse(ll);
+function adBanner(msg, ok){
+  const b = adEl('ad-banner'); if (!b) return;
+  b.hidden = false; b.className = 'ad-banner ' + (ok === false ? 'err' : 'ok'); b.textContent = msg;
+  clearTimeout(adBanner._t); adBanner._t = setTimeout(() => { b.hidden = true; }, 6000);
+  b.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 function adInitMap(){
-  const el = document.getElementById('ad-map'); if (!el || !window.L) return;
-  if (_adMap) { setTimeout(() => _adMap.invalidateSize(), 80); return; }
+  const el = adEl('ad-map'); if (!el || !window.L) return;
+  if (_adMap) { setTimeout(() => { _adMap.invalidateSize(); adFit(); }, 80); return; }
   _adMap = L.map('ad-map', { zoomControl: true, attributionControl: false }).setView([14.791, -16.926], 13);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(_adMap);
-  _adMap.on('click', e => adSetPin(e.latlng, true));
-  setTimeout(() => _adMap.invalidateSize(), 120);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd' }).addTo(_adMap);
+  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap · © CARTO').addTo(_adMap);
+  _adMap.on('click', e => adSetDraft(e.latlng, true));
+  setTimeout(() => { _adMap.invalidateSize(); adDrawMarkers(); adFit(); }, 120);
+}
+function adDrawMarkers(){
+  if (!_adMap) return;
+  Object.values(_adMk).forEach(m => _adMap.removeLayer(m)); _adMk = {};
+  _adRows.filter(r => r.lat && r.lng && String(r.id) !== String(_adEditId)).forEach(r => {
+    _adMk[r.id] = L.marker([r.lat, r.lng], { icon: pinIcon(AD_COL[r.nom] || AD_COL.Autre) }).addTo(_adMap)
+      .bindTooltip(escAd(r.nom) + (r.quartier ? ' · ' + escAd(r.quartier) : ''), { direction: 'top', offset: [0, -36] });
+  });
+}
+function adFit(){
+  if (!_adMap) return;
+  const pts = _adRows.filter(r => r.lat && r.lng).map(r => [r.lat, r.lng]);
+  if (_adDraft) pts.push([_adDraft.lat, _adDraft.lng]);
+  if (pts.length > 1) _adMap.fitBounds(pts, { padding: [50, 50], maxZoom: 16 });
+  else if (pts.length === 1) _adMap.setView(pts[0], 16);
+}
+async function adReverse(ll){
+  try {
+    const j = await (await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&zoom=18&addressdetails=1&accept-language=fr&lat=' + ll.lat + '&lon=' + ll.lng)).json();
+    const a = (j && j.address) || {};
+    const q = a.neighbourhood || a.suburb || a.quarter || a.city_district || a.residential || a.hamlet || a.village || '';
+    const vil = a.city || a.town || a.municipality || a.county || '';
+    if (vil && !adEl('ad-ville').value.trim()) adEl('ad-ville').value = vil;
+    _adSug = q;
+    const sug = adEl('ad-qsug');
+    if (q) {
+      const dl = adEl('ad-qlist'); if (dl && ![...dl.options].some(o => o.value === q)) dl.insertAdjacentHTML('beforeend', '<option value="' + escAd(q) + '">');
+      if (!adEl('ad-quartier').value.trim()) adEl('ad-quartier').value = q;
+      sug.hidden = adEl('ad-quartier').value.trim() === q;
+      sug.innerHTML = 'Quartier détecté sur la carte : <b>' + escAd(q) + '</b> <button type="button" id="ad-quse">Utiliser</button>';
+      const u = adEl('ad-quse'); if (u) u.onclick = () => { adEl('ad-quartier').value = q; sug.hidden = true; };
+    } else sug.hidden = true;
+    const road = [a.road, a.house_number].filter(Boolean).join(' ');
+    if (road && !adEl('ad-adresse').value.trim()) adEl('ad-adresse').value = road;
+  } catch (e) {}
+}
+function adSetDraft(ll, reverse){
+  if (!_adMap) return;
+  if (!_adEditId && _adRows.length >= AD_MAX) { adBanner('Limite de ' + AD_MAX + ' adresses atteinte : modifiez ou supprimez-en une.', false); return; }
+  _adDraft = { lat: ll.lat, lng: ll.lng };
+  if (_adDraftMk) _adDraftMk.setLatLng(ll);
+  else { _adDraftMk = L.marker(ll, { draggable: true, icon: pinIcon('#F5AE00', true), zIndexOffset: 1000 }).addTo(_adMap); _adDraftMk.on('dragend', e => adSetDraft(e.target.getLatLng(), true)); }
+  if (reverse) adReverse(ll);
+}
+function adResetForm(){
+  _adEditId = null; _adDraft = null; _adSug = '';
+  if (_adDraftMk && _adMap) { _adMap.removeLayer(_adDraftMk); } _adDraftMk = null;
+  ['ad-quartier', 'ad-adresse', 'ad-repere'].forEach(id => { adEl(id).value = ''; });
+  adEl('ad-qsug').hidden = true; adEl('ad-nom').value = 'Domicile';
+  adEl('ad-form-title').textContent = 'Ajouter une adresse'; adEl('ad-cancel').hidden = true; adEl('ad-save').textContent = 'Enregistrer';
+  adDrawMarkers();
+}
+function adStartEdit(r){
+  _adEditId = r.id;
+  adEl('ad-nom').value = AD_COL[r.nom] ? r.nom : 'Autre'; adEl('ad-ville').value = r.ville || ''; adEl('ad-quartier').value = r.quartier || '';
+  adEl('ad-adresse').value = r.adresse || ''; adEl('ad-repere').value = '';
+  adEl('ad-form-title').textContent = 'Modifier : ' + r.nom; adEl('ad-cancel').hidden = false; adEl('ad-save').textContent = 'Mettre à jour';
+  adInitMap();
+  if (r.lat && r.lng && _adMap) { adDrawMarkers(); adSetDraft({ lat: r.lat, lng: r.lng }, false); _adMap.setView([r.lat, r.lng], 17); }
+  adEl('ad-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+function adRender(){
+  const box = adEl('ad-list'); if (!box) return;
+  adEl('ad-count').textContent = _adRows.length; adEl('ad-max').textContent = AD_MAX;
+  box.innerHTML = _adRows.length ? _adRows.map(a => {
+    const c = AD_COL[a.nom] || AD_COL.Autre;
+    const share = a.lat ? 'https://wa.me/?text=' + encodeURIComponent('📍 ' + a.nom + ' — ' + [a.adresse, a.quartier, a.ville].filter(Boolean).join(', ') + '\n' + gmapsUrl(a.lat, a.lng)) : '';
+    return '<div class="ad-item" data-id="' + escAd(a.id) + '" style="--c:' + c + '"><div class="ad-txt"><strong><i></i>' + escAd(a.nom) + '</strong><span>' + escAd([a.quartier, a.ville].filter(Boolean).join(', ')) + '</span><small>' + escAd(a.adresse || '') + '</small></div><div class="ad-act">' +
+      (a.lat ? '<button type="button" data-act="view">Voir</button>' : '') + '<button type="button" data-act="edit">Modifier</button>' + (share ? '<a href="' + share + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '<button type="button" data-act="del" class="danger">Supprimer</button></div></div>';
+  }).join('') : '<p class="ad-empty">Aucune adresse pour le moment. Placez un repère sur la carte pour commencer.</p>';
+  box.querySelectorAll('.ad-item').forEach(el => {
+    const r = _adRows.find(x => String(x.id) === el.dataset.id);
+    el.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
+      if (b.dataset.act === 'view' && r && _adMap) { adInitMap(); _adMap.flyTo([r.lat, r.lng], 17, { duration: .6 }); const m = _adMk[r.id]; if (m) m.openTooltip(); adEl('ad-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      if (b.dataset.act === 'edit' && r) adStartEdit(r);
+      if (b.dataset.act === 'del' && r && confirm('Supprimer l’adresse « ' + r.nom + ' » ?')) {
+        try { const { error } = await SE.sb.from('adresses_clients').delete().eq('id', r.id); if (error) throw error; adBanner('Adresse supprimée.'); if (String(_adEditId) === String(r.id)) adResetForm(); await adLoad(); }
+        catch (e) { adBanner('Suppression impossible pour le moment.', false); }
+      }
+    });
+  });
+  const dl = adEl('ad-qlist'); if (dl) { const set = new Set([...dl.options].map(o => o.value)); _adRows.forEach(r => { if (r.quartier && !set.has(r.quartier)) { dl.insertAdjacentHTML('beforeend', '<option value="' + escAd(r.quartier) + '">'); set.add(r.quartier); } }); }
+  const full = _adRows.length >= AD_MAX && !_adEditId;
+  adEl('ad-form').classList.toggle('locked', full);
+  adEl('ad-save').disabled = full;
+  adDrawMarkers(); adFit();
 }
 async function adLoad(){
-  const box = document.getElementById('ad-list'); if (!box) return;
-  let rows = [];
-  try { const { data } = await SE.sb.from('adresses_clients').select('*').eq('client_id', SE.Auth.currentUser.id).order('id'); rows = data || []; } catch (e) {}
-  box.innerHTML = rows.length ? rows.map(a => `<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 14px;border:1px solid var(--border);border-radius:10px;margin-bottom:8px"><div><strong>${escAd(a.nom)}</strong><div style="font-size:.82rem;color:var(--stone)">${escAd([a.adresse, a.quartier, a.ville].filter(Boolean).join(', '))}</div></div><div style="display:flex;gap:12px;flex-shrink:0">${a.lat ? `<a target="_blank" rel="noopener" href="https://www.google.com/maps?q=${a.lat},${a.lng}" style="font-size:.8rem;color:var(--or)">Voir</a>` : ''}<button type="button" data-ad-del="${escAd(a.id)}" style="font-size:.8rem;color:var(--red);background:none;border:0;cursor:pointer">Supprimer</button></div></div>`).join('') : '<p style="font-size:.85rem;color:var(--stone)">Aucune adresse enregistrée pour le moment.</p>';
-  box.querySelectorAll('[data-ad-del]').forEach(b => b.onclick = async () => { try { await SE.sb.from('adresses_clients').delete().eq('id', b.dataset.adDel); } catch (e) {} adLoad(); });
+  try { const { data } = await SE.sb.from('adresses_clients').select('*').eq('client_id', SE.Auth.currentUser.id).order('id'); _adRows = data || []; } catch (e) { _adRows = []; }
+  adRender();
 }
 function adBind(){
   if (window._adBound) return; window._adBound = true;
   document.querySelectorAll('.side-nav a[data-section="adresses"]').forEach(a => a.addEventListener('click', () => setTimeout(adInitMap, 60)));
-  const msg = m => { const el = document.getElementById('ad-msg'); if (el) el.textContent = m; };
-  const loc = document.getElementById('ad-loc');
-  if (loc) loc.onclick = () => {
-    if (!navigator.geolocation) { msg('Position indisponible sur cet appareil.'); return; }
-    msg('Recherche de votre position…');
-    navigator.geolocation.getCurrentPosition(p => { adInitMap(); const ll = { lat: p.coords.latitude, lng: p.coords.longitude }; if (_adMap) _adMap.setView(ll, 17); adSetPin(ll, true); msg('Position trouvée. Vous pouvez déplacer le repère.'); },
-      () => msg('Position refusée : touchez la carte pour placer le repère.'), { enableHighAccuracy: true, timeout: 12000 });
+  adEl('ad-loc').onclick = () => {
+    if (!navigator.geolocation) { adBanner('Position indisponible sur cet appareil.', false); return; }
+    adBanner('Recherche de votre position…');
+    navigator.geolocation.getCurrentPosition(p => { adInitMap(); const ll = { lat: p.coords.latitude, lng: p.coords.longitude }; if (_adMap) _adMap.setView(ll, 17); adSetDraft(ll, true); adBanner('Position trouvée : vous pouvez déplacer le repère pour l’ajuster.'); },
+      () => adBanner('Position refusée par le navigateur : touchez la carte pour placer le repère.', false), { enableHighAccuracy: true, timeout: 12000 });
   };
-  const sv = document.getElementById('ad-save');
-  if (sv) sv.onclick = async () => {
-    const v = id => (document.getElementById(id) || {}).value || '';
-    if (!_adPin && !v('ad-adresse').trim()) { msg('Placez votre position sur la carte ou écrivez une adresse.'); return; }
+  adEl('ad-cancel').onclick = adResetForm;
+  adEl('ad-quartier').addEventListener('input', () => { const s = adEl('ad-qsug'); if (_adSug) s.hidden = adEl('ad-quartier').value.trim() === _adSug; });
+  adEl('ad-save').onclick = async () => {
+    const v = id => (adEl(id).value || '').trim();
+    if (!v('ad-quartier')) { adBanner('Indiquez le quartier : c’est ce qui nous permet de vous livrer vite.', false); adEl('ad-quartier').focus(); return; }
+    if (!_adDraft && !v('ad-adresse')) { adBanner('Placez votre position sur la carte ou écrivez la rue.', false); return; }
+    const payload = { nom: v('ad-nom'), ville: v('ad-ville'), quartier: v('ad-quartier'), adresse: [v('ad-adresse'), v('ad-repere') ? '(' + v('ad-repere') + ')' : ''].filter(Boolean).join(' '), lat: _adDraft ? _adDraft.lat : null, lng: _adDraft ? _adDraft.lng : null };
+    adEl('ad-save').disabled = true;
     try {
-      const { error } = await SE.sb.from('adresses_clients').insert([{ client_id: SE.Auth.currentUser.id, nom: v('ad-nom'), ville: v('ad-ville').trim(), quartier: v('ad-quartier').trim(), adresse: v('ad-adresse').trim(), lat: _adPin ? _adPin.lat : null, lng: _adPin ? _adPin.lng : null }]);
-      if (error) throw error;
-      msg('Adresse enregistrée ✓'); ['ad-quartier', 'ad-adresse'].forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; }); adLoad();
-    } catch (e) { msg('Impossible d’enregistrer pour le moment. Réessayez ou écrivez-nous sur WhatsApp.'); }
+      const q = _adEditId ? SE.sb.from('adresses_clients').update(payload).eq('id', _adEditId) : SE.sb.from('adresses_clients').insert([{ client_id: SE.Auth.currentUser.id, ...payload }]);
+      const { error } = await q; if (error) throw error;
+      const edited = !!_adEditId; adResetForm(); await adLoad();
+      adBanner('✓ Adresse « ' + payload.nom + ' » ' + (edited ? 'mise à jour.' : 'enregistrée.') + ' Vous pouvez en ajouter une autre.');
+      const last = edited ? null : document.querySelector('.ad-item:last-child'); if (last) { last.classList.add('flash'); setTimeout(() => last.classList.remove('flash'), 2200); }
+    } catch (e) { adBanner(/limite/i.test(String(e && e.message)) ? 'Limite de ' + AD_MAX + ' adresses atteinte.' : 'Impossible d’enregistrer pour le moment. Réessayez ou écrivez-nous sur WhatsApp.', false); }
+    adEl('ad-save').disabled = false;
   };
+}
+
+/* ═══ Autorisations de l'appareil : localisation, notifications ═══ */
+async function permState(name){ try { return (await navigator.permissions.query({ name })).state; } catch (e) { return 'unknown'; } }
+async function renderPerms(){
+  const box = adEl('perm-list'); if (!box) return;
+  const geo = await permState('geolocation');
+  const notif = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const row = (id, titre, desc, state, btn) => '<div class="perm-row"><div><p class="perm-t">' + titre + '</p><p class="perm-d">' + desc + '</p></div><div class="perm-s">' + state + (btn ? '<button type="button" id="' + id + '">' + btn + '</button>' : '') + '</div></div>';
+  box.innerHTML =
+    row('perm-geo', 'Localisation', 'Pour retrouver votre position en un geste sur la carte et à la commande. Elle n’est jamais partagée sans votre action.',
+        geo === 'granted' ? '<span class="perm-ok">Autorisée</span>' : geo === 'denied' ? '<span class="perm-no">Refusée — à changer dans les réglages du navigateur</span>' : '', geo === 'granted' || geo === 'denied' ? '' : 'Autoriser') +
+    row('perm-notif', 'Notifications de l’application', notif === 'unsupported' ? 'Non disponibles sur cet appareil.' : 'Une alerte quand le statut d’une commande change, tant que l’application est ouverte. Pour être prévenu hors de l’application, nous continuons par WhatsApp.',
+        notif === 'granted' ? '<span class="perm-ok">Activées</span>' : notif === 'denied' ? '<span class="perm-no">Refusées — à changer dans les réglages du navigateur</span>' : '', notif === 'default' ? 'Activer' : '');
+  const g = adEl('perm-geo'); if (g) g.onclick = () => navigator.geolocation.getCurrentPosition(renderPerms, renderPerms);
+  const n = adEl('perm-notif'); if (n) n.onclick = async () => { try { await Notification.requestPermission(); } catch (e) {} renderPerms(); };
 }
 
 /* Navigation entre sections */

@@ -229,7 +229,7 @@
   .no-print,#invoice-close{display:none!important}
 }
 </style>
-<style>.bt-lbl{font-size:.74rem;line-height:1.25}
+<style>.sm-pin{background:none;border:0}.bt-lbl{font-size:.74rem;line-height:1.25}
 #edit-card input,#edit-card textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;margin:.25rem 0 .7rem;box-sizing:border-box}
 #edit-card label{font-size:.78rem;color:var(--stone);display:block}</style>
 </head>
@@ -270,6 +270,7 @@
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+<script src="qrcode-generator.js"></script>
 <script src="app.js"></script>
 <script>
 const params = new URLSearchParams(window.location.search);
@@ -471,7 +472,8 @@ function render(cmd){
         </div>`;
     } else {
       const point = pointChoisi || pointsRetrait[0];
-      const dirUrl = `https://www.google.com/maps/dir/?api=1&destination=${point.lat},${point.lng}`;
+      const dirUrl = `https://www.google.com/maps/search/?api=1&query=${point.lat},${point.lng}`;
+      const shareUrl = 'https://wa.me/?text=' + encodeURIComponent('📍 ' + (point.label || 'Point de retrait SenMarché') + (point.adresse ? ' — ' + point.adresse : '') + '\n' + dirUrl);
       mapHTML = `
         <div class="detail-card" id="depot-map-card" data-lat="${point.lat}" data-lng="${point.lng}">
           <h3>${cmd.statut === 'prete_retrait' ? '📍 Où récupérer votre commande' : '📍 Où vous pourrez la récupérer'}</h3>
@@ -482,6 +484,7 @@ function render(cmd){
           <div style="display:flex;gap:.6rem;flex-wrap:wrap">
             <a href="${dirUrl}" target="_blank" rel="noopener" class="btn-action" style="background:var(--or);color:#fff;flex:1;text-align:center;min-width:160px">🧭 Ouvrir dans Maps</a>
             <button id="btn-locate-me" class="btn-action btn-back" style="flex:1;min-width:160px">📌 Tracer l'itinéraire</button>
+            <a href="${shareUrl}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:160px">📲 Envoyer la position</a>
           </div>
         </div>`;
     }
@@ -490,12 +493,13 @@ function render(cmd){
   if (isLivraison && !isAnnulee && cmd.statut !== 'livree') {
     let dl = Number(cmd.livraison_lat), dg = Number(cmd.livraison_lng);
     if (!(dl && dg)) { const mm = String(cmd.notes || '').match(/maps\?q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/); if (mm) { dl = parseFloat(mm[1]); dg = parseFloat(mm[2]); } }
-    const gUrl = (dl && dg) ? 'https://www.google.com/maps?q=' + dl + ',' + dg : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cmd.adresse_livraison || '');
+    const gUrl = (dl && dg) ? 'https://www.google.com/maps/search/?api=1&query=' + dl + ',' + dg : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cmd.adresse_livraison || '');
     mapHTML = `<div class="detail-card" id="depot-map-card"${(dl && dg) ? ' data-lat="' + dl + '" data-lng="' + dg + '"' : ''}>
       <h3>📍 Adresse de livraison</h3>
       ${(dl && dg) ? '<div id="leaflet-map" style="height:220px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:.85rem;background:#e9e4da"></div>' : ''}
       <p style="font-size:.9rem;color:var(--ink);margin:0 0 .75rem"><strong>${escH(cmd.adresse_livraison || 'Adresse à confirmer')}</strong></p>
-      <a href="${gUrl}" target="_blank" rel="noopener" class="btn-action btn-back" style="display:block;text-align:center">🧭 Ouvrir dans Maps</a>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a href="${gUrl}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:150px">🧭 Ouvrir dans Maps</a>
+      <a href="https://wa.me/?text=${encodeURIComponent('📍 Livraison SenMarché — ' + (cmd.adresse_livraison || '') + '\n' + gUrl)}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:150px">📲 Envoyer la position</a></div>
     </div>`;
   }
 
@@ -772,10 +776,16 @@ function render(cmd){
   }
 }
 
+function pinIcon(color) {
+  return L.divIcon({ className: 'sm-pin', iconSize: [30, 40], iconAnchor: [15, 39],
+    html: '<svg width="30" height="40" viewBox="0 0 30 40"><path d="M15 39C15 39 28 25 28 14.5A13 13 0 0 0 2 14.5C2 25 15 39 15 39Z" fill="' + color + '" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14.5" r="5" fill="#fff"/></svg>' });
+}
 function initLeafletMap(lat, lng, label) {
-  const map = L.map('leaflet-map', { zoomControl: true, attributionControl: false }).setView([lat, lng], 14);
-  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
-  L.marker([lat, lng]).addTo(map).bindPopup(label || 'Point de retrait').openPopup();
+  const map = L.map('leaflet-map', { zoomControl: true, attributionControl: false }).setView([lat, lng], 16);
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd' }).addTo(map);
+  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap · © CARTO').addTo(map);
+  L.marker([lat, lng], { icon: pinIcon('#A3193F') }).addTo(map).bindTooltip(label || 'Point de retrait', { permanent: true, direction: 'top', offset: [0, -36] });
+  map.panBy([0, -24], { animate: false });
   return map;
 }
 
@@ -789,9 +799,11 @@ async function drawRoute(map, fromLat, fromLng, toLat, toLng, distEl) {
   const coords = route.geometry.coordinates.map(c => [c[1], c[0]]);
 
   if (map._seRoute) map.removeLayer(map._seRoute);
-  map._seRoute = L.polyline(coords, { color: '#C4531A', weight: 4 }).addTo(map);
-  L.marker([fromLat, fromLng]).addTo(map).bindPopup('Vous êtes ici');
-  map.fitBounds(map._seRoute.getBounds(), { padding: [24, 24] });
+  map._seRoute = L.polyline(coords, { color: '#1F2C6B', weight: 5, opacity: .85 }).addTo(map);
+  if (map._seMe) map.removeLayer(map._seMe);
+  map._seMe = L.marker([fromLat, fromLng], { icon: pinIcon('#1F2C6B') }).addTo(map).bindTooltip('Vous êtes ici', { direction: 'top', offset: [0, -36] });
+  map.closePopup();
+  map.fitBounds(map._seRoute.getBounds(), { paddingTopLeft: [40, 60], paddingBottomRight: [40, 40], maxZoom: 16 });
 
   const km = (route.distance / 1000).toFixed(1);
   const min = Math.round(route.duration / 60);
@@ -805,7 +817,9 @@ function haversineKm(lat1, lon1, lat2, lon2) {
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
 }
 
+const INVOICE_SIGNER = 'Ahmed Diouf';
 function showInvoice(cmd, items) {
+  const stampDate = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
   const date = cmd.created_at ? new Date(cmd.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}) : '—';
   const rows = (items||[]).map(it => `
     <tr>
@@ -848,6 +862,30 @@ function showInvoice(cmd, items) {
           </div>
         </div>
       </div>
+      <div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;flex-wrap:wrap;margin-bottom:1.4rem">
+        <div style="min-width:190px">
+          <div style="font-size:.7rem;color:#777;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">Pour SenMarché</div>
+          <div style="min-height:58px;display:flex;align-items:flex-end;border-bottom:1.5px solid #1a1a1a;padding-bottom:2px">
+            <img src="signature.png" alt="Signature" style="height:54px" onerror="this.outerHTML='<span style=&quot;font:italic 600 1.7rem Georgia,serif;transform:rotate(-3deg);display:inline-block;color:#1F2C6B&quot;>${INVOICE_SIGNER}</span>'">
+          </div>
+          <div style="font-size:.72rem;color:#666;margin-top:.25rem">${INVOICE_SIGNER}</div>
+        </div>
+        <svg viewBox="0 0 160 160" width="128" height="128" style="transform:rotate(-9deg);mix-blend-mode:multiply" aria-label="Tampon SenMarché">
+          <defs><path id="stp" d="M80,80 m-57,0 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0"/></defs>
+          <circle cx="80" cy="80" r="75" fill="none" stroke="#A3193F" stroke-width="3.5"/><circle cx="80" cy="80" r="69" fill="none" stroke="#A3193F" stroke-width="1"/><circle cx="80" cy="80" r="41" fill="none" stroke="#A3193F" stroke-width="1.5"/>
+          <text font-family="Arial Black,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#A3193F" letter-spacing="2.4"><textPath href="#stp" textLength="350" lengthAdjust="spacing">SENMARCHÉ · THIÈS · SÉNÉGAL ·</textPath></text>
+          <text x="80" y="78" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="19" font-weight="900" fill="#A3193F">PAYÉ</text>
+          <text x="80" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#A3193F">${stampDate}</text>
+        </svg>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;border:1.5px dashed #bbb;border-radius:6px;padding:.8rem 1rem;margin-bottom:1rem">
+        <div id="inv-qr" style="width:84px;height:84px;flex:none;background:#fff"></div>
+        <div style="font-size:.72rem;color:#555;line-height:1.5">
+          <div style="font-weight:700;color:#1a1a1a">Facture authentifiable</div>
+          <div>Code : <b id="inv-code" style="font-family:ui-monospace,Menlo,monospace;letter-spacing:.08em;color:#1a1a1a">…</b></div>
+          <div>Scannez le QR code ou rendez-vous sur <b>${location.host}/verification.html</b> pour vérifier cette facture.</div>
+        </div>
+      </div>
       <p style="font-size:.72rem;color:#999;text-align:center;border-top:1px solid #e5e0d8;padding-top:1rem">
         Paiement effectué à la récupération · Merci de votre confiance — SenMarché
       </p>
@@ -865,6 +903,19 @@ function showInvoice(cmd, items) {
     `Facture SenMarché — ${cmd.numero||''}\n${date}\n\n${waLines}\n\nTotal : ${SE.fprix(cmd.total_ttc||0)}\n\nMerci de votre confiance !`
   );
   document.getElementById('invoice-wa').href = `https://wa.me/221778038874?text=${waText}`;
+
+  /* Code d'authenticité calculé par le serveur (RPC code_facture) + QR vers la page de vérification */
+  (async () => {
+    try {
+      const { data, error } = await SE.sb.rpc('code_facture', { p_numero: cmd.numero });
+      const codeEl = document.getElementById('inv-code'), qrEl = document.getElementById('inv-qr');
+      if (error || !data) { if (codeEl) codeEl.textContent = 'indisponible'; return; }
+      codeEl.textContent = data;
+      const q = qrcode(0, 'M'); q.addData(location.origin + '/verification.html?n=' + encodeURIComponent(cmd.numero) + '&c=' + encodeURIComponent(data)); q.make();
+      qrEl.innerHTML = q.createSvgTag({ cellSize: 3, margin: 0, scalable: true });
+      qrEl.firstChild.style.cssText = 'width:100%;height:100%;display:block';
+    } catch (e) { const c = document.getElementById('inv-code'); if (c) c.textContent = 'indisponible'; }
+  })();
 
   document.getElementById('invoice-close').addEventListener('click', () => overlay.remove());
   overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });

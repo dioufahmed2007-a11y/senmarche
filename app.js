@@ -789,6 +789,7 @@ SE.OrderNotif = {
   showBigNotif({numero, newStatut}){
     const info = this.STATUT_MESSAGES[newStatut];
     if (!info) return;
+    try { if (document.hidden && window.Notification && Notification.permission === 'granted') new Notification('SenMarché — ' + info.title, { body: 'Commande ' + numero + ' : ' + info.msg, icon: 'icon-192.png' }); } catch (e) {}
 
     const overlay = document.createElement('div');
     overlay.style.cssText = `
@@ -888,6 +889,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch(e){ console.warn('Notif check failed:', e); }
   }
   setTimeout(checkOrderNotifs, 1500);
+  setInterval(() => { if (SE.Auth && SE.Auth.currentUser) checkOrderNotifs(); }, 90000);   // alertes tant que l'application est ouverte
 });
 
 

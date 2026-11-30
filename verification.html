@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vérification de facture — SenMarché</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="base.css">
+<link rel="stylesheet" href="styles-dark.css">
+<link rel="stylesheet" href="marche.css">
+<style>
+body{padding-top:56px}
+.v-wrap{max-width:520px;margin:0 auto;padding:clamp(2rem,8vw,4rem) var(--pad,1.25rem)}
+.v-brand{font:800 1.4rem var(--m-display);letter-spacing:-.02em;margin-bottom:1.6rem}.v-brand span{color:var(--m-acc-bissap)}
+.v-card{background:var(--card);border:2px solid var(--ink);border-radius:16px;box-shadow:6px 6px 0 var(--ink);padding:1.6rem}
+.v-state{font:800 clamp(1.6rem,6vw,2.1rem)/1.05 var(--m-display);letter-spacing:-.03em;margin:0 0 1rem}
+.v-ok{color:#0B6B3F}.v-no{color:var(--m-acc-bissap)}
+.v-row{display:flex;justify-content:space-between;gap:1rem;padding:.7rem 0;border-top:2px dashed var(--border);font:600 .95rem var(--m-body)}
+.v-row b{font-weight:800}.v-note{font:600 .8rem/1.5 var(--m-body);color:var(--stone);margin-top:1rem}
+.v-form{display:grid;gap:.6rem;margin-top:1rem}.v-form input{padding:.8rem;border:2px solid var(--ink);border-radius:10px;font:700 1rem var(--m-body);background:var(--card);color:var(--ink);text-transform:uppercase}
+.v-form button{padding:.85rem;border:2px solid var(--ink);border-radius:10px;background:var(--m-safran);color:var(--m-on-safran);font:800 .95rem var(--m-body);cursor:pointer;box-shadow:3px 3px 0 var(--ink)}
+</style>
+</head>
+<body>
+<div class="v-wrap">
+  <div class="v-brand">Sen<span>·</span>Marché</div>
+  <div class="v-card" id="card"><p class="v-state">Vérification…</p></div>
+  <p class="v-note">Cette page confirme qu’une facture a bien été émise par SenMarché. Elle n’affiche aucune information personnelle.</p>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="app.js"></script>
+<script>
+(async () => {
+  const box = document.getElementById('card');
+  const p = new URLSearchParams(location.search);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
+  function form(n, c, msg) {
+    box.innerHTML = (msg ? '<p class="v-state v-no">' + msg + '</p>' : '<p class="v-state">Vérifier une facture</p>') +
+      '<div class="v-form"><input id="n" placeholder="Numéro (ex. SM-0001)" value="' + esc(n) + '"><input id="c" placeholder="Code d’authenticité" value="' + esc(c) + '"><button id="go">Vérifier</button></div>';
+    document.getElementById('go').onclick = () => { location.search = '?n=' + encodeURIComponent(document.getElementById('n').value) + '&c=' + encodeURIComponent(document.getElementById('c').value); };
+  }
+  const n = (p.get('n') || '').trim(), c = (p.get('c') || '').trim();
+  if (!n || !c) { form(n, c, ''); return; }
+  try {
+    for (let i = 0; i < 20 && !SE.sb; i++) await new Promise(r => setTimeout(r, 150));
+    const { data, error } = await SE.sb.rpc('verifier_facture', { p_numero: n, p_code: c });
+    if (error) throw error;
+    const r = Array.isArray(data) ? data[0] : data;
+    if (r && r.ok) {
+      box.innerHTML = '<p class="v-state v-ok">Facture authentique ✓</p>' +
+        '<div class="v-row"><span>Numéro</span><b>' + esc(r.numero) + '</b></div>' +
+        '<div class="v-row"><span>Date</span><b>' + esc(new Date(r.date_commande).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })) + '</b></div>' +
+        '<div class="v-row"><span>Montant</span><b>' + esc(SE.fprix ? SE.fprix(r.montant) : r.montant + ' FCFA') + '</b></div>' +
+        '<div class="v-row"><span>Statut</span><b>Payée et remise au client</b></div>';
+    } else form(n, c, 'Facture non reconnue');
+  } catch (e) { form(n, c, 'Vérification indisponible pour le moment'); }
+})();
+</script>
+</body>
+</html>
