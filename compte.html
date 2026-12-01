@@ -898,60 +898,35 @@ body{--bd2:color-mix(in srgb,var(--ink) 15%,transparent)}
 .ad-dlg-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 </style>
 <style id="compte-v3">
-/* compte-v3 : onglets mobiles, suivi de commande en frise, aucune couleur figée */
-:root{--cp-acc:var(--m-acc-bissap,var(--or));--cp-line:var(--bd2,var(--border))}
+/* compte-v3 : fonds contrastés au lieu de cadres, lignes de commandes, onglets mobiles */
+:root{--cp-acc:var(--m-acc-bissap,var(--or));--cp-line:var(--bd2,var(--border));--cp-fill:color-mix(in srgb,var(--ink) 6%,var(--bg));--cp-fill2:color-mix(in srgb,var(--ink) 11%,var(--bg))}
+#logged .acc-card{background:transparent;border:0;box-shadow:none;padding:0;margin-bottom:0}
+#logged .acc-card>h2{margin-bottom:1.1rem}
+#logged .stat,#logged .tier-progress,#logged .cg-box{background:var(--cp-fill);border:0;border-radius:12px}
+#logged .stat-v{font-size:clamp(1.5rem,3vw,2rem)}
 .stat-l,.cg-title{text-transform:none!important;letter-spacing:0!important;font-size:.82rem!important}
-.ic{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
-#sec-parrainage{margin-top:28px;padding-top:24px;border-top:1px solid var(--cp-line)}
-#sec-parrainage h3{font:800 1.2rem/1.1 var(--m-display);letter-spacing:-.02em;margin:0 0 .5rem}
+#sec-parrainage{margin-top:32px}
+#sec-parrainage h3{font:800 1.2rem/1.1 var(--m-display);letter-spacing:-.02em;margin:0 0 .6rem}
 details.cg-how>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
 details.cg-how>summary::-webkit-details-marker{display:none}
 details.cg-how>summary::after{content:"+";font-size:1.2rem;color:var(--stone)}
 details.cg-how[open]>summary::after{content:"\2212"}
-.cmd-card{display:block;padding:0;cursor:auto;overflow:hidden}
-.cmd-card::after{display:none}
-.cmd-card.is-live{border-color:var(--cp-acc)}
-.cmd-main{display:block;padding:16px;color:inherit;text-decoration:none}
-.cmd-main:hover .cmd-num{text-decoration:underline}
-.cmd-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
-.cmd-actions a,.cmd-actions button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--cp-line);border-radius:10px;background:transparent;color:var(--ink);font:600 .85rem var(--m-body);text-decoration:none;cursor:pointer}
-.cmd-actions a:hover,.cmd-actions button:hover{border-color:var(--ink)}
-.cmd-state{margin:12px 0 4px;font:600 .9rem var(--m-body);color:var(--stone)}
-.cmd-cancel{margin:12px 0 4px;font:600 .9rem var(--m-body);color:var(--red)}
-.cmd-fee{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--cp-acc) 10%,transparent);font:500 .84rem var(--m-body)}
-.cmd-note{margin:6px 2px 0;font:500 .8rem/1.5 var(--m-body);color:var(--stone)}
-.tl{list-style:none;margin:14px 0 6px;padding:0}
-.tl li{position:relative;padding:0 0 14px 28px;color:var(--stone);font:500 .9rem/1.3 var(--m-body)}
-.tl li:last-child{padding-bottom:0}
-.tl li::before{content:"";position:absolute;left:4px;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid var(--cp-line);background:var(--bg)}
-.tl li::after{content:"";position:absolute;left:8px;top:16px;bottom:-2px;width:2px;background:var(--cp-line)}
-.tl li:last-child::after{display:none}
-.tl li.done{color:var(--ink)}
-.tl li.done::before,.tl li.done::after{background:var(--ink);border-color:var(--ink)}
-.tl li.now{color:var(--ink);font-weight:700}
-.tl li.now::before{background:var(--cp-acc);border-color:var(--cp-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--cp-acc) 22%,transparent)}
-/* commande repliable : une ligne, le clic montre tout */
-details.cmd-card>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 18px;gap:6px 12px;align-items:center;padding:14px 16px}
-details.cmd-card>summary::-webkit-details-marker{display:none}
-details.cmd-card>summary:focus-visible{outline:2px solid var(--cp-acc);outline-offset:-2px}
-.cs-num{font:700 .82rem var(--m-body);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.cs-amt{font:800 1.05rem var(--m-display);letter-spacing:-.02em;white-space:nowrap}
-.cs-chev{grid-row:1/3;grid-column:3;width:8px;height:8px;border-right:2px solid var(--stone);border-bottom:2px solid var(--stone);transform:rotate(45deg);justify-self:center;transition:transform .2s}
-details.cmd-card[open] .cs-chev{transform:rotate(-135deg)}
-.cs-meta{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:500 .82rem var(--m-body);color:var(--stone)}
-.cs-chip{padding:2px 10px;border-radius:99px;border:1px solid var(--cp-line);color:var(--ink);font-weight:600}
-.cs-chip.now{border-color:var(--cp-acc);background:color-mix(in srgb,var(--cp-acc) 14%,transparent)}
-.cs-chip.bad{border-color:var(--red);color:var(--red)}
-.segs{grid-column:1/3;display:flex;gap:3px}
-.segs i{flex:1;height:3px;border-radius:2px;background:var(--cp-line)}
-.segs i.on{background:var(--ink)}.segs i.cur{background:var(--cp-acc)}
-.cmd-body{padding:4px 16px 16px;border-top:1px solid var(--cp-line)}
-.cmd-body .tl{margin-top:12px}
-.cmd-lines{list-style:none;margin:12px 0 0;padding:0;font:500 .88rem/1.4 var(--m-body)}
-.cmd-lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--cp-line)}
-.cmd-lines li:last-child{border-bottom:0}
-.cmd-body .cmd-actions{padding:12px 0 0}
-.cmd-full{margin-left:auto}
+.cmd-grp{margin:26px 0 10px;font:700 .95rem var(--m-body);color:var(--ink)}
+.cmd-grp:first-child{margin-top:2px}
+.cmd-grp span{margin-left:6px;color:var(--stone);font-weight:600}
+.cmd-rows{display:flex;flex-direction:column;gap:8px}
+.cmd-row{display:grid;grid-template-columns:1fr auto 12px;gap:3px 16px;align-items:center;padding:15px 18px;border-radius:12px;background:var(--cp-fill);color:inherit;text-decoration:none;transition:background .15s}
+.cmd-row:hover{background:var(--cp-fill2)}
+.cmd-row:focus-visible{outline:2px solid var(--cp-acc);outline-offset:2px}
+.cmd-row.live{box-shadow:inset 3px 0 0 var(--cp-acc)}
+.cr-st{font:800 1.05rem var(--m-display);letter-spacing:-.01em}
+.cmd-row.live .cr-st{color:var(--cp-acc)}.cmd-row.ok .cr-st{color:var(--green)}.cmd-row.bad .cr-st{color:var(--red)}
+.cr-amt{font:800 1.05rem var(--m-display);letter-spacing:-.02em;white-space:nowrap}
+.cmd-row.ok .cr-amt{color:var(--stone)}
+.cr-go{grid-row:1/3;grid-column:3;width:8px;height:8px;border-right:2px solid var(--stone);border-top:2px solid var(--stone);transform:rotate(45deg)}
+.cr-meta{grid-column:1/3;font:500 .8rem var(--m-body);color:var(--stone);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmd-note{margin:10px 2px 0;font:500 .8rem/1.5 var(--m-body);color:var(--stone)}
+.ic{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
 @media(max-width:919px){
  #logged .acc-side{display:contents}
  .acc-layout{gap:12px!important}
@@ -962,7 +937,6 @@ details.cmd-card[open] .cs-chev{transform:rotate(-135deg)}
  .side-nav a.active{background:transparent!important;border-bottom-color:var(--cp-acc)}
  .side-nav hr,.side-nav #btn-logout{display:none}
 }
-@media(prefers-reduced-motion:reduce){.tl li::before{box-shadow:none!important}}
 </style>
 
 </head>
@@ -1186,8 +1160,7 @@ setTimeout(() => {
     <!-- Section Commandes -->
     <section class="acc-card" id="sec-commandes">
       <h2>Mes commandes</h2>
-      <p class="sub">Historique de toutes vos commandes SenMarché.</p>
-      <div id="cmd-list"><div class="loading">Chargement...</div></div>
+            <div id="cmd-list"><div class="loading">Chargement...</div></div>
     </section>
 
     <!-- Section Paramètres -->
@@ -1591,70 +1564,29 @@ async function loadCommandes(){
     SE.OrderNotif.checkUpdates(cmds);
   }
   const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
-  const IC = {
-    truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
-    depot:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
-    repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
-    chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'
-  };
   if (!cmds || cmds.length === 0){
     host.innerHTML = `<div class="empty-sub"><p>Aucune commande pour l’instant.</p><a href="catalogue.html" class="btn btn-fire" style="margin-top:14px">Voir le catalogue</a></div>
       <p class="cmd-note">Une commande passée sans compte n’apparaît pas ici : utilisez le lien reçu après la commande.</p>`;
     return;
   }
-  // Étapes vues par le client (statuts internes : nouvelle, confirmee, en_preparation, prete_retrait, en_livraison, livree, annulee)
-  const FLOW = {
-    livraison: ['Reçue','Confirmée','En préparation','En route','Livrée'],
-    retrait:   ['Reçue','Confirmée','En préparation','Prête au dépôt','Récupérée']
-  };
-  const IDX = { nouvelle:0, confirmee:1, en_preparation:2, prete_retrait:3, en_livraison:3, livree:4 };
+  // « Reçue » couvre nouvelle + confirmée : pour le client, c’est la même étape
+  const STATE = { nouvelle:'Reçue', confirmee:'Reçue', en_preparation:'En préparation', prete_retrait:'Prête au dépôt', en_livraison:'En route', annulee:'Annulée' };
   const isLive = c => c.statut !== 'livree' && c.statut !== 'annulee';
-  const list = cmds.slice().sort((a, b) => (isLive(b) ? 1 : 0) - (isLive(a) ? 1 : 0));
-
-  host.innerHTML = list.map((cmd, n) => {
+  const row = cmd => {
     const items = Array.isArray(cmd.articles_json) ? cmd.articles_json : [];
-    const itemCount = items.reduce((s, i) => s + (i.qte || 1), 0);
+    const n = items.reduce((s, i) => s + (i.qte || 1), 0);
     const date = cmd.created_at ? new Date(cmd.created_at).toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'}) : '';
     const livraison = cmd.mode_livraison === 'livraison';
-    const labels = livraison ? FLOW.livraison : FLOW.retrait;
-    const step = IDX[cmd.statut] !== undefined ? IDX[cmd.statut] : 0;
-    const live = isLive(cmd), cancelled = cmd.statut === 'annulee';
-    const chip = cancelled ? '<span class="cs-chip bad">Annulée</span>' : `<span class="cs-chip ${live ? 'now' : ''}">${labels[step]}</span>`;
-    const segs = live ? '<div class="segs" aria-hidden="true">' + labels.map((l, i) => `<i class="${i < step ? 'on' : i === step ? 'cur' : ''}"></i>`).join('') + '</div>' : '';
-    const tl = live ? '<ol class="tl">' + labels.map((l, i) => `<li class="${i < step ? 'done' : i === step ? 'now' : ''}">${l}</li>`).join('') + '</ol>' : '';
-    let fee = '';
-    if (livraison && !cancelled){
-      if (Number(cmd.frais_livraison) > 0) fee = `<p class="cmd-fee">Livraison : ${SE.fprix(cmd.frais_livraison)}</p>`;
-      else if (live) fee = '<p class="cmd-fee">Prix de la livraison : nous vous l’envoyons sur WhatsApp.</p>';
-    }
-    const lines = items.length ? '<ul class="cmd-lines">' + items.map(i => `<li><span>${escH(i.nom || '')}${(i.qte || 1) > 1 ? ' × ' + (i.qte || 1) : ''}</span><span>${SE.fprix((i.prix || 0) * (i.qte || 1))}</span></li>`).join('') + '</ul>' : '';
-    const wa = 'https://wa.me/221778038874?text=' + encodeURIComponent('Bonjour, j’ai une question sur ma commande ' + (cmd.numero || ''));
-    return `
-      <details class="cmd-card ${live ? 'is-live' : ''}">
-        <summary>
-          <span class="cs-num">${escH(cmd.numero)}</span><span class="cs-amt">${SE.fprix(cmd.total_ttc || 0)}</span><span class="cs-chev"></span>
-          <span class="cs-meta">${chip}<span>${escH(date)} · ${itemCount} article${itemCount > 1 ? 's' : ''} · ${livraison ? 'Livraison' : 'Retrait au dépôt'}</span></span>
-          ${segs}
-        </summary>
-        <div class="cmd-body">
-          ${tl}${fee}${lines}
-          <div class="cmd-actions">
-            ${items.some(i => i.reference) ? `<button type="button" data-rec="${n}">${ic(IC.repeat)} Recommander</button>` : ''}
-            <a href="${wa}" target="_blank" rel="noopener">${ic(IC.chat)} Une question ?</a>
-            <a class="cmd-full" href="commande.html?id=${encodeURIComponent(cmd.id)}">Page de la commande</a>
-          </div>
-        </div>
-      </details>`;
-  }).join('') + '<p class="cmd-note">Une commande passée sans compte n’apparaît pas ici : utilisez le lien reçu après la commande.</p>';
-
-  host.onclick = e => {
-    const b = e.target.closest('[data-rec]'); if (!b) return;
-    const cmd = list[+b.dataset.rec]; const items = Array.isArray(cmd.articles_json) ? cmd.articles_json : [];
-    let n = 0;
-    items.forEach(it => { if (!it.reference) return; SE.Cart.add(it.taille ? it.reference + '_' + it.taille : it.reference, it.qte || 1); n++; });
-    if (n){ SE.toast('Articles ajoutés au panier'); setTimeout(() => location.href = 'panier.html', 500); }
+    const label = cmd.statut === 'livree' ? (livraison ? 'Livrée' : 'Récupérée') : (STATE[cmd.statut] || 'Reçue');
+    const cls = cmd.statut === 'annulee' ? 'bad' : cmd.statut === 'livree' ? 'ok' : 'live';
+    return `<a class="cmd-row ${cls}" href="commande.html?id=${encodeURIComponent(cmd.id)}">
+      <span class="cr-st">${label}</span><span class="cr-amt">${SE.fprix(cmd.total_ttc || 0)}</span><span class="cr-go" aria-hidden="true"></span>
+      <span class="cr-meta">${escH(cmd.numero)} · ${escH(date)} · ${n} article${n > 1 ? 's' : ''} · ${livraison ? 'Livraison' : 'Retrait'}</span>
+    </a>`;
   };
+  const live = cmds.filter(isLive), past = cmds.filter(c => !isLive(c));
+  const group = (title, arr) => arr.length ? (live.length && past.length ? `<h3 class="cmd-grp">${title}<span>${arr.length}</span></h3>` : '') + `<div class="cmd-rows">${arr.map(row).join('')}</div>` : '';
+  host.innerHTML = group('En cours', live) + group('Terminées', past);
 }
 
 /* Parrainage : code, lien WhatsApp, compteurs */
