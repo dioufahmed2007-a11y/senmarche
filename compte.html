@@ -979,6 +979,19 @@ details.cg-how[open]>summary::after{content:"\2212"}
 #logged .stat-v{color:var(--ink)}
 @media(max-width:919px){.side-nav{border-radius:0;border-width:0 0 1px;padding:0;box-shadow:0 8px 14px -10px rgba(0,0,0,.7)}.side-nav a.active{box-shadow:none}}
 @media(prefers-reduced-motion:reduce){.cmd-row:hover{transform:none}}
+/* v3d : thème clair adouci, carte plus grande, claire et agrandissable */
+html[data-se-theme="light"]{--cp-fill:color-mix(in srgb,#fff 72%,var(--bg));--cp-fill2:#fff;--cp-edge:rgba(70,45,25,.13);--cp-lift:0 1px 0 rgba(255,255,255,.9) inset,0 8px 18px -12px rgba(70,45,25,.28),0 1px 2px rgba(70,45,25,.08);--cp-lift2:0 14px 26px -14px rgba(70,45,25,.34)}
+html:not([data-se-theme="light"]){--cp-lift2:0 16px 28px -14px rgba(0,0,0,.65)}
+.cmd-row:hover{box-shadow:var(--cp-lift),var(--cp-lift2)}
+.cmd-row.live:hover{box-shadow:inset 4px 0 0 var(--cp-acc),var(--cp-lift),var(--cp-lift2)}
+html[data-se-theme="light"] .side-nav a.active{box-shadow:inset 3px 0 0 var(--cp-acc),0 3px 8px -5px rgba(70,45,25,.3)}
+html[data-se-theme="light"] .side-nav{box-shadow:var(--cp-lift)}
+.ad-map{height:clamp(340px,66vh,640px);background:#f1efe9;box-shadow:var(--cp-lift)}
+@media(min-width:901px){.ad-layout{grid-template-columns:minmax(230px,.6fr) 1.6fr}}
+.ad-expand{margin-left:auto;padding:6px 12px;border-radius:99px;border:1px solid var(--cp-edge);background:var(--cp-fill);color:var(--ink);font:700 .78rem var(--m-body);cursor:pointer}
+.ad-expand:hover{background:var(--cp-fill2)}
+.ad-mapbox.ad-full{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;padding:12px;background:var(--bg)}
+.ad-mapbox.ad-full .ad-map{flex:1;height:auto;min-height:0}
 </style>
 
 </head>
@@ -1196,8 +1209,8 @@ setTimeout(() => {
       <div id="ad-banner" class="ad-banner" hidden></div>
       <div class="ad-layout">
         <div id="ad-list"></div>
-        <div class="ad-mapbox">
-          <div class="ad-legend"><span><i style="background:#A3193F"></i>Domicile</span><span><i style="background:#1F2C6B"></i>Travail</span><span><i style="background:#0E4D3A"></i>Autre</span></div>
+        <div class="ad-mapbox" id="ad-mapbox">
+          <div class="ad-legend"><span><i style="background:#A3193F"></i>Domicile</span><span><i style="background:#1F2C6B"></i>Travail</span><span><i style="background:#0E4D3A"></i>Autre</span><button type="button" id="ad-expand" class="ad-expand">Agrandir</button></div>
           <div id="ad-map" class="ad-map"></div>
         </div>
       </div>
@@ -1671,15 +1684,16 @@ async function renderParrainage(c){
 /* ═══ Mes adresses : liste, fenêtre d'ajout/modification, carte en couleurs ═══ */
 const AD_MAX = 5;
 const AD_COL = { Domicile: '#A3193F', Travail: '#1F2C6B', Autre: '#0E4D3A' };
-const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+const TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'; /* fond clair CARTO ; repli OSM si indisponible */
 const escAd = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const adEl = id => document.getElementById(id);
 const gmapsUrl = (lat, lng) => 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
 let _adMap = null, _adMk = {}, _adRows = [], _adPick = null, _adPickMk = null, _adDraft = null, _adEditId = null, _adType = 'Domicile', _adSug = '';
 function adMakeMap(id){
   const m = L.map(id, { zoomControl: true, attributionControl: false }).setView([14.791, -16.926], 13);
-  L.tileLayer(TILES, { maxZoom: 19 }).addTo(m);
-  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap').addTo(m);
+  const tl = L.tileLayer(TILES, { maxZoom: 19, subdomains: 'abcd' }).addTo(m);
+  let fb = false; tl.on('tileerror', () => { if (fb) return; fb = true; tl.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png'); });
+  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap · © CARTO').addTo(m);
   return m;
 }
 function pinIcon(color, big){
@@ -1794,6 +1808,14 @@ async function adLoad(){
 }
 function adBind(){
   if (window._adBound) return; window._adBound = true;
+  const ex = adEl('ad-expand'), box = adEl('ad-mapbox'); let ph = null;
+  const toggle = () => {
+    const open = !box.classList.contains('ad-full');
+    if (open){ ph = document.createComment('map'); box.parentNode.insertBefore(ph, box); document.body.appendChild(box); box.classList.add('ad-full'); document.body.style.overflow = 'hidden'; ex.textContent = 'Réduire'; }
+    else { box.classList.remove('ad-full'); if (ph && ph.parentNode){ ph.parentNode.insertBefore(box, ph); ph.remove(); } document.body.style.overflow = ''; ex.textContent = 'Agrandir'; }
+    setTimeout(() => { if (_adMap) _adMap.invalidateSize(); }, 80);
+  };
+  if (ex && box){ ex.onclick = toggle; document.addEventListener('keydown', e => { if (e.key === 'Escape' && box.classList.contains('ad-full')) toggle(); }); }
   document.querySelectorAll('.side-nav a[data-section="adresses"]').forEach(a => a.addEventListener('click', () => setTimeout(adInitMap, 60)));
   adEl('ad-add').onclick = () => adOpen(null);
   adEl('ad-x').onclick = adClose; adEl('ad-cancel').onclick = adClose;
