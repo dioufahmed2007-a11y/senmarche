@@ -897,6 +897,52 @@ body{--bd2:color-mix(in srgb,var(--ink) 15%,transparent)}
 .ad-hint{font:500 .76rem/1.4 var(--m-body);color:var(--stone);margin:8px 0 0}
 .ad-dlg-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 </style>
+<style id="compte-v3">
+/* compte-v3 : onglets mobiles, suivi de commande en frise, aucune couleur figée */
+:root{--cp-acc:var(--m-acc-bissap,var(--or));--cp-line:var(--bd2,var(--border))}
+.stat-l,.cg-title{text-transform:none!important;letter-spacing:0!important;font-size:.82rem!important}
+.ic{width:1.05em;height:1.05em;flex:none;vertical-align:-.15em}
+#sec-parrainage{margin-top:28px;padding-top:24px;border-top:1px solid var(--cp-line)}
+#sec-parrainage h3{font:800 1.2rem/1.1 var(--m-display);letter-spacing:-.02em;margin:0 0 .5rem}
+details.cg-how>summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center}
+details.cg-how>summary::-webkit-details-marker{display:none}
+details.cg-how>summary::after{content:"+";font-size:1.2rem;color:var(--stone)}
+details.cg-how[open]>summary::after{content:"\2212"}
+.cmd-card{display:block;padding:0;cursor:auto;overflow:hidden}
+.cmd-card::after{display:none}
+.cmd-card.is-live{border-color:var(--cp-acc)}
+.cmd-main{display:block;padding:16px;color:inherit;text-decoration:none}
+.cmd-main:hover .cmd-num{text-decoration:underline}
+.cmd-actions{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 16px}
+.cmd-actions a,.cmd-actions button{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid var(--cp-line);border-radius:10px;background:transparent;color:var(--ink);font:600 .85rem var(--m-body);text-decoration:none;cursor:pointer}
+.cmd-actions a:hover,.cmd-actions button:hover{border-color:var(--ink)}
+.cmd-state{margin:12px 0 4px;font:600 .9rem var(--m-body);color:var(--stone)}
+.cmd-cancel{margin:12px 0 4px;font:600 .9rem var(--m-body);color:var(--red)}
+.cmd-fee{margin:10px 0 0;padding:9px 12px;border-radius:10px;background:color-mix(in srgb,var(--cp-acc) 10%,transparent);font:500 .84rem var(--m-body)}
+.cmd-note{margin:6px 2px 0;font:500 .8rem/1.5 var(--m-body);color:var(--stone)}
+.tl{list-style:none;margin:14px 0 6px;padding:0}
+.tl li{position:relative;padding:0 0 14px 28px;color:var(--stone);font:500 .9rem/1.3 var(--m-body)}
+.tl li:last-child{padding-bottom:0}
+.tl li::before{content:"";position:absolute;left:4px;top:3px;width:10px;height:10px;border-radius:50%;border:2px solid var(--cp-line);background:var(--bg)}
+.tl li::after{content:"";position:absolute;left:8px;top:16px;bottom:-2px;width:2px;background:var(--cp-line)}
+.tl li:last-child::after{display:none}
+.tl li.done{color:var(--ink)}
+.tl li.done::before,.tl li.done::after{background:var(--ink);border-color:var(--ink)}
+.tl li.now{color:var(--ink);font-weight:700}
+.tl li.now::before{background:var(--cp-acc);border-color:var(--cp-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--cp-acc) 22%,transparent)}
+@media(max-width:919px){
+ #logged .acc-side{display:contents}
+ .acc-layout{gap:12px!important}
+ .user-head,.acc-side>hr{display:none}
+ .side-nav{display:flex;gap:2px;margin:0;overflow-x:auto;scrollbar-width:none;position:sticky;top:56px;z-index:20;background:var(--bg);border-bottom:1px solid var(--cp-line)}
+ .side-nav::-webkit-scrollbar{display:none}
+ .side-nav a{flex:0 0 auto;border-left:0!important;border-radius:0;padding:13px 14px;border-bottom:2px solid transparent;white-space:nowrap}
+ .side-nav a.active{background:transparent!important;border-bottom-color:var(--cp-acc)}
+ .side-nav hr,.side-nav #btn-logout{display:none}
+}
+@media(prefers-reduced-motion:reduce){.tl li::before{box-shadow:none!important}}
+</style>
+
 </head>
 <body>
 <nav class="nav" id="nav">
@@ -929,7 +975,7 @@ body{--bd2:color-mix(in srgb,var(--ink) 15%,transparent)}
 </aside>
 
 <!-- État chargement initial -->
-<main style="padding-top:56px" id="initial-loading" style="text-align:center;padding:80px 20px">
+<main id="initial-loading" style="padding:136px 20px 80px;text-align:center">
   <div class="loading">Chargement de votre compte...</div>
   <div id="loading-emergency" style="margin-top:20px;color:#888;font-size:.9rem;display:none">
     Cela prend plus longtemps que prévu...<br>
@@ -990,21 +1036,20 @@ setTimeout(() => {
 
     <hr style="border:none;border-top:1px solid rgba(212,175,55,.1);margin:18px 0">
 
-    <nav class="side-nav">
-      <a data-section="overview" class="active"><b>01</b>Cagnotte</a>
-      <a data-section="parrainage"><b>02</b>Parrainage</a>
-      <a data-section="adresses"><b>03</b>Adresses</a>
-      <a data-section="commandes"><b>04</b>Commandes</a>
-      <a data-section="parametres"><b>05</b>Réglages</a>
+    <nav class="side-nav" aria-label="Mon compte">
+      <a href="#commandes" data-section="commandes" class="active">Commandes</a>
+      <a href="#cagnotte" data-section="cagnotte">Cagnotte</a>
+      <a href="#adresses" data-section="adresses">Adresses</a>
+      <a href="#reglages" data-section="reglages">Réglages</a>
       <hr>
-      <a id="btn-logout" style="color:var(--red)">Se déconnecter</a>
+      <a href="#" id="btn-logout" style="color:var(--red)">Se déconnecter</a>
     </nav>
   </aside>
 
   <div>
     <!-- Section Overview / Fidélité -->
-    <section class="acc-card" id="sec-overview">
-      <h2>Ma <i>cagnotte</i></h2>
+    <section class="acc-card" id="sec-overview" style="display:none">
+      <h2>Ma cagnotte</h2>
       <p class="sub">Dès 10 000 FCFA d’achats récupérés, 1 % de chaque commande est mis de côté dans votre cagnotte (1,5 % dès 50 000 F), utilisable au site ou au dépôt.</p>
 
       <div class="stats-grid">
@@ -1034,11 +1079,30 @@ setTimeout(() => {
         </div>
       </div>
 
-      <!-- Tuto fidélité -->
-      <div class="cg-box">
-        <div class="cg-head">
-          <p class="cg-title">Comment ça marche</p>
+      <!-- Section Parrainage -->
+    <div id="sec-parrainage">
+      <h3>Parrainage</h3>
+      <p class="sub">Parrainez vos amis : vous gagnez <strong>500 F</strong> quand un ami récupère une commande de plus de 3 000 F (5 amis maximum, 7 dès le palier Argent).</p>
+      <div class="stats-grid">
+        <div class="stat"><div class="stat-v" id="pa-att">0</div><div class="stat-l">Amis inscrits</div></div>
+        <div class="stat"><div class="stat-v" id="pa-ok">0</div><div class="stat-l">Parrainages validés</div></div>
+        <div class="stat"><div class="stat-v" id="pa-gain">0 F</div><div class="stat-l">Gagné</div></div>
+      </div>
+      <div style="margin-top:18px;padding:16px;border:1px solid var(--bd2);border-radius:10px;background:var(--bg2)">
+        <p style="font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin:0 0 8px">Votre code</p>
+        <p id="pa-code" style="font-size:1.6rem;font-weight:700;letter-spacing:.2em;color:var(--ink);margin:0 0 12px">—</p>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <a id="pa-wa" target="_blank" rel="noopener" style="padding:11px 18px;border-radius:6px;background:#25D366;color:#fff;font-weight:600;text-decoration:none">Partager sur WhatsApp</a>
+          <button type="button" id="pa-copy" style="padding:11px 18px;border-radius:6px;border:1px solid var(--bd2);background:transparent;color:var(--ink);font-weight:600;cursor:pointer">🔗 Copier mon lien</button>
         </div>
+      </div>
+      <p style="font-size:.78rem;color:var(--stone);line-height:1.6;margin-top:14px">Votre ami crée son compte avec votre lien. Votre gain est ajouté quand sa commande est récupérée : directement dans votre cagnotte si elle est débloquée, sinon il compte comme 500 F d’achats vers les 10 000 F.</p>
+    </div>
+
+
+    <!-- Tuto fidélité -->
+      <details class="cg-box cg-how">
+        <summary class="cg-head"><p class="cg-title">Comment ça marche</p></summary>
         <div class="cg-body">
 
           <div class="cg-step">
@@ -1070,41 +1134,21 @@ setTimeout(() => {
           </div>
 
           <div style="display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid rgba(255,255,255,.05)">
-            <div class="cg-num">📱</div>
+            <div class="cg-num">4</div>
             <div>
               <p class="cg-st">Votre carte QR</p>
-              <p class="cg-sd">Appuyez sur la carte à gauche pour afficher votre QR code. Présentez-le au vendeur lors de votre retrait pour identifier votre compte et utiliser votre cagnotte automatiquement.</p>
+              <p class="cg-sd">Appuyez sur votre carte pour afficher votre QR code. Présentez-le au vendeur lors de votre retrait pour identifier votre compte et utiliser votre cagnotte automatiquement.</p>
             </div>
           </div>
 
         </div>
-      </div>
+      </details>
     </section>
 
-
-    <!-- Section Parrainage -->
-    <section class="acc-card" id="sec-parrainage" style="display:none">
-      <h2>Le <i>parrainage</i></h2>
-      <p class="sub">Parrainez vos amis : vous gagnez <strong>500 F</strong> quand un ami récupère une commande de plus de 3 000 F (5 amis maximum, 7 dès le palier Argent).</p>
-      <div class="stats-grid">
-        <div class="stat"><div class="stat-v" id="pa-att">0</div><div class="stat-l">Amis inscrits</div></div>
-        <div class="stat"><div class="stat-v" id="pa-ok">0</div><div class="stat-l">Parrainages validés</div></div>
-        <div class="stat"><div class="stat-v" id="pa-gain">0 F</div><div class="stat-l">Gagné</div></div>
-      </div>
-      <div style="margin-top:18px;padding:16px;border:1px solid rgba(212,175,55,.2);border-radius:10px;background:var(--bg2)">
-        <p style="font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--or);margin:0 0 8px">Votre code</p>
-        <p id="pa-code" style="font-size:1.6rem;font-weight:700;letter-spacing:.2em;color:var(--ink);margin:0 0 12px">—</p>
-        <div style="display:flex;gap:10px;flex-wrap:wrap">
-          <a id="pa-wa" target="_blank" rel="noopener" style="padding:11px 18px;border-radius:6px;background:#25D366;color:#fff;font-weight:600;text-decoration:none">💬 Partager sur WhatsApp</a>
-          <button type="button" id="pa-copy" style="padding:11px 18px;border-radius:6px;border:1px solid rgba(212,175,55,.3);background:transparent;color:var(--ink);font-weight:600;cursor:pointer">🔗 Copier mon lien</button>
-        </div>
-      </div>
-      <p style="font-size:.78rem;color:var(--stone);line-height:1.6;margin-top:14px">Votre ami crée son compte avec votre lien. Votre gain est ajouté quand sa commande est récupérée : directement dans votre cagnotte si elle est débloquée, sinon il compte comme 500 F d’achats vers les 10 000 F.</p>
-    </section>
 
     <!-- Section Adresses -->
     <section class="acc-card" id="sec-adresses" style="display:none">
-      <h2>Mes <i>adresses</i></h2>
+      <h2>Mes adresses</h2>
       <p class="sub">Vos lieux de livraison ou de rendez-vous, avec leur position. Ils sont proposés automatiquement à la commande.</p>
       <div class="ad-bar"><span class="ad-count"><b id="ad-count">0</b> / <span id="ad-max">5</span> adresses</span><button type="button" id="ad-add" class="btn-solid">Ajouter une adresse</button></div>
       <div id="ad-banner" class="ad-banner" hidden></div>
@@ -1118,15 +1162,15 @@ setTimeout(() => {
     </section>
 
     <!-- Section Commandes -->
-    <section class="acc-card" id="sec-commandes" style="display:none">
-      <h2>Mes <i>commandes</i></h2>
+    <section class="acc-card" id="sec-commandes">
+      <h2>Mes commandes</h2>
       <p class="sub">Historique de toutes vos commandes SenMarché.</p>
       <div id="cmd-list"><div class="loading">Chargement...</div></div>
     </section>
 
     <!-- Section Paramètres -->
     <section class="acc-card" id="sec-parametres" style="display:none">
-      <h2>Mes <i>réglages</i></h2>
+      <h2>Mes réglages</h2>
       <p class="sub">Modifiez vos informations personnelles.</p>
       <div class="field">
         <label>Nom complet</label>
@@ -1198,6 +1242,8 @@ setTimeout(() => {
       <p style="font-size:.82rem;color:var(--stone);margin-bottom:16px">Personnalisez l'affichage du site.</p>
       <div id="se-theme-widget"></div>
       <div class="divider" style="margin:28px 0"></div>
+      <button type="button" class="btn js-logout">Se déconnecter</button>
+      <div class="divider" style="margin:28px 0"></div>
       <h3 style="font-family:var(--ff-d);font-weight:400;font-size:1.1rem;margin-bottom:4px;color:var(--ink)">Mes données</h3>
       <p style="font-size:.82rem;color:var(--stone);margin-bottom:12px">Vous pouvez demander la suppression de votre compte et de vos données à tout moment.</p>
       <a id="btn-del" target="_blank" rel="noopener" style="display:inline-block;font-size:.82rem;color:var(--red);text-decoration:underline;cursor:pointer">Demander la suppression de mon compte</a>
@@ -1264,7 +1310,7 @@ setTimeout(() => {
 </footer>
 <a href="https://wa.me/221778038874" class="wa-float" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
 <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="qrcode-generator.js"></script>
@@ -1517,116 +1563,79 @@ async function renderPointsHistory(){
 async function loadCommandes(){
   const cmds = await SE.Commandes.mine();
   const host = document.getElementById('cmd-list');
-
   renderPointsHistory();
-  
-  // Notifications de changement de statut (compare avec dernière visite)
   if (cmds && cmds.length > 0){
-    // Permet à OrderNotif de retrouver l'ID via le numéro
-    SE.OrderNotif._getCmdId = function(numero){
-      const c = cmds.find(x => x.numero === numero);
-      return c ? c.id : '';
-    };
+    SE.OrderNotif._getCmdId = function(numero){ const c = cmds.find(x => x.numero === numero); return c ? c.id : ''; };
     SE.OrderNotif.checkUpdates(cmds);
   }
-  
-  if (cmds.length === 0){
-    host.innerHTML = `
-      <div class="empty-sub">
-        <div style="font-size:2.5rem;margin-bottom:10px;opacity:.4">🛒</div>
-        <p>Vous n'avez pas encore passé de commande.</p>
-        <a href="catalogue.html" class="btn btn-fire" style="margin-top:14px">Découvrir le catalogue</a>
-      </div>`;
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const ic = d => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const IC = {
+    truck:'<path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/>',
+    depot:'<path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-6h6v6"/>',
+    repeat:'<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+    chat:'<path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/>'
+  };
+  if (!cmds || cmds.length === 0){
+    host.innerHTML = `<div class="empty-sub"><p>Aucune commande pour l’instant.</p><a href="catalogue.html" class="btn btn-fire" style="margin-top:14px">Voir le catalogue</a></div>
+      <p class="cmd-note">Une commande passée sans compte n’apparaît pas ici : utilisez le lien reçu après la commande.</p>`;
     return;
   }
-  
-  // Mapping : statut interne → étape client
-  function getClientStep(statut, mode){
-    // Le client voit 4 étapes simples : Reçue → Confirmée → En route → Reçue
-    // Mode livraison : Reçue → Confirmée → En route → Livrée
-    // Mode retrait   : Reçue → Confirmée → Prête au dépôt → Récupérée
-    const map = { 'nouvelle':0, 'confirmee':0, 'en_preparation':0, 'prete_retrait':1, 'en_livraison':1, 'livree':2, 'annulee':-1 };
-    return map[statut] !== undefined ? map[statut] : 0;
-  }
-  
-  host.innerHTML = cmds.map(cmd => {
+  // Étapes vues par le client (statuts internes : nouvelle, confirmee, en_preparation, prete_retrait, en_livraison, livree, annulee)
+  const FLOW = {
+    livraison: ['Reçue','Confirmée','En préparation','En route','Livrée'],
+    retrait:   ['Reçue','Confirmée','En préparation','Prête au dépôt','Récupérée']
+  };
+  const IDX = { nouvelle:0, confirmee:1, en_preparation:2, prete_retrait:3, en_livraison:3, livree:4 };
+  const isLive = c => c.statut !== 'livree' && c.statut !== 'annulee';
+  const list = cmds.slice().sort((a, b) => (isLive(b) ? 1 : 0) - (isLive(a) ? 1 : 0));
+
+  host.innerHTML = list.map((cmd, n) => {
     const items = Array.isArray(cmd.articles_json) ? cmd.articles_json : [];
-    const itemCount = items.reduce((s,i) => s + (i.qte || 1), 0);
-    const date = cmd.created_at ? new Date(cmd.created_at).toLocaleDateString('fr-FR',{day:'2-digit',month:'long',year:'numeric'}) : '';
-    const step = getClientStep(cmd.statut, cmd.mode_livraison);
-    const isLivraison = cmd.mode_livraison === 'livraison';
-    const isAnnulee = cmd.statut === 'annulee';
-    
-    // Labels selon mode
-    const stepLabels = isLivraison
-      ? ['En cours de traitement', 'Prête', 'Reçue']
-      : ['En cours de traitement', 'Prête', 'Reçue'];
-    
-    // Construire le tracker
-    let trackerHTML = '';
-    if (isAnnulee){
-      trackerHTML = `
-        <div class="tracker-cancelled">
-          <span style="font-size:1.4rem">❌</span>
-          <strong>Commande annulée</strong>
-        </div>`;
-    } else {
-      const dots = stepLabels.map((lbl, i) => {
-        const isActive = i <= step;
-        const isCurrent = i === step;
-        return `
-          <div class="tracker-step ${isActive ? 'active' : ''} ${isCurrent ? 'current' : ''}">
-            <div class="tracker-dot">${isActive ? '✓' : ''}</div>
-            <div class="tracker-lbl">${lbl}</div>
-          </div>`;
-      }).join('');
-      
-      const progressPct = step >= 0 ? (step / (stepLabels.length - 1)) * 100 : 0;
-      
-      trackerHTML = `
-        <div class="tracker">
-          <div class="tracker-line">
-            <div class="tracker-line-fill" style="width:${progressPct}%"></div>
-          </div>
-          <div class="tracker-steps">
-            ${dots}
-          </div>
-        </div>`;
+    const itemCount = items.reduce((s, i) => s + (i.qte || 1), 0);
+    const date = cmd.created_at ? new Date(cmd.created_at).toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'}) : '';
+    const livraison = cmd.mode_livraison === 'livraison';
+    const labels = livraison ? FLOW.livraison : FLOW.retrait;
+    const step = IDX[cmd.statut] !== undefined ? IDX[cmd.statut] : 0;
+    let status;
+    if (cmd.statut === 'annulee') status = '<p class="cmd-cancel">Commande annulée</p>';
+    else if (isLive(cmd)) status = '<ol class="tl">' + labels.map((l, i) => `<li class="${i < step ? 'done' : i === step ? 'now' : ''}">${l}</li>`).join('') + '</ol>';
+    else status = `<p class="cmd-state">${labels[4]}</p>`;
+    let fee = '';
+    if (livraison && cmd.statut !== 'annulee'){
+      if (Number(cmd.frais_livraison) > 0) fee = `<p class="cmd-fee">Livraison : ${SE.fprix(cmd.frais_livraison)}</p>`;
+      else if (isLive(cmd)) fee = '<p class="cmd-fee">Prix de la livraison : nous vous l’envoyons sur WhatsApp.</p>';
     }
-    
-    // Articles preview
-    let itemsPreview = '';
-    if (items.length > 0){
-      const firstItem = items[0];
-      itemsPreview = firstItem.nom || '';
-      if (items.length > 1) itemsPreview += ` + ${items.length - 1} autre${items.length > 2 ? 's' : ''}`;
-    }
-    
+    let preview = '';
+    if (items.length){ preview = escH(items[0].nom || ''); if (items.length > 1) preview += ` + ${items.length - 1} autre${items.length > 2 ? 's' : ''}`; }
+    const wa = 'https://wa.me/221778038874?text=' + encodeURIComponent('Bonjour, j’ai une question sur ma commande ' + (cmd.numero || ''));
     return `
-      <a class="cmd-card" href="commande.html?id=${cmd.id}">
-        <div class="cmd-header">
-          <div>
-            <div class="cmd-num">${cmd.numero}</div>
-            <div class="cmd-date">${date}</div>
+      <article class="cmd-card ${isLive(cmd) ? 'is-live' : ''}">
+        <a class="cmd-main" href="commande.html?id=${encodeURIComponent(cmd.id)}">
+          <div class="cmd-header">
+            <div><div class="cmd-num">${escH(cmd.numero)}</div><div class="cmd-date">${escH(date)}</div></div>
+            <div class="cmd-amount">${SE.fprix(cmd.total_ttc || 0)}</div>
           </div>
-          <div class="cmd-amount">${SE.fprix(cmd.total_ttc || 0)}</div>
-        </div>
-        
-        ${trackerHTML}
-        
-        <div class="cmd-info">
-          <div class="cmd-info-line">
-            <span class="cmd-info-label">${isLivraison ? '🚚 Livraison' : '🏢 Retrait au dépôt'}</span>
-            <span class="cmd-info-val">${itemCount} article${itemCount > 1 ? 's' : ''}</span>
+          ${status}${fee}
+          <div class="cmd-info">
+            <div class="cmd-info-line"><span class="cmd-info-label">${ic(livraison ? IC.truck : IC.depot)} ${livraison ? 'Livraison' : 'Retrait au dépôt'}</span><span class="cmd-info-val">${itemCount} article${itemCount > 1 ? 's' : ''}</span></div>
+            ${preview ? `<div class="cmd-info-line"><span class="cmd-info-val">${preview}</span></div>` : ''}
           </div>
-          ${itemsPreview ? `
-          <div class="cmd-info-line">
-            <span class="cmd-info-label">📦</span>
-            <span class="cmd-info-val">${itemsPreview}</span>
-          </div>` : ''}
+        </a>
+        <div class="cmd-actions">
+          ${items.some(i => i.reference) ? `<button type="button" data-rec="${n}">${ic(IC.repeat)} Recommander</button>` : ''}
+          <a href="${wa}" target="_blank" rel="noopener">${ic(IC.chat)} Une question ?</a>
         </div>
-      </a>`;
-  }).join('');
+      </article>`;
+  }).join('') + '<p class="cmd-note">Une commande passée sans compte n’apparaît pas ici : utilisez le lien reçu après la commande.</p>';
+
+  host.onclick = e => {
+    const b = e.target.closest('[data-rec]'); if (!b) return;
+    const cmd = list[+b.dataset.rec]; const items = Array.isArray(cmd.articles_json) ? cmd.articles_json : [];
+    let n = 0;
+    items.forEach(it => { if (!it.reference) return; SE.Cart.add(it.taille ? it.reference + '_' + it.taille : it.reference, it.qte || 1); n++; });
+    if (n){ SE.toast('Articles ajoutés au panier'); setTimeout(() => location.href = 'panier.html', 500); }
+  };
 }
 
 /* Parrainage : code, lien WhatsApp, compteurs */
@@ -1827,18 +1836,19 @@ async function renderPerms(){
   };
 }
 
-/* Navigation entre sections */
-document.querySelectorAll('.side-nav a[data-section]').forEach(a => {
-  a.addEventListener('click', e => {
-    e.preventDefault();
-    const sec = a.dataset.section;
-    document.querySelectorAll('.side-nav a[data-section]').forEach(x => x.classList.remove('active'));
-    a.classList.add('active');
-    ['overview','parrainage','adresses','commandes','parametres'].forEach(s => {
-      document.getElementById('sec-'+s).style.display = (s===sec) ? 'block' : 'none';
-    });
+/* Navigation entre sections : l’adresse (#commandes, #cagnotte, #adresses, #reglages) décide */
+const SECS = { commandes:'commandes', cagnotte:'overview', adresses:'adresses', reglages:'parametres' };
+function showSection(){
+  let k = (location.hash || '').replace('#', ''); if (!SECS[k]) k = 'commandes';
+  Object.keys(SECS).forEach(key => { const el = document.getElementById('sec-' + SECS[key]); if (el) el.style.display = key === k ? 'block' : 'none'; });
+  document.querySelectorAll('.side-nav a[data-section]').forEach(a => {
+    const on = a.dataset.section === k; a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
-});
+  if (k === 'adresses' && typeof adInitMap === 'function') setTimeout(adInitMap, 60);
+}
+window.addEventListener('hashchange', showSection);
+showSection();
 
 /* Save paramètres */
 document.getElementById('btn-save').addEventListener('click', async () => {
@@ -1870,13 +1880,13 @@ document.getElementById('btn-save').addEventListener('click', async () => {
 });
 
 /* Logout */
-document.getElementById('btn-logout').addEventListener('click', async e => {
+document.querySelectorAll('#btn-logout,.js-logout').forEach(b => b.addEventListener('click', async e => {
   e.preventDefault();
   if (!confirm('Se déconnecter ?')) return;
   await SE.Auth.signOut();
   SE.toast('Déconnecté');
   setTimeout(() => location.href = 'index.html', 500);
-});
+}));
 
 
 </script>
