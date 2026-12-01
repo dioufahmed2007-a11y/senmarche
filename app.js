@@ -17,6 +17,15 @@ window.SE = window.SE || {};
 SE.SUPABASE_URL  = 'https://axgpohmhzmdgozndlntj.supabase.co';
 SE.SUPABASE_ANON = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImF4Z3BvaG1oem1kZ296bmRsbnRqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5MTIzOTMsImV4cCI6MjA5MTQ4ODM5M30.gukLxSpuLUPWOivsC-LgbNYIsnTWOuo0_G2ubYur3os';
 SE.WA_NUMBER     = '221778038874';
+/* Réglages de l'appareil : l'utilisateur peut couper la localisation ou les notifications dans son compte */
+try {
+  const _g = navigator.geolocation;
+  if (_g && !_g._seWrapped) {
+    const _orig = _g.getCurrentPosition.bind(_g);
+    _g.getCurrentPosition = (ok, err, opt) => { if (localStorage.getItem('se_pref_geo') === '0') { if (err) err({ code: 1, message: 'Localisation désactivée dans vos réglages' }); return; } return _orig(ok, err, opt); };
+    _g._seWrapped = true;
+  }
+} catch (e) {}
 try { const _r = new URLSearchParams(location.search).get('ref'); if (_r && /^[A-Za-z0-9]{4,12}$/.test(_r)) localStorage.setItem('se_ref', _r.toUpperCase()); } catch (e) {}
 
 /* ──────────────────────────────────────────────────────────────
@@ -789,7 +798,7 @@ SE.OrderNotif = {
   showBigNotif({numero, newStatut}){
     const info = this.STATUT_MESSAGES[newStatut];
     if (!info) return;
-    try { if (document.hidden && window.Notification && Notification.permission === 'granted') new Notification('SenMarché — ' + info.title, { body: 'Commande ' + numero + ' : ' + info.msg, icon: 'icon-192.png' }); } catch (e) {}
+    try { if (document.hidden && window.Notification && Notification.permission === 'granted' && localStorage.getItem('se_pref_notif') !== '0') new Notification('SenMarché — ' + info.title, { body: 'Commande ' + numero + ' : ' + info.msg, icon: 'icon-192.png' }); } catch (e) {}
 
     const overlay = document.createElement('div');
     overlay.style.cssText = `

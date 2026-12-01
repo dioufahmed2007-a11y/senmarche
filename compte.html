@@ -774,111 +774,128 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
 <style id="compte-v2">
-/* ═══ Compte v2 — gros caractères, aplats, ombres franches : le même ton que Mode ═══ */
-:root{--hs:rgba(245,174,0,.85);--bd2:rgba(245,174,0,.5)}
-body.theme-clair{--hs:#1B1B1B;--bd2:#1B1B1B}
-body.theme-nuit-bleue{--hs:rgba(140,160,255,.85);--bd2:rgba(140,160,255,.5)}
+/* ═══ Compte — sobre : typographie de la marque, traits fins, un seul accent ═══ */
+body{--bd2:color-mix(in srgb,var(--ink) 15%,transparent)}
 .w{max-width:1200px;margin:0 auto;padding:0 var(--pad,1.25rem)}
 .page-head{background:transparent;border-bottom:0;padding-bottom:0}
-.page-head h1{font:800 clamp(2.4rem,7vw,4.6rem)/.95 var(--m-display);letter-spacing:-.035em;font-variation-settings:"wdth" 92;margin:.4rem 0 .6rem}
-.page-head h1 em{font-family:var(--m-serif);font-style:italic;font-weight:500;font-variation-settings:normal;color:var(--m-acc-bissap);letter-spacing:-.02em}
-.page-head p{font:600 1rem var(--m-body)}
-.page-head .w{position:relative}
-@media(min-width:900px){.page-head .w::after{content:"Mon espace";position:absolute;right:var(--pad,1.25rem);top:2.4rem;transform:rotate(-4deg);background:var(--m-safran);color:var(--m-on-safran);font:800 .78rem var(--m-display);letter-spacing:.08em;text-transform:uppercase;padding:.55rem .95rem;border-radius:6px;box-shadow:3px 3px 0 var(--hs)}}
-.acc-layout{grid-template-columns:minmax(300px,340px) 1fr;gap:36px;align-items:start;padding:20px 0 72px}
-@media(max-width:920px){.acc-layout{grid-template-columns:1fr;gap:22px}}
+.page-head h1{font:800 clamp(2.2rem,6vw,3.8rem)/.98 var(--m-display);letter-spacing:-.035em;font-variation-settings:"wdth" 92;margin:.4rem 0 .5rem}
+.page-head h1 em{font-family:var(--m-serif);font-style:italic;font-weight:500;font-variation-settings:normal;color:var(--m-acc-bissap);letter-spacing:-.02em;text-transform:capitalize}
+.page-head p{font:500 .98rem var(--m-body);color:var(--stone)}
+.acc-layout{grid-template-columns:minmax(300px,330px) 1fr;gap:40px;align-items:start;padding:24px 0 72px}
+@media(max-width:920px){.acc-layout{grid-template-columns:minmax(0,1fr)!important;gap:22px;padding-top:8px}.page-head .w{padding-left:0;padding-right:0}.acc-layout>*{min-width:0}#logged .acc-side{margin:0!important;width:auto;max-width:100%}}
 @media(min-width:921px){#logged .acc-side{position:sticky;top:76px}}
 #logged .acc-side{background:transparent;border:0;box-shadow:none;padding:0;border-radius:0}
-.user-head{display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-items:center;text-align:left;padding:0 0 20px;margin:0;border:0}
-.avatar{grid-row:1/3;width:64px;height:64px;margin:0;border-radius:14px;background:var(--m-safran);color:var(--m-on-safran);box-shadow:3px 3px 0 var(--hs);font:800 1.6rem var(--m-display)}
-.user-head h3{align-self:end;font:800 1.2rem var(--m-display);letter-spacing:-.02em;margin:0}
-.user-head .email{align-self:start;margin:2px 0 0;font:600 .78rem var(--m-body)}
-.side-nav{margin-top:24px}
-.side-nav a{display:flex;align-items:baseline;gap:12px;border-radius:10px;border:2px solid transparent;border-left-width:2px;color:var(--ink);font:700 .98rem var(--m-body);padding:12px 14px;margin-bottom:6px;transition:transform .12s ease}
-.side-nav a b{font:800 .85rem var(--m-display);color:transparent;-webkit-text-stroke:1px var(--m-safran);min-width:1.7rem}
-.side-nav a:hover{background:transparent;border-color:var(--bd2);transform:translate(-1px,-1px)}
-.side-nav a.active{background:var(--m-safran);color:var(--m-on-safran);border:2px solid var(--bd2);padding-left:14px;box-shadow:3px 3px 0 var(--hs);font-weight:800}
-.side-nav a.active b{-webkit-text-stroke:1px var(--m-on-safran)}
-.side-nav hr{border:0;border-top:2px dashed var(--border);margin:16px 0}
-#logged .acc-card{background:var(--card);border:2px solid var(--bd2);border-radius:16px;box-shadow:6px 6px 0 var(--hs);padding:clamp(1.2rem,3vw,2rem)}
-.acc-card h2{display:flex;align-items:baseline;gap:.7rem;font:800 clamp(1.7rem,3.6vw,2.5rem)/1 var(--m-display);letter-spacing:-.03em;font-variation-settings:"wdth" 92;margin:0 0 .6rem}
-.acc-card h2::before{font:800 clamp(1.8rem,3.6vw,2.5rem)/1 var(--m-display);color:transparent;-webkit-text-stroke:1.5px var(--m-safran)}
-#sec-overview h2::before{content:"01"}#sec-parrainage h2::before{content:"02"}#sec-adresses h2::before{content:"03"}#sec-commandes h2::before{content:"04"}#sec-parametres h2::before{content:"05"}
-.acc-card h2 i{font-family:var(--m-serif);font-style:italic;font-weight:500;font-variation-settings:normal;color:var(--m-acc-bissap);letter-spacing:-.02em}
-.acc-card .sub{font:600 .92rem/1.5 var(--m-body);color:var(--stone);max-width:62ch;margin-bottom:1.5rem}
-.stats-grid{gap:14px}
-.stat{text-align:left;background:var(--card);border:2px solid var(--bd2);border-radius:12px;padding:16px 16px 14px;box-shadow:3px 3px 0 var(--hs)}
-.stat:first-child{background:var(--m-safran)}
-.stat:first-child .stat-v,.stat:first-child .stat-l{color:var(--m-on-safran)}
-.stat-v{font:800 clamp(1.5rem,3vw,2.2rem)/1 var(--m-display);letter-spacing:-.03em;color:var(--ink)}
-.stat-l{font:700 .68rem var(--m-body);letter-spacing:.1em}
-.cmd-card{border:2px solid var(--bd2);border-radius:14px;background:var(--card);box-shadow:4px 4px 0 var(--hs);transition:transform .12s ease,box-shadow .12s ease}
-.cmd-card:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--hs);border-color:var(--bd2)}
-.cmd-num{background:var(--m-safran);color:var(--m-on-safran);padding:3px 8px;border-radius:5px;font-weight:800}
-.cmd-amount{color:var(--ink);font:800 1.5rem var(--m-display)}
-.footer-brand em{color:var(--m-safran)!important}
-.footer-col h4{color:rgba(255,255,255,.62)!important}
-/* Carte de fidélité : couleur du palier, relief et jeu de lumière discrets */
-#logged .wc{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;aspect-ratio:1.62;min-height:0;padding:20px 22px;border-radius:20px;
-  background:linear-gradient(150deg,#B8213F 0%,#A3193F 46%,#7C1130 100%);
-  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 26px 40px -22px rgba(0,0,0,.65),0 8px 14px -8px rgba(0,0,0,.4)}
-#logged .wc[data-tier="bronze"]{--wc-fg:#FFF3E6;--wc-sub:rgba(255,243,230,.82);--wc-pill:rgba(255,243,230,.7);background:linear-gradient(150deg,#CC8F58 0%,#9A6238 46%,#5B381C 100%)}
-#logged .wc[data-tier="argent"]{--wc-fg:#1B1F26;--wc-sub:rgba(27,31,38,.72);--wc-pill:rgba(27,31,38,.55);background:linear-gradient(150deg,#F3F5F8 0%,#C5CBD4 46%,#8C94A0 100%)}
+.user-head{display:grid;grid-template-columns:52px 1fr;column-gap:14px;align-items:center;text-align:left;padding:0 0 18px;margin:0;border:0}
+.avatar{grid-row:1/3;width:52px;height:52px;margin:0;border-radius:50%;background:var(--ink);color:var(--bg);font:700 1.2rem var(--m-display);box-shadow:none}
+.user-head h3{align-self:end;font:700 1.05rem var(--m-body);text-transform:capitalize;margin:0}
+.user-head .email{align-self:start;margin:2px 0 0;font:500 .8rem var(--m-body);color:var(--stone)}
+.side-nav{margin-top:22px}
+.side-nav a{display:flex;align-items:baseline;gap:12px;padding:11px 14px;border-radius:10px;border:0;border-left:3px solid transparent;font:600 .95rem var(--m-body);color:var(--stone);margin-bottom:2px;transition:background .15s,color .15s}
+.side-nav a b{font:600 .72rem ui-monospace,Menlo,monospace;color:var(--stone);opacity:.75;min-width:1.6rem;-webkit-text-stroke:0}
+.side-nav a:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 5%,transparent);transform:none}
+.side-nav a.active{color:var(--ink);font-weight:700;background:color-mix(in srgb,var(--ink) 7%,transparent);border-left-color:var(--m-acc-bissap);box-shadow:none}
+.side-nav a.active b{-webkit-text-stroke:0;color:var(--m-acc-bissap);opacity:1}
+.side-nav hr{border:0;border-top:1px solid var(--bd2);margin:14px 0}
+#logged .acc-card{background:var(--card);border:1px solid var(--bd2);border-radius:16px;box-shadow:0 1px 2px rgba(0,0,0,.04);padding:clamp(1.2rem,3vw,2rem)}
+.acc-card h2{display:block;font:800 clamp(1.5rem,3vw,2rem)/1.05 var(--m-display);letter-spacing:-.03em;font-variation-settings:"wdth" 92;margin:0 0 .5rem}
+.acc-card h2 i{margin-left:.16em;font-family:var(--m-serif);font-style:italic;font-weight:500;font-variation-settings:normal;color:var(--m-acc-bissap);letter-spacing:-.02em}
+.acc-card .sub{font:500 .92rem/1.55 var(--m-body);color:var(--stone);max-width:62ch;margin:0 0 1.4rem}
+.stats-grid{gap:12px}
+.stat{text-align:left;background:transparent;border:1px solid var(--bd2);border-radius:12px;padding:16px;box-shadow:none}
+.stat-v{font:800 clamp(1.3rem,2.2vw,1.7rem)/1 var(--m-display);letter-spacing:-.03em;color:var(--ink);white-space:nowrap}
+.stat-l{font:600 .68rem var(--m-body);letter-spacing:.1em;color:var(--stone);text-transform:uppercase}
+.tier-progress{border:1px solid var(--bd2);border-radius:12px;padding:14px 16px;background:transparent;margin-top:14px}
+.tier-progress-head .current{font:800 .98rem var(--m-display)}.tier-progress-head .next{font:600 .8rem var(--m-body);color:var(--stone)}
+.tier-progress-bar{height:8px;border:0;border-radius:999px;background:color-mix(in srgb,var(--ink) 10%,transparent);overflow:hidden;margin:10px 0}
+.tier-progress-fill{height:100%;background:var(--m-acc-bissap);border-radius:999px}
+.tier-progress-info{font:500 .82rem var(--m-body);color:var(--stone)}
+.cg-box{margin-top:20px;border:1px solid var(--bd2);border-radius:12px;overflow:hidden;background:transparent}
+.cg-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--bd2);background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.cg-title{font:700 .72rem var(--m-body);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:0}
+.cg-head span{font:600 .74rem var(--m-body)!important;color:var(--stone)!important}
+.cg-body{padding:2px 16px 6px}
+.cg-step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--bd2)}.cg-step:last-child{border-bottom:0}
+.cg-num{width:28px;height:28px;flex:none;border:1px solid var(--bd2);border-radius:50%;display:grid;place-items:center;font:700 .78rem var(--m-body);color:var(--ink);-webkit-text-stroke:0}
+.cg-st{font:700 .95rem var(--m-body);margin:0 0 3px}.cg-sd{font:500 .84rem/1.6 var(--m-body);color:var(--stone);margin:0}.cg-hl{color:var(--ink);font-weight:800}
+.cmd-card{border:1px solid var(--bd2);border-radius:14px;background:transparent;box-shadow:none;transition:border-color .15s}
+.cmd-card:hover{transform:none;box-shadow:none;border-color:color-mix(in srgb,var(--ink) 35%,transparent)}
+.cmd-num{background:transparent;color:var(--ink);padding:0;font-weight:800;letter-spacing:.04em}
+.cmd-amount{color:var(--ink);font:800 1.3rem var(--m-display)}
+.footer-brand em{color:var(--m-safran)!important}.footer-col h4{color:rgba(255,255,255,.62)!important}
+/* Boutons communs */
+.btn-solid{padding:11px 18px;border-radius:10px;border:1px solid var(--ink);background:var(--ink);color:var(--bg);font:700 .88rem var(--m-body);cursor:pointer}
+.btn-solid:disabled{opacity:.45;cursor:not-allowed}
+.btn-line{padding:11px 18px;border-radius:10px;border:1px solid var(--bd2);background:transparent;color:var(--ink);font:700 .88rem var(--m-body);cursor:pointer}
+#btn-save{background:var(--ink);color:var(--bg);border:1px solid var(--ink);border-radius:10px;box-shadow:none;padding:11px 20px;font:700 .88rem var(--m-body);cursor:pointer;text-transform:none;letter-spacing:0}
+/* Réglages sobres */
+#sec-parametres h3{font:700 1rem var(--m-body)!important;letter-spacing:0!important;margin:0 0 4px!important}
+#sec-parametres .divider{border:0!important;border-top:1px solid var(--bd2)!important;background:none!important;margin:26px 0!important}
+.set-row{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--bd2);border-radius:12px;margin-bottom:10px;cursor:pointer;background:transparent}
+.set-row input[type=checkbox]{width:20px;height:20px;accent-color:var(--m-acc-bissap)!important;flex-shrink:0}
+.set-t{font:700 .9rem var(--m-body);margin:0 0 3px;color:var(--ink)}.set-d{font:500 .78rem/1.45 var(--m-body);color:var(--stone);margin:0;max-width:56ch}
+.set-row.off{opacity:.6;cursor:not-allowed}
+/* Carte de fidélité */
+.wc,.wc-big{--wc-fg:#FFF4EA;--wc-sub:rgba(255,244,234,.8);--wc-pill:rgba(255,244,234,.62);color:var(--wc-fg);background:linear-gradient(150deg,#B8213F 0%,#A3193F 46%,#7C1130 100%)}
+.wc[data-tier="bronze"],.wc-big[data-tier="bronze"]{--wc-fg:#FFF3E6;--wc-sub:rgba(255,243,230,.82);--wc-pill:rgba(255,243,230,.7);background:linear-gradient(150deg,#CC8F58 0%,#9A6238 46%,#5B381C 100%)}
+.wc[data-tier="argent"],.wc-big[data-tier="argent"]{--wc-fg:#1B1F26;--wc-sub:rgba(27,31,38,.72);--wc-pill:rgba(27,31,38,.55);background:linear-gradient(150deg,#F3F5F8 0%,#C5CBD4 46%,#8C94A0 100%)}
+#logged .wc{position:relative;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;aspect-ratio:1.62;min-height:0;padding:20px 22px;border-radius:20px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;overflow:hidden;
+  box-shadow:0 1px 0 rgba(255,255,255,.35) inset,0 -1px 0 rgba(0,0,0,.25) inset,0 26px 40px -22px rgba(0,0,0,.65),0 8px 14px -8px rgba(0,0,0,.4);transition:transform .15s ease}
+#logged .wc:hover{transform:translateY(-2px)}#logged .wc:active{transform:scale(.985)}
 #logged .wc::before{content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(112deg,transparent 28%,rgba(255,255,255,.24) 46%,transparent 62%);transform:translateX(-35%);transition:transform .9s ease;pointer-events:none}
 #logged .wc:hover::before{transform:translateX(35%)}
-#logged .wc .wc-amt{font-size:2.4rem}
+#logged .wc::after{content:"";position:absolute;right:-46px;top:-46px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.wc-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:1}
+.wc-brand{font-weight:700;letter-spacing:.02em;font-size:1.05rem}
+.wc-tier{font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;border:1px solid var(--wc-pill);border-radius:999px}
+.wc-lbl{font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-sub)}
+.wc-amt{font-size:2.4rem;font-weight:700;line-height:1.1}
+.wc-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:8px;position:relative;z-index:1}
+.wc-name{font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.wc-num{font-size:.72rem;letter-spacing:.1em;color:var(--wc-sub);margin-top:2px}
+.wc-hint{display:inline-flex;align-items:center;gap:6px;font-size:.7rem;font-weight:600;white-space:nowrap}.wc-hint svg{width:18px;height:18px}
+/* Carte agrandie : la carte, logo en petit, QR au centre */
+.wc-sheet{position:fixed;inset:0;z-index:10000;background:rgba(15,12,10,.74);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:grid;place-items:center;padding:18px;overflow:auto}
+.wc-sheet[hidden]{display:none}
+.wc-x{position:absolute;top:10px;right:14px;font-size:2.2rem;line-height:1;border:0;background:none;color:#fff;cursor:pointer;padding:6px 10px}
+.wc-big{width:min(92vw,400px);border-radius:26px;padding:18px 20px 20px;box-shadow:0 40px 70px -30px rgba(0,0,0,.8),0 1px 0 rgba(255,255,255,.35) inset;position:relative;overflow:hidden}
+.wc-big::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,.08);pointer-events:none}
+.wc-big-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;position:relative;z-index:1}
+.wc-big-brand{font-weight:700;font-size:.95rem;letter-spacing:.02em}
+.wc-big-tier{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 9px;border:1px solid var(--wc-pill);border-radius:999px}
+.wc-qr-big{background:#fff;border-radius:18px;padding:14px;position:relative;z-index:1}
+.wc-qr-big svg{display:block;width:100%;height:auto}
+.wc-big-foot{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:14px;position:relative;z-index:1}
+.wc-big-name{font-size:.85rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase}.wc-big-num{font-size:.74rem;letter-spacing:.12em;color:var(--wc-sub);margin-top:2px}
+.wc-big-amt{text-align:right}.wc-big-amt small{display:block;font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--wc-sub)}.wc-big-amt b{font-size:1.15rem}
 /* Adresses */
-.ad-grid{display:grid;grid-template-columns:minmax(280px,.9fr) 1.25fr;gap:24px;align-items:start}
-@media(max-width:900px){.ad-grid{grid-template-columns:1fr}.ad-right{order:-1}}
-.ad-count{font:600 .85rem var(--m-body);color:var(--stone);margin:0 0 10px}.ad-count b{color:var(--ink)}
-.ad-banner{padding:11px 14px;border-radius:10px;font:700 .86rem var(--m-body);margin-bottom:12px;border:2px solid var(--bd2)}
-.ad-banner.ok{background:#CFEBD9;color:#0B3B27}.ad-banner.err{background:#F9D5DC;color:#6B0F26}
-.ad-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 14px;border:2px solid var(--bd2);border-left:8px solid var(--c);border-radius:12px;margin-bottom:10px;background:var(--card)}
-.ad-item.flash{animation:adflash 2s ease}@keyframes adflash{0%,60%{background:var(--m-safran)}100%{background:var(--card)}}
-.ad-txt strong{display:flex;align-items:center;gap:8px;font:800 .95rem var(--m-display)}.ad-txt strong i{width:11px;height:11px;border-radius:50%;background:var(--c);display:inline-block}
-.ad-txt span{display:block;font:700 .84rem var(--m-body)}.ad-txt small{display:block;color:var(--stone);font:600 .78rem var(--m-body);margin-top:2px}
-.ad-act{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.ad-act button,.ad-act a{font:700 .78rem var(--m-body);color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px 0}.ad-act .danger{color:var(--red)}
-.ad-empty{font:600 .86rem var(--m-body);color:var(--stone);margin:0 0 12px}
-.ad-form{margin-top:16px;padding:16px;border:2px dashed var(--bd2);border-radius:14px;display:grid;gap:10px}
-.ad-form.locked{opacity:.55}
-.ad-form-title{font:800 1.05rem var(--m-display);margin:0}
-.ad-row{display:flex;gap:8px;flex-wrap:wrap}.ad-row>*{flex:1;min-width:110px}
-.ad-form .input{width:100%;box-sizing:border-box}
-.ad-hint{font:600 .76rem/1.4 var(--m-body);color:var(--stone);margin:0}
-.ad-qsug{font:600 .8rem var(--m-body);background:var(--m-safran);color:var(--m-on-safran);padding:8px 10px;border-radius:8px}.ad-qsug button{margin-left:6px;font:800 .78rem var(--m-body);background:var(--m-on-safran);color:var(--m-safran);border:0;border-radius:6px;padding:3px 9px;cursor:pointer}
-.ad-btn{padding:11px 14px;border-radius:10px;border:2px solid var(--bd2);background:transparent;color:var(--ink);font:800 .85rem var(--m-body);cursor:pointer}
-.ad-btn-main{background:var(--m-safran);color:var(--m-on-safran);box-shadow:3px 3px 0 var(--hs)}.ad-btn:disabled{opacity:.5;cursor:not-allowed}
-.ad-right{position:sticky;top:76px}
-.ad-legend{display:flex;gap:14px;flex-wrap:wrap;font:700 .76rem var(--m-body);margin-bottom:8px}.ad-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
-.ad-map{height:min(520px,62vh);min-height:300px;border:2px solid var(--bd2);border-radius:14px;box-shadow:5px 5px 0 var(--hs);overflow:hidden;background:#e9e4da}
+.ad-bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.ad-count{font:600 .88rem var(--m-body);color:var(--stone)}.ad-count b{color:var(--ink)}
+.ad-banner{padding:11px 14px;border-radius:10px;font:600 .86rem var(--m-body);margin-bottom:14px;border:1px solid var(--bd2)}
+.ad-banner.ok{background:color-mix(in srgb,#1E9E5B 14%,transparent)}.ad-banner.err{background:color-mix(in srgb,#D64545 14%,transparent)}
+.ad-layout{display:grid;grid-template-columns:minmax(260px,.95fr) 1.15fr;gap:22px;align-items:start}
+@media(max-width:900px){.ad-layout{grid-template-columns:1fr}.ad-mapbox{order:-1}}
+.ad-item{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:14px 16px;border:1px solid var(--bd2);border-left:4px solid var(--c);border-radius:12px;margin-bottom:10px;background:transparent;transition:background .6s}
+.ad-item.flash{background:color-mix(in srgb,var(--m-safran) 28%,transparent)}
+.ad-txt strong{display:block;font:700 .95rem var(--m-body)}.ad-txt span{display:block;font:600 .84rem var(--m-body);margin-top:2px}.ad-txt small{display:block;color:var(--stone);font:500 .78rem var(--m-body);margin-top:2px}
+.ad-act{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ad-act button,.ad-act a{font:600 .78rem var(--m-body);color:var(--ink);background:none;border:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px;padding:2px 0}.ad-act .danger{color:#D64545}
+.ad-empty{font:500 .88rem var(--m-body);color:var(--stone);margin:0 0 12px}
+.ad-legend{display:flex;gap:14px;flex-wrap:wrap;font:600 .76rem var(--m-body);margin-bottom:8px;color:var(--stone)}.ad-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.ad-map{height:min(440px,60vh);min-height:280px;border:1px solid var(--bd2);border-radius:14px;overflow:hidden;background:#e9e4da}
+.ad-mapbox{position:sticky;top:76px}
 .ad-pin{background:none;border:0}
-/* Autorisations */
-.perm-row{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:14px 0;border-top:2px dashed var(--border)}
-.perm-t{font:800 .95rem var(--m-body);margin:0 0 3px}.perm-d{font:600 .8rem/1.45 var(--m-body);color:var(--stone);margin:0;max-width:52ch}
-.perm-s{display:flex;gap:10px;align-items:center;flex-shrink:0}.perm-s button{padding:9px 14px;border-radius:9px;border:2px solid var(--bd2);background:var(--m-safran);color:var(--m-on-safran);font:800 .8rem var(--m-body);cursor:pointer}
-.perm-ok{font:800 .78rem var(--m-body);color:#0B6B3F}.perm-no{font:700 .76rem var(--m-body);color:var(--red);max-width:180px}
-/* Blocs de la cagnotte : plus de beige lisse, des aplats et des traits francs */
-.cg-box{margin-top:22px;border:2px solid var(--bd2);border-radius:14px;overflow:hidden;background:var(--card)}
-.cg-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 18px;background:var(--m-safran);border-bottom:2px solid var(--bd2)}
-.cg-head span{color:var(--m-on-safran)!important;font:700 .72rem var(--m-body)!important}
-.cg-title{font:800 .82rem var(--m-display);letter-spacing:.1em;text-transform:uppercase;margin:0;color:var(--m-on-safran)}
-.cg-body{padding:4px 18px 8px}
-.cg-step{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:2px dashed var(--border)}.cg-step:last-child{border-bottom:0}
-.cg-num{width:38px;height:38px;flex:none;display:grid;place-items:center;font:800 1.7rem/1 var(--m-display);color:transparent;-webkit-text-stroke:1.5px var(--m-acc-bissap)}
-.cg-st{font:800 .98rem var(--m-body);margin:0 0 4px}.cg-sd{font:600 .84rem/1.6 var(--m-body);color:var(--stone);margin:0}.cg-hl{color:var(--m-acc-bissap)}
-.tier-progress{border:2px solid var(--bd2);border-radius:14px;padding:14px 16px;background:var(--card);margin-top:16px}
-.tier-progress-head .current{font:800 1rem var(--m-display)}.tier-progress-head .next{font:700 .8rem var(--m-body)}
-.tier-progress-bar{height:16px;border:2px solid var(--bd2);border-radius:999px;background:transparent;overflow:hidden;margin:10px 0}
-.tier-progress-fill{height:100%;background:repeating-linear-gradient(135deg,var(--m-acc-bissap) 0 8px,#8C1236 8px 16px);border-radius:999px}
-.tier-progress-info{font:600 .82rem var(--m-body)}
-.stat-v{font-size:clamp(1.25rem,2.2vw,1.75rem)!important;white-space:nowrap}
-.side-nav a b{font-size:.95rem;-webkit-text-stroke:1.2px var(--m-acc-bissap)}
-.side-nav a.active b{-webkit-text-stroke:1.2px var(--m-on-safran)}
-#sec-parametres h3{font:800 1.15rem var(--m-display)!important;letter-spacing:-.02em}
-#btn-save{background:var(--m-safran);color:var(--m-on-safran);border:2px solid var(--bd2);border-radius:10px;box-shadow:3px 3px 0 var(--hs);padding:12px 18px;font:800 .85rem var(--m-body);cursor:pointer}
-@media(max-width:920px){#logged .acc-side{margin:0!important;width:auto;max-width:100%}.acc-layout{padding-top:8px}#logged .acc-card{box-shadow:4px 4px 0 var(--hs)}}
-@media(max-width:920px){.acc-layout{grid-template-columns:minmax(0,1fr)!important}.page-head .w{padding-left:0;padding-right:0}.acc-layout>*{min-width:0}}
+.ad-modal{position:fixed;inset:0;z-index:10001;background:rgba(15,12,10,.6);display:grid;place-items:center;padding:14px;overflow:auto}.ad-modal[hidden]{display:none}
+.ad-dlg{background:var(--card);color:var(--ink);width:min(820px,100%);max-height:94vh;overflow:auto;border-radius:18px;border:1px solid var(--bd2);padding:22px}
+.ad-dlg-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.ad-dlg-head h3{font:800 1.3rem var(--m-display);letter-spacing:-.02em;margin:0}
+.ad-x{border:0;background:none;color:var(--ink);font-size:1.8rem;line-height:1;cursor:pointer;padding:2px 8px}
+.ad-dlg-body{display:grid;grid-template-columns:1fr 1fr;gap:20px}@media(max-width:760px){.ad-dlg-body{grid-template-columns:1fr}}
+.ad-f{display:grid;gap:10px;align-content:start}.ad-f .input{width:100%;box-sizing:border-box}
+.ad-f label{font:600 .74rem var(--m-body);color:var(--stone);margin-bottom:-4px}
+.ad-seg{display:flex;gap:8px}.ad-seg button{flex:1;padding:10px 8px;border:1px solid var(--bd2);border-radius:10px;background:transparent;color:var(--ink);font:700 .82rem var(--m-body);cursor:pointer}
+.ad-seg button.on{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}.ad-seg button i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--c);margin-right:6px}
+.ad-qsug{font:600 .8rem var(--m-body);background:color-mix(in srgb,var(--m-safran) 24%,transparent);padding:8px 10px;border-radius:8px}.ad-qsug button{margin-left:6px;font:700 .78rem var(--m-body);background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:3px 9px;cursor:pointer}
+.ad-pick{height:300px;border:1px solid var(--bd2);border-radius:12px;overflow:hidden;background:#e9e4da}
+.ad-hint{font:500 .76rem/1.4 var(--m-body);color:var(--stone);margin:8px 0 0}
+.ad-dlg-foot{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -1088,33 +1105,13 @@ setTimeout(() => {
     <!-- Section Adresses -->
     <section class="acc-card" id="sec-adresses" style="display:none">
       <h2>Mes <i>adresses</i></h2>
-      <p class="sub">Vos lieux enregistrés, avec leur position exacte. Ils sont proposés automatiquement à la commande.</p>
-      <div class="ad-grid">
-        <div class="ad-left">
-          <div id="ad-banner" class="ad-banner" hidden></div>
-          <div class="ad-count"><b id="ad-count">0</b> / <span id="ad-max">5</span> adresses enregistrées</div>
-          <div id="ad-list"></div>
-          <div id="ad-form" class="ad-form">
-            <p id="ad-form-title" class="ad-form-title">Ajouter une adresse</p>
-            <div class="ad-row">
-              <select class="input" id="ad-nom"><option>Domicile</option><option>Travail</option><option>Autre</option></select>
-              <input class="input" id="ad-ville" placeholder="Ville" value="Thiès">
-            </div>
-            <input class="input" id="ad-quartier" placeholder="Quartier (obligatoire)" list="ad-qlist" autocomplete="off">
-            <datalist id="ad-qlist"></datalist>
-            <div id="ad-qsug" class="ad-qsug" hidden></div>
-            <input class="input" id="ad-adresse" placeholder="Rue, numéro de villa">
-            <input class="input" id="ad-repere" placeholder="Repère pour vous trouver (ex. en face de la pharmacie)">
-            <p class="ad-hint">Touchez la carte pour placer le repère, ou déplacez-le. Plus il est précis, plus la livraison est facile.</p>
-            <div class="ad-row">
-              <button type="button" id="ad-loc" class="ad-btn">Ma position</button>
-              <button type="button" id="ad-save" class="ad-btn ad-btn-main">Enregistrer</button>
-              <button type="button" id="ad-cancel" class="ad-btn" hidden>Annuler</button>
-            </div>
-          </div>
-        </div>
-        <div class="ad-right">
-          <div class="ad-legend"><span><i style="background:#A3193F"></i>Domicile</span><span><i style="background:#1F2C6B"></i>Travail</span><span><i style="background:#0E4D3A"></i>Autre</span><span><i style="background:#F5AE00"></i>Nouveau repère</span></div>
+      <p class="sub">Vos lieux de livraison ou de rendez-vous, avec leur position. Ils sont proposés automatiquement à la commande.</p>
+      <div class="ad-bar"><span class="ad-count"><b id="ad-count">0</b> / <span id="ad-max">5</span> adresses</span><button type="button" id="ad-add" class="btn-solid">Ajouter une adresse</button></div>
+      <div id="ad-banner" class="ad-banner" hidden></div>
+      <div class="ad-layout">
+        <div id="ad-list"></div>
+        <div class="ad-mapbox">
+          <div class="ad-legend"><span><i style="background:#A3193F"></i>Domicile</span><span><i style="background:#1F2C6B"></i>Travail</span><span><i style="background:#0E4D3A"></i>Autre</span></div>
           <div id="ad-map" class="ad-map"></div>
         </div>
       </div>
@@ -1146,11 +1143,7 @@ setTimeout(() => {
           <span class="hint">L'email ne peut pas être modifié ici</span>
         </div>
       </div>
-      <div class="field">
-        <label>Adresse</label>
-        <textarea class="textarea" id="p-adr"></textarea>
-      </div>
-      <button class="btn btn-fire" id="btn-save">💾 Enregistrer</button>
+      <button class="btn btn-fire" id="btn-save">Enregistrer</button>
 
       <div class="divider" style="margin:28px 0"></div>
 
@@ -1158,21 +1151,21 @@ setTimeout(() => {
       <h3 style="font-family:var(--ff-d);font-weight:400;font-size:1.1rem;margin-bottom:4px;color:var(--ink)">Notifications WhatsApp</h3>
       <p style="font-size:.82rem;color:var(--stone);margin-bottom:16px">Toutes les options sont activées par défaut. Décochez ce que vous ne souhaitez pas recevoir.</p>
       <div style="display:flex;flex-direction:column;gap:.6rem;margin-bottom:24px">
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--or-line);border-radius:6px;cursor:pointer;gap:1rem">
+        <label class="set-row">
           <div>
             <p style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:3px">Produits qui peuvent m'intéresser</p>
             <p style="font-size:.75rem;color:var(--stone)">Recevoir un message quand un nouveau produit correspond à mes goûts ou achats précédents</p>
           </div>
           <input type="checkbox" id="pref-arrivages" checked style="width:20px;height:20px;accent-color:var(--or);flex-shrink:0">
         </label>
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--or-line);border-radius:6px;cursor:pointer;gap:1rem">
+        <label class="set-row">
           <div>
             <p style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:3px">Mises à jour de ma commande</p>
             <p style="font-size:.75rem;color:var(--stone)">Être informé à chaque changement de statut — confirmée, prête au retrait, récupérée</p>
           </div>
           <input type="checkbox" id="pref-commandes" checked style="width:20px;height:20px;accent-color:var(--or);flex-shrink:0">
         </label>
-        <label style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:rgba(255,255,255,.04);border:1px solid var(--or-line);border-radius:6px;cursor:pointer;gap:1rem">
+        <label class="set-row">
           <div>
             <p style="font-size:.88rem;font-weight:600;color:var(--ink);margin-bottom:3px">Recevoir un appel quand ma commande est prête</p>
             <p style="font-size:.75rem;color:var(--stone)">En plus du message WhatsApp, recevoir un appel téléphonique de confirmation</p>
@@ -1217,15 +1210,38 @@ setTimeout(() => {
 <!-- ════════ CARTE EN GRAND (plein écran, à faire scanner) ════════ -->
 <div class="wc-sheet" id="wc-sheet" role="dialog" aria-modal="true" aria-label="Ma carte SenMarché" hidden>
   <button type="button" class="wc-x" id="wc-close" aria-label="Fermer">×</button>
-  <div class="wc-sheet-in">
-    <div class="wc-sheet-brand">SenMarché</div>
-    <div class="wc-sheet-name" id="wcs-name">—</div>
+  <div class="wc-big" id="wc-big" data-tier="membre">
+    <div class="wc-big-top"><span class="wc-big-brand">SenMarché</span><span class="wc-big-tier" id="wcs-tier">Membre</span></div>
     <div class="wc-qr-big" id="wcs-qr"></div>
-    <div class="wc-sheet-num" id="wcs-num"></div>
-    <div class="wc-sheet-row"><div><small>Palier</small><strong id="wcs-tier">Membre</strong></div><div><small>Cagnotte</small><strong id="wcs-amt">0 F</strong></div></div>
-    <p class="wc-sheet-hint">Présentez ce code au dépôt. L’écran reste allumé tant que la carte est ouverte.</p>
+    <div class="wc-big-foot">
+      <div><div class="wc-big-name" id="wcs-name">—</div><div class="wc-big-num" id="wcs-num"></div></div>
+      <div class="wc-big-amt"><small>Cagnotte</small><b id="wcs-amt">0 F</b></div>
+    </div>
   </div>
 </div>
+<div class="ad-modal" id="ad-modal" hidden>
+  <div class="ad-dlg" role="dialog" aria-modal="true" aria-labelledby="ad-form-title">
+    <div class="ad-dlg-head"><h3 id="ad-form-title">Ajouter une adresse</h3><button type="button" class="ad-x" id="ad-x" aria-label="Fermer">×</button></div>
+    <div class="ad-dlg-body">
+      <div class="ad-f">
+        <label>Type d’adresse</label>
+        <div class="ad-seg" id="ad-seg"><button type="button" data-t="Domicile" style="--c:#A3193F"><i></i>Domicile</button><button type="button" data-t="Travail" style="--c:#1F2C6B"><i></i>Travail</button><button type="button" data-t="Autre" style="--c:#0E4D3A"><i></i>Autre</button></div>
+        <label for="ad-ville">Ville</label><input class="input" id="ad-ville" value="Thiès">
+        <label for="ad-quartier">Quartier *</label><input class="input" id="ad-quartier" placeholder="Ex. Randoulène" list="ad-qlist" autocomplete="off">
+        <datalist id="ad-qlist"></datalist><div id="ad-qsug" class="ad-qsug" hidden></div>
+        <label for="ad-adresse">Rue, numéro de villa</label><input class="input" id="ad-adresse">
+        <label for="ad-repere">Repère pour vous trouver</label><input class="input" id="ad-repere" placeholder="Ex. en face de la pharmacie">
+      </div>
+      <div>
+        <div id="ad-pick" class="ad-pick"></div>
+        <p class="ad-hint">Touchez la carte pour placer le repère, ou déplacez-le. Plus il est précis, plus la livraison est facile.</p>
+        <button type="button" id="ad-loc" class="btn-line" style="margin-top:8px">Utiliser ma position</button>
+      </div>
+    </div>
+    <div class="ad-dlg-foot"><button type="button" id="ad-cancel" class="btn-line">Annuler</button><button type="button" id="ad-save" class="btn-solid">Enregistrer</button></div>
+  </div>
+</div>
+
 
 
 </main>
@@ -1302,6 +1318,7 @@ function renderCarteNom(nom){ ['wc-name', 'wcs-name'].forEach(id => { const el =
 function renderCarte(c, nom, tier, solde){
   const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
   const wc = document.getElementById('wc'); if (wc) wc.dataset.tier = tier.name.toLowerCase();
+  const wb = document.getElementById('wc-big'); if (wb) wb.dataset.tier = tier.name.toLowerCase();
   set('wc-tier', tier.name); set('wcs-tier', tier.name);
   set('wc-amt', SE.fprix(solde)); set('wcs-amt', SE.fprix(solde));
   renderCarteNom(nom);
@@ -1417,7 +1434,6 @@ function renderCarte(c, nom, tier, solde){
     document.getElementById('p-nom').value = c.nom_complet || '';
     document.getElementById('p-tel').value = c.telephone || '';
     document.getElementById('p-email').value = c.email || u.email || '';
-    document.getElementById('p-adr').value = c.adresse || '';
 
     /* Restaurer préférences de notification (toutes cochées par défaut) */
     const prefs = c.preferences || {};
@@ -1632,13 +1648,20 @@ async function renderParrainage(c){
   } catch (e) {}
 }
 
-/* ═══ Mes adresses v2 : liste, modification, carte en couleurs ═══ */
+/* ═══ Mes adresses : liste, fenêtre d'ajout/modification, carte en couleurs ═══ */
 const AD_MAX = 5;
 const AD_COL = { Domicile: '#A3193F', Travail: '#1F2C6B', Autre: '#0E4D3A' };
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const escAd = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const adEl = id => document.getElementById(id);
 const gmapsUrl = (lat, lng) => 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
-let _adMap = null, _adRows = [], _adMk = {}, _adDraft = null, _adDraftMk = null, _adEditId = null, _adSug = '';
+let _adMap = null, _adMk = {}, _adRows = [], _adPick = null, _adPickMk = null, _adDraft = null, _adEditId = null, _adType = 'Domicile', _adSug = '';
+function adMakeMap(id){
+  const m = L.map(id, { zoomControl: true, attributionControl: false }).setView([14.791, -16.926], 13);
+  L.tileLayer(TILES, { maxZoom: 19 }).addTo(m);
+  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap').addTo(m);
+  return m;
+}
 function pinIcon(color, big){
   const s = big ? 1.3 : 1;
   return L.divIcon({ className: 'ad-pin', iconSize: [30 * s, 40 * s], iconAnchor: [15 * s, 39 * s],
@@ -1653,16 +1676,13 @@ function adBanner(msg, ok){
 function adInitMap(){
   const el = adEl('ad-map'); if (!el || !window.L) return;
   if (_adMap) { setTimeout(() => { _adMap.invalidateSize(); adFit(); }, 80); return; }
-  _adMap = L.map('ad-map', { zoomControl: true, attributionControl: false }).setView([14.791, -16.926], 13);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd' }).addTo(_adMap);
-  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap · © CARTO').addTo(_adMap);
-  _adMap.on('click', e => adSetDraft(e.latlng, true));
+  _adMap = adMakeMap('ad-map');
   setTimeout(() => { _adMap.invalidateSize(); adDrawMarkers(); adFit(); }, 120);
 }
 function adDrawMarkers(){
   if (!_adMap) return;
   Object.values(_adMk).forEach(m => _adMap.removeLayer(m)); _adMk = {};
-  _adRows.filter(r => r.lat && r.lng && String(r.id) !== String(_adEditId)).forEach(r => {
+  _adRows.filter(r => r.lat && r.lng).forEach(r => {
     _adMk[r.id] = L.marker([r.lat, r.lng], { icon: pinIcon(AD_COL[r.nom] || AD_COL.Autre) }).addTo(_adMap)
       .bindTooltip(escAd(r.nom) + (r.quartier ? ' · ' + escAd(r.quartier) : ''), { direction: 'top', offset: [0, -36] });
   });
@@ -1670,7 +1690,6 @@ function adDrawMarkers(){
 function adFit(){
   if (!_adMap) return;
   const pts = _adRows.filter(r => r.lat && r.lng).map(r => [r.lat, r.lng]);
-  if (_adDraft) pts.push([_adDraft.lat, _adDraft.lng]);
   if (pts.length > 1) _adMap.fitBounds(pts, { padding: [50, 50], maxZoom: 16 });
   else if (pts.length === 1) _adMap.setView(pts[0], 16);
 }
@@ -1681,13 +1700,12 @@ async function adReverse(ll){
     const q = a.neighbourhood || a.suburb || a.quarter || a.city_district || a.residential || a.hamlet || a.village || '';
     const vil = a.city || a.town || a.municipality || a.county || '';
     if (vil && !adEl('ad-ville').value.trim()) adEl('ad-ville').value = vil;
-    _adSug = q;
-    const sug = adEl('ad-qsug');
+    _adSug = q; const sug = adEl('ad-qsug');
     if (q) {
       const dl = adEl('ad-qlist'); if (dl && ![...dl.options].some(o => o.value === q)) dl.insertAdjacentHTML('beforeend', '<option value="' + escAd(q) + '">');
       if (!adEl('ad-quartier').value.trim()) adEl('ad-quartier').value = q;
       sug.hidden = adEl('ad-quartier').value.trim() === q;
-      sug.innerHTML = 'Quartier détecté sur la carte : <b>' + escAd(q) + '</b> <button type="button" id="ad-quse">Utiliser</button>';
+      sug.innerHTML = 'Quartier détecté : <b>' + escAd(q) + '</b> <button type="button" id="ad-quse">Utiliser</button>';
       const u = adEl('ad-quse'); if (u) u.onclick = () => { adEl('ad-quartier').value = q; sug.hidden = true; };
     } else sug.hidden = true;
     const road = [a.road, a.house_number].filter(Boolean).join(' ');
@@ -1695,54 +1713,59 @@ async function adReverse(ll){
   } catch (e) {}
 }
 function adSetDraft(ll, reverse){
-  if (!_adMap) return;
-  if (!_adEditId && _adRows.length >= AD_MAX) { adBanner('Limite de ' + AD_MAX + ' adresses atteinte : modifiez ou supprimez-en une.', false); return; }
+  if (!_adPick) return;
   _adDraft = { lat: ll.lat, lng: ll.lng };
-  if (_adDraftMk) _adDraftMk.setLatLng(ll);
-  else { _adDraftMk = L.marker(ll, { draggable: true, icon: pinIcon('#F5AE00', true), zIndexOffset: 1000 }).addTo(_adMap); _adDraftMk.on('dragend', e => adSetDraft(e.target.getLatLng(), true)); }
+  if (_adPickMk) _adPickMk.setLatLng(ll);
+  else { _adPickMk = L.marker(ll, { draggable: true, icon: pinIcon(AD_COL[_adType], true) }).addTo(_adPick); _adPickMk.on('dragend', e => adSetDraft(e.target.getLatLng(), true)); }
   if (reverse) adReverse(ll);
 }
-function adResetForm(){
-  _adEditId = null; _adDraft = null; _adSug = '';
-  if (_adDraftMk && _adMap) { _adMap.removeLayer(_adDraftMk); } _adDraftMk = null;
-  ['ad-quartier', 'ad-adresse', 'ad-repere'].forEach(id => { adEl(id).value = ''; });
-  adEl('ad-qsug').hidden = true; adEl('ad-nom').value = 'Domicile';
-  adEl('ad-form-title').textContent = 'Ajouter une adresse'; adEl('ad-cancel').hidden = true; adEl('ad-save').textContent = 'Enregistrer';
-  adDrawMarkers();
+function adSetType(t){
+  _adType = t;
+  adEl('ad-seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === t));
+  if (_adPickMk) _adPickMk.setIcon(pinIcon(AD_COL[t], true));
 }
-function adStartEdit(r){
-  _adEditId = r.id;
-  adEl('ad-nom').value = AD_COL[r.nom] ? r.nom : 'Autre'; adEl('ad-ville').value = r.ville || ''; adEl('ad-quartier').value = r.quartier || '';
-  adEl('ad-adresse').value = r.adresse || ''; adEl('ad-repere').value = '';
-  adEl('ad-form-title').textContent = 'Modifier : ' + r.nom; adEl('ad-cancel').hidden = false; adEl('ad-save').textContent = 'Mettre à jour';
-  adInitMap();
-  if (r.lat && r.lng && _adMap) { adDrawMarkers(); adSetDraft({ lat: r.lat, lng: r.lng }, false); _adMap.setView([r.lat, r.lng], 17); }
-  adEl('ad-form').scrollIntoView({ behavior: 'smooth', block: 'center' });
+function adClose(){ const m = adEl('ad-modal'); if (m) m.hidden = true; document.body.style.overflow = ''; }
+function adOpen(row){
+  if (!row && _adRows.length >= AD_MAX) { adBanner('Limite de ' + AD_MAX + ' adresses atteinte : modifiez ou supprimez-en une.', false); return; }
+  const m = adEl('ad-modal'); if (m.parentElement !== document.body) document.body.appendChild(m);
+  _adEditId = row ? row.id : null; _adDraft = null; _adSug = '';
+  adEl('ad-form-title').textContent = row ? 'Modifier cette adresse' : 'Ajouter une adresse';
+  adEl('ad-save').textContent = row ? 'Mettre à jour' : 'Enregistrer';
+  adEl('ad-ville').value = row ? (row.ville || '') : 'Thiès'; adEl('ad-quartier').value = row ? (row.quartier || '') : '';
+  adEl('ad-adresse').value = row ? (row.adresse || '') : ''; adEl('ad-repere').value = ''; adEl('ad-qsug').hidden = true;
+  adSetType(row && AD_COL[row.nom] ? row.nom : 'Domicile');
+  m.hidden = false; document.body.style.overflow = 'hidden';
+  setTimeout(() => {
+    if (!window.L) return;
+    if (!_adPick) _adPick = adMakeMap('ad-pick'), _adPick.on('click', e => adSetDraft(e.latlng, true));
+    _adPick.invalidateSize();
+    if (_adPickMk) { _adPick.removeLayer(_adPickMk); _adPickMk = null; }
+    if (row && row.lat && row.lng) { _adPick.setView([row.lat, row.lng], 17); adSetDraft({ lat: row.lat, lng: row.lng }, false); }
+    else _adPick.setView([14.791, -16.926], 13);
+  }, 80);
 }
 function adRender(){
   const box = adEl('ad-list'); if (!box) return;
   adEl('ad-count').textContent = _adRows.length; adEl('ad-max').textContent = AD_MAX;
+  adEl('ad-add').disabled = _adRows.length >= AD_MAX;
   box.innerHTML = _adRows.length ? _adRows.map(a => {
     const c = AD_COL[a.nom] || AD_COL.Autre;
     const share = a.lat ? 'https://wa.me/?text=' + encodeURIComponent('📍 ' + a.nom + ' — ' + [a.adresse, a.quartier, a.ville].filter(Boolean).join(', ') + '\n' + gmapsUrl(a.lat, a.lng)) : '';
-    return '<div class="ad-item" data-id="' + escAd(a.id) + '" style="--c:' + c + '"><div class="ad-txt"><strong><i></i>' + escAd(a.nom) + '</strong><span>' + escAd([a.quartier, a.ville].filter(Boolean).join(', ')) + '</span><small>' + escAd(a.adresse || '') + '</small></div><div class="ad-act">' +
-      (a.lat ? '<button type="button" data-act="view">Voir</button>' : '') + '<button type="button" data-act="edit">Modifier</button>' + (share ? '<a href="' + share + '" target="_blank" rel="noopener">WhatsApp</a>' : '') + '<button type="button" data-act="del" class="danger">Supprimer</button></div></div>';
-  }).join('') : '<p class="ad-empty">Aucune adresse pour le moment. Placez un repère sur la carte pour commencer.</p>';
+    return '<div class="ad-item" data-id="' + escAd(a.id) + '" style="--c:' + c + '"><div class="ad-txt"><strong>' + escAd(a.nom) + '</strong><span>' + escAd([a.quartier, a.ville].filter(Boolean).join(', ')) + '</span><small>' + escAd(a.adresse || '') + '</small></div><div class="ad-act">' +
+      (a.lat ? '<button type="button" data-act="view">Voir</button>' : '') + '<button type="button" data-act="edit">Modifier</button>' + (share ? '<a href="' + share + '" target="_blank" rel="noopener">Partager</a>' : '') + '<button type="button" data-act="del" class="danger">Supprimer</button></div></div>';
+  }).join('') : '<p class="ad-empty">Aucune adresse pour le moment. Ajoutez votre domicile pour commander plus vite.</p>';
   box.querySelectorAll('.ad-item').forEach(el => {
     const r = _adRows.find(x => String(x.id) === el.dataset.id);
     el.querySelectorAll('[data-act]').forEach(b => b.onclick = async () => {
       if (b.dataset.act === 'view' && r && _adMap) { adInitMap(); _adMap.flyTo([r.lat, r.lng], 17, { duration: .6 }); const m = _adMk[r.id]; if (m) m.openTooltip(); adEl('ad-map').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
-      if (b.dataset.act === 'edit' && r) adStartEdit(r);
+      if (b.dataset.act === 'edit' && r) adOpen(r);
       if (b.dataset.act === 'del' && r && confirm('Supprimer l’adresse « ' + r.nom + ' » ?')) {
-        try { const { error } = await SE.sb.from('adresses_clients').delete().eq('id', r.id); if (error) throw error; adBanner('Adresse supprimée.'); if (String(_adEditId) === String(r.id)) adResetForm(); await adLoad(); }
+        try { const { error } = await SE.sb.from('adresses_clients').delete().eq('id', r.id); if (error) throw error; adBanner('Adresse supprimée.'); await adLoad(); }
         catch (e) { adBanner('Suppression impossible pour le moment.', false); }
       }
     });
   });
   const dl = adEl('ad-qlist'); if (dl) { const set = new Set([...dl.options].map(o => o.value)); _adRows.forEach(r => { if (r.quartier && !set.has(r.quartier)) { dl.insertAdjacentHTML('beforeend', '<option value="' + escAd(r.quartier) + '">'); set.add(r.quartier); } }); }
-  const full = _adRows.length >= AD_MAX && !_adEditId;
-  adEl('ad-form').classList.toggle('locked', full);
-  adEl('ad-save').disabled = full;
   adDrawMarkers(); adFit();
 }
 async function adLoad(){
@@ -1752,45 +1775,56 @@ async function adLoad(){
 function adBind(){
   if (window._adBound) return; window._adBound = true;
   document.querySelectorAll('.side-nav a[data-section="adresses"]').forEach(a => a.addEventListener('click', () => setTimeout(adInitMap, 60)));
+  adEl('ad-add').onclick = () => adOpen(null);
+  adEl('ad-x').onclick = adClose; adEl('ad-cancel').onclick = adClose;
+  adEl('ad-modal').addEventListener('click', e => { if (e.target === adEl('ad-modal')) adClose(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') adClose(); });
+  adEl('ad-seg').querySelectorAll('button').forEach(b => b.onclick = () => adSetType(b.dataset.t));
+  adEl('ad-quartier').addEventListener('input', () => { if (_adSug) adEl('ad-qsug').hidden = adEl('ad-quartier').value.trim() === _adSug; });
   adEl('ad-loc').onclick = () => {
     if (!navigator.geolocation) { adBanner('Position indisponible sur cet appareil.', false); return; }
-    adBanner('Recherche de votre position…');
-    navigator.geolocation.getCurrentPosition(p => { adInitMap(); const ll = { lat: p.coords.latitude, lng: p.coords.longitude }; if (_adMap) _adMap.setView(ll, 17); adSetDraft(ll, true); adBanner('Position trouvée : vous pouvez déplacer le repère pour l’ajuster.'); },
-      () => adBanner('Position refusée par le navigateur : touchez la carte pour placer le repère.', false), { enableHighAccuracy: true, timeout: 12000 });
+    navigator.geolocation.getCurrentPosition(p => { const ll = { lat: p.coords.latitude, lng: p.coords.longitude }; if (_adPick) _adPick.setView(ll, 17); adSetDraft(ll, true); },
+      () => adBanner(localStorage.getItem('se_pref_geo') === '0' ? 'La localisation est désactivée dans vos réglages.' : 'Position refusée par le navigateur : touchez la carte pour placer le repère.', false), { enableHighAccuracy: true, timeout: 12000 });
   };
-  adEl('ad-cancel').onclick = adResetForm;
-  adEl('ad-quartier').addEventListener('input', () => { const s = adEl('ad-qsug'); if (_adSug) s.hidden = adEl('ad-quartier').value.trim() === _adSug; });
   adEl('ad-save').onclick = async () => {
     const v = id => (adEl(id).value || '').trim();
-    if (!v('ad-quartier')) { adBanner('Indiquez le quartier : c’est ce qui nous permet de vous livrer vite.', false); adEl('ad-quartier').focus(); return; }
-    if (!_adDraft && !v('ad-adresse')) { adBanner('Placez votre position sur la carte ou écrivez la rue.', false); return; }
-    const payload = { nom: v('ad-nom'), ville: v('ad-ville'), quartier: v('ad-quartier'), adresse: [v('ad-adresse'), v('ad-repere') ? '(' + v('ad-repere') + ')' : ''].filter(Boolean).join(' '), lat: _adDraft ? _adDraft.lat : null, lng: _adDraft ? _adDraft.lng : null };
+    if (!v('ad-quartier')) { SE.toast('Indiquez le quartier.', false); adEl('ad-quartier').focus(); return; }
+    if (!_adDraft && !v('ad-adresse')) { SE.toast('Placez la position sur la carte ou écrivez la rue.', false); return; }
+    const payload = { nom: _adType, ville: v('ad-ville'), quartier: v('ad-quartier'), adresse: [v('ad-adresse'), v('ad-repere') ? '(' + v('ad-repere') + ')' : ''].filter(Boolean).join(' '), lat: _adDraft ? _adDraft.lat : null, lng: _adDraft ? _adDraft.lng : null };
     adEl('ad-save').disabled = true;
     try {
       const q = _adEditId ? SE.sb.from('adresses_clients').update(payload).eq('id', _adEditId) : SE.sb.from('adresses_clients').insert([{ client_id: SE.Auth.currentUser.id, ...payload }]);
       const { error } = await q; if (error) throw error;
-      const edited = !!_adEditId; adResetForm(); await adLoad();
-      adBanner('✓ Adresse « ' + payload.nom + ' » ' + (edited ? 'mise à jour.' : 'enregistrée.') + ' Vous pouvez en ajouter une autre.');
-      const last = edited ? null : document.querySelector('.ad-item:last-child'); if (last) { last.classList.add('flash'); setTimeout(() => last.classList.remove('flash'), 2200); }
-    } catch (e) { adBanner(/limite/i.test(String(e && e.message)) ? 'Limite de ' + AD_MAX + ' adresses atteinte.' : 'Impossible d’enregistrer pour le moment. Réessayez ou écrivez-nous sur WhatsApp.', false); }
+      const edited = !!_adEditId; adClose(); await adLoad();
+      adBanner('✓ Adresse « ' + payload.nom + ' » ' + (edited ? 'mise à jour.' : 'enregistrée.'));
+      if (!edited) { const last = document.querySelector('.ad-item:last-child'); if (last) { last.classList.add('flash'); setTimeout(() => last.classList.remove('flash'), 2200); } }
+    } catch (e) { SE.toast(/limite/i.test(String(e && e.message)) ? 'Limite de ' + AD_MAX + ' adresses atteinte.' : 'Impossible d’enregistrer pour le moment.', false); }
     adEl('ad-save').disabled = false;
   };
 }
 
-/* ═══ Autorisations de l'appareil : localisation, notifications ═══ */
+/* ═══ Autorisations de l'appareil : interrupteurs (on peut aussi désactiver) ═══ */
 async function permState(name){ try { return (await navigator.permissions.query({ name })).state; } catch (e) { return 'unknown'; } }
 async function renderPerms(){
   const box = adEl('perm-list'); if (!box) return;
-  const geo = await permState('geolocation');
-  const notif = ('Notification' in window) ? Notification.permission : 'unsupported';
-  const row = (id, titre, desc, state, btn) => '<div class="perm-row"><div><p class="perm-t">' + titre + '</p><p class="perm-d">' + desc + '</p></div><div class="perm-s">' + state + (btn ? '<button type="button" id="' + id + '">' + btn + '</button>' : '') + '</div></div>';
+  const geoB = await permState('geolocation');
+  const notifB = ('Notification' in window) ? Notification.permission : 'unsupported';
+  const prefGeo = localStorage.getItem('se_pref_geo'), prefNot = localStorage.getItem('se_pref_notif');
+  const geoOn = geoB === 'granted' && prefGeo !== '0', notOn = notifB === 'granted' && prefNot !== '0';
+  const row = (id, t, d, on, blocked) => '<label class="set-row' + (blocked ? ' off' : '') + '"><div><p class="set-t">' + t + '</p><p class="set-d">' + d + '</p></div><input type="checkbox" id="' + id + '"' + (on ? ' checked' : '') + (blocked ? ' disabled' : '') + '></label>';
   box.innerHTML =
-    row('perm-geo', 'Localisation', 'Pour retrouver votre position en un geste sur la carte et à la commande. Elle n’est jamais partagée sans votre action.',
-        geo === 'granted' ? '<span class="perm-ok">Autorisée</span>' : geo === 'denied' ? '<span class="perm-no">Refusée — à changer dans les réglages du navigateur</span>' : '', geo === 'granted' || geo === 'denied' ? '' : 'Autoriser') +
-    row('perm-notif', 'Notifications de l’application', notif === 'unsupported' ? 'Non disponibles sur cet appareil.' : 'Une alerte quand le statut d’une commande change, tant que l’application est ouverte. Pour être prévenu hors de l’application, nous continuons par WhatsApp.',
-        notif === 'granted' ? '<span class="perm-ok">Activées</span>' : notif === 'denied' ? '<span class="perm-no">Refusées — à changer dans les réglages du navigateur</span>' : '', notif === 'default' ? 'Activer' : '');
-  const g = adEl('perm-geo'); if (g) g.onclick = () => navigator.geolocation.getCurrentPosition(renderPerms, renderPerms);
-  const n = adEl('perm-notif'); if (n) n.onclick = async () => { try { await Notification.requestPermission(); } catch (e) {} renderPerms(); };
+    row('perm-geo', 'Utiliser ma localisation', geoB === 'denied' ? 'Bloquée par le navigateur : autorisez-la depuis le cadenas de la barre d’adresse, puis revenez ici.' : 'Pour placer votre position en un geste sur la carte. Désactivée, SenMarché ne l’utilise plus.', geoOn, geoB === 'denied') +
+    row('perm-notif', 'Notifications de l’application', notifB === 'unsupported' ? 'Non disponibles sur cet appareil.' : notifB === 'denied' ? 'Bloquées par le navigateur : autorisez-les depuis le cadenas de la barre d’adresse.' : 'Une alerte quand le statut d’une commande change, tant que l’application est ouverte.', notOn, notifB === 'denied' || notifB === 'unsupported');
+  const g = adEl('perm-geo');
+  if (g) g.onchange = () => {
+    if (g.checked) { localStorage.setItem('se_pref_geo', '1'); if (geoB !== 'granted') navigator.geolocation.getCurrentPosition(renderPerms, renderPerms); }
+    else { localStorage.setItem('se_pref_geo', '0'); SE.toast('Localisation désactivée dans SenMarché.', true); }
+  };
+  const n = adEl('perm-notif');
+  if (n) n.onchange = async () => {
+    if (n.checked) { localStorage.setItem('se_pref_notif', '1'); if (Notification.permission === 'default') { try { await Notification.requestPermission(); } catch (e) {} renderPerms(); } }
+    else { localStorage.setItem('se_pref_notif', '0'); SE.toast('Notifications désactivées dans SenMarché.', true); }
+  };
 }
 
 /* Navigation entre sections */
@@ -1821,7 +1855,6 @@ document.getElementById('btn-save').addEventListener('click', async () => {
   const updates = {
     nom_complet: document.getElementById('p-nom').value.trim(),
     telephone: document.getElementById('p-tel').value.trim(),
-    adresse: document.getElementById('p-adr').value.trim(),
     preferences: prefs,
   };
   try {

@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
 <link rel="stylesheet" href="styles-dark.css">
+<link rel="stylesheet" href="marche.css">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
 :root{
@@ -232,6 +233,41 @@
 <style>.sm-pin{background:none;border:0}.bt-lbl{font-size:.74rem;line-height:1.25}
 #edit-card input,#edit-card textarea{width:100%;padding:.65rem .8rem;border:1px solid var(--border);border-radius:8px;background:var(--card);color:var(--ink);font:inherit;margin:.25rem 0 .7rem;box-sizing:border-box}
 #edit-card label{font-size:.78rem;color:var(--stone);display:block}</style>
+<style id="trk-v2">
+/* ═══ Suivi de commande : organisé en deux colonnes, sobre ═══ */
+body{--bd2:color-mix(in srgb,var(--ink) 14%,transparent)}
+.page-wrap{max-width:1040px}
+.trk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap;margin:4px 0 20px}
+.trk-num{font:800 clamp(1.7rem,4.5vw,2.4rem)/1 var(--m-display);letter-spacing:-.03em;font-variation-settings:"wdth" 92}
+.trk-date{font:500 .85rem var(--m-body);color:var(--stone);margin-top:6px}
+.trk-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid var(--bd2);font:700 .8rem var(--m-body);background:var(--card)}
+.trk-chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--m-safran)}
+.trk-chip.done::before{background:#1E9E5B}.trk-chip.cancel::before{background:#D64545}
+.trk-card{background:var(--card);border:1px solid var(--bd2);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.big-tracker{background:none!important;border:0!important;padding:0!important;margin:0 0 22px!important}
+.big-tracker h2{font:700 .7rem var(--m-body);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin:0 0 18px}
+.bt-line::before{top:17px;left:18px;right:18px;height:2px;background:var(--bd2)}
+.bt-fill{top:17px;left:18px;height:2px;background:var(--ink)}
+.bt-dot{width:36px;height:36px;border:1.5px solid var(--bd2);background:var(--card);font:700 .85rem var(--m-body);opacity:1;color:var(--stone)}
+.bt-step.active .bt-dot{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.bt-step.current .bt-dot{background:var(--card);border-color:var(--m-acc-bissap);color:var(--m-acc-bissap);box-shadow:0 0 0 5px color-mix(in srgb,var(--m-acc-bissap) 16%,transparent);animation:none}
+.bt-lbl{font:600 .8rem var(--m-body)!important;margin-top:10px;max-width:110px;color:var(--stone)}
+.bt-step.active .bt-lbl{color:var(--ink)}.bt-step.current .bt-lbl{color:var(--ink)!important;font-weight:800}
+.trk-title{font:800 clamp(1.4rem,3.4vw,1.9rem)/1.1 var(--m-display);letter-spacing:-.03em;margin:0 0 6px}
+.trk-sub{font:500 .95rem/1.5 var(--m-body);color:var(--stone);margin:0 0 14px}
+.trk-todo{border-left:3px solid var(--m-safran);padding:6px 0 6px 14px}.trk-todo span{display:block;font:700 .68rem var(--m-body);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin-bottom:3px}.trk-todo p{margin:0;font:600 .92rem/1.5 var(--m-body)}
+.trk-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
+@media(max-width:860px){.trk-grid{grid-template-columns:1fr}}
+.detail-card{background:var(--card);border:1px solid var(--bd2)!important;border-radius:16px!important;padding:20px 22px!important;margin-bottom:16px!important}
+.detail-card h3{font:700 .7rem var(--m-body)!important;letter-spacing:.12em!important;color:var(--stone)!important;margin:0 0 14px!important}
+.art-row{border-bottom:1px solid var(--bd2)!important}
+.art-price,.total-block .val{color:var(--ink)!important;font-family:var(--m-display)!important}
+.total-block{border-top:1px solid var(--bd2)!important}
+.address-line .icon{display:none}
+.actions{grid-template-columns:1fr!important}
+.btn-action{border-radius:12px!important;font:700 .9rem var(--m-body)!important}
+.btn-back{background:transparent!important;border:1px solid var(--bd2)!important;color:var(--ink)!important}
+</style>
 </head>
 <body>
 
@@ -523,7 +559,7 @@ function render(cmd){
       const isCurrent = i === step;
       return `
         <div class="bt-step ${isActive ? 'active' : ''} ${isCurrent ? 'current' : ''}">
-          <div class="bt-dot">${isActive ? (isCurrent ? s.icon : '✓') : s.icon}</div>
+          <div class="bt-dot">${isActive && !isCurrent ? '✓' : (i + 1)}</div>
           <div class="bt-lbl">${s.lbl}</div>
         </div>`;
     }).join('');
@@ -565,7 +601,7 @@ function render(cmd){
       en_livraison:   ['🚚', 'Votre commande est en route', 'Notre livreur va vous contacter.', 'gardez ' + SE.fprix(due) + ' prêts (espèces, Wave ou Orange Money) et votre téléphone allumé.'],
       livree:         ['🎉', 'Commande terminée', 'Merci pour votre confiance !', 'un avis sur WhatsApp nous aide beaucoup.'],
     }[cmd.statut];
-    if (N) nextHTML = `<div class="detail-card"><h3>👉 Et maintenant ?</h3><p style="font-size:.95rem;color:var(--ink);margin:0 0 .25rem"><strong>${N[0]} ${N[1]}</strong></p><p style="font-size:.85rem;color:var(--stone);margin:0 0 .5rem">${N[2]}</p><p style="font-size:.85rem;color:var(--ink);margin:0"><strong>Pour vous :</strong> ${N[3]}</p></div>`;
+    if (N) nextHTML = `<div class="trk-todo"><span>À faire</span><p>${N[3].charAt(0).toUpperCase() + N[3].slice(1)}</p></div>`;
   }
   let lateHTML = '';
   if (cmd.statut === 'nouvelle' && cmd.created_at && (Date.now() - new Date(cmd.created_at).getTime()) > 12 * 3600 * 1000) {
@@ -599,76 +635,55 @@ function render(cmd){
   const tel = '221778038874';
   const wamsg = encodeURIComponent(`Bonjour, je vous contacte au sujet de ma commande ${cmd.numero}`);
   
-  const html = `
-    <div class="hero-status ${isAnnulee ? 'cancelled' : ''}">
-      <span class="icon-big">${heroIcon}</span>
-      <div class="num-pill">${cmd.numero}</div>
-      <h1>${heroTitle}</h1>
-      <p class="sub">${heroSub}</p>
+  const chipStep = stepData[Math.min(step, stepData.length - 1)];
+  const chipLabel = isAnnulee ? 'Annulée' : chipStep.lbl;
+  const chipCls = isAnnulee ? 'cancel' : (step >= stepData.length - 1 ? 'done' : '');
+  let html = `
+    <div class="trk-head">
+      <div><div class="trk-num">${cmd.numero}</div><div class="trk-date">Commande passée le ${date}</div></div>
+      <span class="trk-chip ${chipCls}">${chipLabel}</span>
     </div>
-    
+    <div class="trk-card">
+      ${trackerHTML}
+      <h1 class="trk-title">${heroTitle}</h1>
+      <p class="trk-sub">${heroSub}</p>
+      ${nextHTML}
+    </div>
     ${lateHTML}
-    ${trackerHTML}
-    ${nextHTML}
-    ${feeHTML}
-    ${mapHTML}
-    ${editHTML}
-    ${histHTML}
-    ${invoiceHTML}
-
-    <div class="detail-card">
-      <h3>📦 Vos articles</h3>
-      ${itemsHTML}
-      ${cmd.remise_fidelite > 0 ? `<div class="art-row"><div class="art-info"><div class="art-name">Cagnotte utilisée</div></div><div class="art-price">−${SE.fprix(cmd.remise_fidelite)}</div></div>` : ''}${frais > 0 ? `<div class="art-row"><div class="art-info"><div class="art-name">Livraison</div></div><div class="art-price">${SE.fprix(frais)}</div></div>` : ''}
-      <div class="total-block">
-        <span class="lbl">Total à payer</span>
-        <span class="val">${SE.fprix(due)}</span>
+    <div class="trk-grid">
+      <div class="trk-col">
+        ${feeHTML}
+        ${mapHTML}
+        ${editHTML}
+        ${histHTML}
       </div>
-    </div>
-    
-    <div class="detail-card">
-      <h3>📋 Détails</h3>
-      <div class="address-line">
-        <span class="icon">${isLivraison ? '🚚' : '🏢'}</span>
-        <div class="info">
-          <div class="info-label">Mode</div>
-          <div class="info-val">${isLivraison ? 'Livraison à domicile' : 'Retrait au dépôt à Thiès'}</div>
+      <div class="trk-col">
+        <div class="detail-card">
+          <h3>Vos articles</h3>
+          ${itemsHTML}
+          ${cmd.remise_fidelite > 0 ? `<div class="art-row"><div class="art-info"><div class="art-name">Cagnotte utilisée</div></div><div class="art-price">−${SE.fprix(cmd.remise_fidelite)}</div></div>` : ''}${frais > 0 ? `<div class="art-row"><div class="art-info"><div class="art-name">Livraison</div></div><div class="art-price">${SE.fprix(frais)}</div></div>` : ''}
+          <div class="total-block">
+            <span class="lbl">Total à payer</span>
+            <span class="val">${SE.fprix(due)}</span>
+          </div>
         </div>
-      </div>
-      ${isLivraison && cmd.adresse_livraison ? `
-      <div class="address-line">
-        <span class="icon">📍</span>
-        <div class="info">
-          <div class="info-label">Adresse de livraison</div>
-          <div class="info-val">${escH(cmd.adresse_livraison)}</div>
+        <div class="detail-card">
+          <h3>Détails</h3>
+          <div class="address-line"><div class="info"><div class="info-label">Mode</div><div class="info-val">${isLivraison ? 'Livraison à domicile' : 'Retrait au dépôt à Thiès'}</div></div></div>
+          ${isLivraison && cmd.adresse_livraison ? `<div class="address-line"><div class="info"><div class="info-label">Adresse de livraison</div><div class="info-val">${escH(cmd.adresse_livraison)}</div></div></div>` : ''}
+          ${noteClean ? `<div class="address-line"><div class="info"><div class="info-label">Vos notes</div><div class="info-val" style="font-style:italic">« ${noteClean} »</div></div></div>` : ''}
         </div>
-      </div>` : ''}
-      <div class="address-line">
-        <span class="icon">📅</span>
-        <div class="info">
-          <div class="info-label">Commande passée le</div>
-          <div class="info-val">${date}</div>
+        ${invoiceHTML}
+        <div class="actions">${cancelHTML}
+          <a href="https://wa.me/${tel}?text=${wamsg}" target="_blank" rel="noopener" class="btn-action btn-wa">Contacter SenMarché</a>
+          <a href="compte.html" class="btn-action btn-back">← Retour à mon compte</a>
         </div>
       </div>
-      ${noteClean ? `
-      <div class="address-line">
-        <span class="icon">💬</span>
-        <div class="info">
-          <div class="info-label">Vos notes</div>
-          <div class="info-val" style="font-style:italic">« ${noteClean} »</div>
-        </div>
-      </div>` : ''}
-    </div>
-    
-    <div class="actions">${cancelHTML}
-      <a href="https://wa.me/${tel}?text=${wamsg}" target="_blank" class="btn-action btn-wa">
-        💬 Contacter SenMarché
-      </a>
-      <a href="compte.html" class="btn-action btn-back">
-        ← Retour
-      </a>
     </div>
   `;
+  const noEmoji = s => s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu, '');
+  html = html.replace(/<(h2|h3)([^>]*)>([^<]*)<\/\1>/g, (m, tag, a, txt) => '<' + tag + a + '>' + noEmoji(txt).trim() + '</' + tag + '>')
+             .replace(/(<(?:a|button)[^>]*class="[^"]*btn-action[^"]*"[^>]*>)([^<]*)(<\/(?:a|button)>)/g, (m, o, txt, cl) => o + noEmoji(txt).replace(/\s+/g, ' ').trim() + cl);
   
   document.getElementById('loading').style.display = 'none';
   const c = document.getElementById('content');
@@ -782,8 +797,8 @@ function pinIcon(color) {
 }
 function initLeafletMap(lat, lng, label) {
   const map = L.map('leaflet-map', { zoomControl: true, attributionControl: false }).setView([lat, lng], 16);
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', { maxZoom: 19, subdomains: 'abcd' }).addTo(map);
-  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap · © CARTO').addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19 }).addTo(map);
+  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap').addTo(map);
   L.marker([lat, lng], { icon: pinIcon('#A3193F') }).addTo(map).bindTooltip(label || 'Point de retrait', { permanent: true, direction: 'top', offset: [0, -36] });
   map.panBy([0, -24], { animate: false });
   return map;
