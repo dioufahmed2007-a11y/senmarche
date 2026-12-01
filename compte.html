@@ -960,6 +960,25 @@ details.cg-how[open]>summary::after{content:"\2212"}
 .cg-rules b{font:800 .95rem var(--m-display);color:var(--cp-acc)}
 .cg-rules span{font:500 .85rem/1.45 var(--m-body);color:var(--slate,var(--stone))}
 @media(max-width:700px){.cg-rules{grid-template-columns:1fr}.ni{display:none}}
+/* v3c : relief — fonds plus marqués, ombres, texte secondaire plus lisible */
+:root{--cp-fill:color-mix(in srgb,var(--ink) 9%,var(--bg));--cp-fill2:color-mix(in srgb,var(--ink) 15%,var(--bg));--cp-edge:color-mix(in srgb,var(--ink) 12%,transparent);--cp-soft:color-mix(in srgb,var(--ink) 68%,var(--bg));--cp-lift:0 1px 0 color-mix(in srgb,var(--ink) 10%,transparent) inset,0 10px 22px -12px rgba(0,0,0,.6),0 2px 4px rgba(0,0,0,.18)}
+.cmd-row,#logged .stat,#logged .tier-progress,#logged .cg-box,.cg-rules>div{border:1px solid var(--cp-edge);box-shadow:var(--cp-lift)}
+.cmd-row{transition:background .15s,transform .15s,box-shadow .15s}
+.cmd-row:hover{transform:translateY(-2px);box-shadow:var(--cp-lift),0 16px 28px -14px rgba(0,0,0,.65)}
+.cmd-row.live{box-shadow:inset 4px 0 0 var(--cp-acc),var(--cp-lift)}
+.cmd-row.live:hover{box-shadow:inset 4px 0 0 var(--cp-acc),var(--cp-lift),0 16px 28px -14px rgba(0,0,0,.65)}
+.cr-st{font-size:1.1rem}
+.cr-amt{font-size:1.1rem}
+.cr-meta,.stat-l,.cmd-grp span,.cmd-note,.cg-rules span{color:var(--cp-soft)}
+.cmd-grp{font-size:1.05rem;padding-bottom:8px;border-bottom:1px solid var(--cp-edge)}
+#logged .acc-card>h2{padding-bottom:12px;border-bottom:2px solid var(--cp-acc);display:inline-block}
+#logged .wc{box-shadow:0 22px 40px -16px rgba(163,25,63,.65),0 2px 0 rgba(255,255,255,.28) inset,0 0 0 1px rgba(0,0,0,.25)}
+.side-nav{background:var(--cp-fill);border:1px solid var(--cp-edge);border-radius:16px;padding:8px;box-shadow:var(--cp-lift)}
+.side-nav a.active{background:var(--cp-fill2);box-shadow:inset 3px 0 0 var(--cp-acc),0 4px 10px -6px rgba(0,0,0,.6)}
+.side-nav hr{margin:6px 8px;border-top:1px solid var(--cp-edge)}
+#logged .stat-v{color:var(--ink)}
+@media(max-width:919px){.side-nav{border-radius:0;border-width:0 0 1px;padding:0;box-shadow:0 8px 14px -10px rgba(0,0,0,.7)}.side-nav a.active{box-shadow:none}}
+@media(prefers-reduced-motion:reduce){.cmd-row:hover{transform:none}}
 </style>
 
 </head>
