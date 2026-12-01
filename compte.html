@@ -930,6 +930,28 @@ details.cg-how[open]>summary::after{content:"\2212"}
 .tl li.done::before,.tl li.done::after{background:var(--ink);border-color:var(--ink)}
 .tl li.now{color:var(--ink);font-weight:700}
 .tl li.now::before{background:var(--cp-acc);border-color:var(--cp-acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--cp-acc) 22%,transparent)}
+/* commande repliable : une ligne, le clic montre tout */
+details.cmd-card>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto 18px;gap:6px 12px;align-items:center;padding:14px 16px}
+details.cmd-card>summary::-webkit-details-marker{display:none}
+details.cmd-card>summary:focus-visible{outline:2px solid var(--cp-acc);outline-offset:-2px}
+.cs-num{font:700 .82rem var(--m-body);letter-spacing:.02em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cs-amt{font:800 1.05rem var(--m-display);letter-spacing:-.02em;white-space:nowrap}
+.cs-chev{grid-row:1/3;grid-column:3;width:8px;height:8px;border-right:2px solid var(--stone);border-bottom:2px solid var(--stone);transform:rotate(45deg);justify-self:center;transition:transform .2s}
+details.cmd-card[open] .cs-chev{transform:rotate(-135deg)}
+.cs-meta{grid-column:1/3;display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font:500 .82rem var(--m-body);color:var(--stone)}
+.cs-chip{padding:2px 10px;border-radius:99px;border:1px solid var(--cp-line);color:var(--ink);font-weight:600}
+.cs-chip.now{border-color:var(--cp-acc);background:color-mix(in srgb,var(--cp-acc) 14%,transparent)}
+.cs-chip.bad{border-color:var(--red);color:var(--red)}
+.segs{grid-column:1/3;display:flex;gap:3px}
+.segs i{flex:1;height:3px;border-radius:2px;background:var(--cp-line)}
+.segs i.on{background:var(--ink)}.segs i.cur{background:var(--cp-acc)}
+.cmd-body{padding:4px 16px 16px;border-top:1px solid var(--cp-line)}
+.cmd-body .tl{margin-top:12px}
+.cmd-lines{list-style:none;margin:12px 0 0;padding:0;font:500 .88rem/1.4 var(--m-body)}
+.cmd-lines li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--cp-line)}
+.cmd-lines li:last-child{border-bottom:0}
+.cmd-body .cmd-actions{padding:12px 0 0}
+.cmd-full{margin-left:auto}
 @media(max-width:919px){
  #logged .acc-side{display:contents}
  .acc-layout{gap:12px!important}
@@ -1593,40 +1615,37 @@ async function loadCommandes(){
   host.innerHTML = list.map((cmd, n) => {
     const items = Array.isArray(cmd.articles_json) ? cmd.articles_json : [];
     const itemCount = items.reduce((s, i) => s + (i.qte || 1), 0);
-    const date = cmd.created_at ? new Date(cmd.created_at).toLocaleDateString('fr-FR', {day:'2-digit', month:'long', year:'numeric'}) : '';
+    const date = cmd.created_at ? new Date(cmd.created_at).toLocaleDateString('fr-FR', {day:'numeric', month:'short', year:'numeric'}) : '';
     const livraison = cmd.mode_livraison === 'livraison';
     const labels = livraison ? FLOW.livraison : FLOW.retrait;
     const step = IDX[cmd.statut] !== undefined ? IDX[cmd.statut] : 0;
-    let status;
-    if (cmd.statut === 'annulee') status = '<p class="cmd-cancel">Commande annulée</p>';
-    else if (isLive(cmd)) status = '<ol class="tl">' + labels.map((l, i) => `<li class="${i < step ? 'done' : i === step ? 'now' : ''}">${l}</li>`).join('') + '</ol>';
-    else status = `<p class="cmd-state">${labels[4]}</p>`;
+    const live = isLive(cmd), cancelled = cmd.statut === 'annulee';
+    const chip = cancelled ? '<span class="cs-chip bad">Annulée</span>' : `<span class="cs-chip ${live ? 'now' : ''}">${labels[step]}</span>`;
+    const segs = live ? '<div class="segs" aria-hidden="true">' + labels.map((l, i) => `<i class="${i < step ? 'on' : i === step ? 'cur' : ''}"></i>`).join('') + '</div>' : '';
+    const tl = live ? '<ol class="tl">' + labels.map((l, i) => `<li class="${i < step ? 'done' : i === step ? 'now' : ''}">${l}</li>`).join('') + '</ol>' : '';
     let fee = '';
-    if (livraison && cmd.statut !== 'annulee'){
+    if (livraison && !cancelled){
       if (Number(cmd.frais_livraison) > 0) fee = `<p class="cmd-fee">Livraison : ${SE.fprix(cmd.frais_livraison)}</p>`;
-      else if (isLive(cmd)) fee = '<p class="cmd-fee">Prix de la livraison : nous vous l’envoyons sur WhatsApp.</p>';
+      else if (live) fee = '<p class="cmd-fee">Prix de la livraison : nous vous l’envoyons sur WhatsApp.</p>';
     }
-    let preview = '';
-    if (items.length){ preview = escH(items[0].nom || ''); if (items.length > 1) preview += ` + ${items.length - 1} autre${items.length > 2 ? 's' : ''}`; }
+    const lines = items.length ? '<ul class="cmd-lines">' + items.map(i => `<li><span>${escH(i.nom || '')}${(i.qte || 1) > 1 ? ' × ' + (i.qte || 1) : ''}</span><span>${SE.fprix((i.prix || 0) * (i.qte || 1))}</span></li>`).join('') + '</ul>' : '';
     const wa = 'https://wa.me/221778038874?text=' + encodeURIComponent('Bonjour, j’ai une question sur ma commande ' + (cmd.numero || ''));
     return `
-      <article class="cmd-card ${isLive(cmd) ? 'is-live' : ''}">
-        <a class="cmd-main" href="commande.html?id=${encodeURIComponent(cmd.id)}">
-          <div class="cmd-header">
-            <div><div class="cmd-num">${escH(cmd.numero)}</div><div class="cmd-date">${escH(date)}</div></div>
-            <div class="cmd-amount">${SE.fprix(cmd.total_ttc || 0)}</div>
+      <details class="cmd-card ${live ? 'is-live' : ''}">
+        <summary>
+          <span class="cs-num">${escH(cmd.numero)}</span><span class="cs-amt">${SE.fprix(cmd.total_ttc || 0)}</span><span class="cs-chev"></span>
+          <span class="cs-meta">${chip}<span>${escH(date)} · ${itemCount} article${itemCount > 1 ? 's' : ''} · ${livraison ? 'Livraison' : 'Retrait au dépôt'}</span></span>
+          ${segs}
+        </summary>
+        <div class="cmd-body">
+          ${tl}${fee}${lines}
+          <div class="cmd-actions">
+            ${items.some(i => i.reference) ? `<button type="button" data-rec="${n}">${ic(IC.repeat)} Recommander</button>` : ''}
+            <a href="${wa}" target="_blank" rel="noopener">${ic(IC.chat)} Une question ?</a>
+            <a class="cmd-full" href="commande.html?id=${encodeURIComponent(cmd.id)}">Page de la commande</a>
           </div>
-          ${status}${fee}
-          <div class="cmd-info">
-            <div class="cmd-info-line"><span class="cmd-info-label">${ic(livraison ? IC.truck : IC.depot)} ${livraison ? 'Livraison' : 'Retrait au dépôt'}</span><span class="cmd-info-val">${itemCount} article${itemCount > 1 ? 's' : ''}</span></div>
-            ${preview ? `<div class="cmd-info-line"><span class="cmd-info-val">${preview}</span></div>` : ''}
-          </div>
-        </a>
-        <div class="cmd-actions">
-          ${items.some(i => i.reference) ? `<button type="button" data-rec="${n}">${ic(IC.repeat)} Recommander</button>` : ''}
-          <a href="${wa}" target="_blank" rel="noopener">${ic(IC.chat)} Une question ?</a>
         </div>
-      </article>`;
+      </details>`;
   }).join('') + '<p class="cmd-note">Une commande passée sans compte n’apparaît pas ici : utilisez le lien reçu après la commande.</p>';
 
   host.onclick = e => {
