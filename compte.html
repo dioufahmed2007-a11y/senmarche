@@ -937,6 +937,29 @@ details.cg-how[open]>summary::after{content:"\2212"}
  .side-nav a.active{background:transparent!important;border-bottom-color:var(--cp-acc)}
  .side-nav hr,.side-nav #btn-logout{display:none}
 }
+/* v3b : carte plus équilibrée, menu travaillé, lignes compactes, règles de fidélité visibles */
+#logged .wc{aspect-ratio:1.78;padding:18px 20px}
+#logged .wc-amt{font-size:1.75rem;letter-spacing:-.02em}
+#logged .wc-num{font-size:.8rem;letter-spacing:.14em;font-variant-numeric:tabular-nums;color:var(--wc-fg);opacity:.9}
+#logged .wc-hint{padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.14);border:1px solid var(--wc-pill)}
+.side-nav a{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:10px;font:600 .95rem var(--m-body)}
+.side-nav a:hover{background:var(--cp-fill)}
+.side-nav a.active{background:var(--cp-fill2);color:var(--ink)}
+.ni{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.65}
+.side-nav a.active .ni{stroke:var(--cp-acc);opacity:1}
+.nb{margin-left:auto;min-width:20px;height:20px;padding:0 6px;border-radius:99px;background:var(--cp-acc);color:#fff;font:700 .72rem/20px var(--m-body);font-style:normal;text-align:center}
+.nb[hidden]{display:none}
+.cmd-row{padding:11px 16px;gap:1px 14px}
+.cmd-rows{gap:6px}
+.cmd-more{display:flex;flex-direction:column;gap:6px}
+.cmd-more[hidden]{display:none}
+.cmd-toggle{margin-top:8px;padding:10px 14px;border:0;border-radius:10px;background:transparent;color:var(--cp-acc);font:700 .88rem var(--m-body);cursor:pointer}
+.cmd-toggle:hover{text-decoration:underline}
+.cg-rules{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:0 0 1.2rem}
+.cg-rules>div{padding:14px;border-radius:12px;background:var(--cp-fill);display:flex;flex-direction:column;gap:4px}
+.cg-rules b{font:800 .95rem var(--m-display);color:var(--cp-acc)}
+.cg-rules span{font:500 .85rem/1.45 var(--m-body);color:var(--slate,var(--stone))}
+@media(max-width:700px){.cg-rules{grid-template-columns:1fr}.ni{display:none}}
 </style>
 
 </head>
@@ -1033,12 +1056,12 @@ setTimeout(() => {
     <hr style="border:none;border-top:1px solid rgba(212,175,55,.1);margin:18px 0">
 
     <nav class="side-nav" aria-label="Mon compte">
-      <a href="#commandes" data-section="commandes" class="active">Commandes</a>
-      <a href="#cagnotte" data-section="cagnotte">Cagnotte</a>
-      <a href="#adresses" data-section="adresses">Adresses</a>
-      <a href="#reglages" data-section="reglages">Réglages</a>
+      <a href="#commandes" data-section="commandes" class="active"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="m7.5 4.27 9 5.15"/><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg><span>Commandes</span><em class="nb" id="nb-cmd" hidden></em></a>
+      <a href="#cagnotte" data-section="cagnotte"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg><span>Cagnotte</span></a>
+      <a href="#adresses" data-section="adresses"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></svg><span>Adresses</span></a>
+      <a href="#reglages" data-section="reglages"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h10"/><path d="M18 6h2"/><circle cx="16" cy="6" r="2"/><path d="M4 12h2"/><path d="M10 12h10"/><circle cx="8" cy="12" r="2"/><path d="M4 18h12"/><path d="M20 18h0"/><circle cx="18" cy="18" r="2"/></svg><span>Réglages</span></a>
       <hr>
-      <a href="#" id="btn-logout" style="color:var(--red)">Se déconnecter</a>
+      <a href="#" id="btn-logout" style="color:var(--red)"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg><span>Se déconnecter</span></a>
     </nav>
   </aside>
 
@@ -1046,7 +1069,11 @@ setTimeout(() => {
     <!-- Section Overview / Fidélité -->
     <section class="acc-card" id="sec-overview" style="display:none">
       <h2>Ma cagnotte</h2>
-      <p class="sub">Dès 10 000 FCFA d’achats récupérés, 1 % de chaque commande est mis de côté dans votre cagnotte (1,5 % dès 50 000 F), utilisable au site ou au dépôt.</p>
+      <div class="cg-rules">
+        <div><b>Gagner</b><span>1 % de chaque commande dès 10 000 F d’achats, 1,5 % dès 50 000 F.</span></div>
+        <div><b>Utiliser</b><span>Sur le site ou au dépôt.</span></div>
+        <div><b>Quand</b><span>Dès qu’une commande est récupérée.</span></div>
+      </div>
 
       <div class="stats-grid">
         <div class="stat"><div class="stat-v" id="s-points">0 F</div><div class="stat-l">Cagnotte disponible</div></div>
@@ -1585,8 +1612,22 @@ async function loadCommandes(){
     </a>`;
   };
   const live = cmds.filter(isLive), past = cmds.filter(c => !isLive(c));
-  const group = (title, arr) => arr.length ? (live.length && past.length ? `<h3 class="cmd-grp">${title}<span>${arr.length}</span></h3>` : '') + `<div class="cmd-rows">${arr.map(row).join('')}</div>` : '';
-  host.innerHTML = group('En cours', live) + group('Terminées', past);
+  const hs = document.querySelector('#logged .page-head .sub');
+  if (hs) hs.textContent = live.length ? `${live.length} commande${live.length > 1 ? 's' : ''} en cours` : 'Aucune commande en cours';
+  const nb = document.getElementById('nb-cmd'); if (nb){ nb.textContent = live.length; nb.hidden = !live.length; }
+  const group = (title, arr, fold) => {
+    if (!arr.length) return '';
+    const head = live.length && past.length ? `<h3 class="cmd-grp">${title}<span>${arr.length}</span></h3>` : '';
+    const shown = fold ? arr.slice(0, fold) : arr, rest = fold ? arr.slice(fold) : [];
+    return head + `<div class="cmd-rows">${shown.map(row).join('')}</div>` +
+      (rest.length ? `<div class="cmd-more" hidden>${rest.map(row).join('')}</div><button type="button" class="cmd-toggle">Voir les ${rest.length} autres</button>` : '');
+  };
+  host.innerHTML = group('En cours', live) + group('Terminées', past, 3);
+  host.onclick = e => {
+    const b = e.target.closest('.cmd-toggle'); if (!b) return;
+    const more = b.previousElementSibling, open = more.hidden;
+    more.hidden = !open; b.textContent = open ? 'Réduire' : `Voir les ${more.children.length} autres`;
+  };
 }
 
 /* Parrainage : code, lien WhatsApp, compteurs */
