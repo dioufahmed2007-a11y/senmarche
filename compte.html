@@ -1008,6 +1008,8 @@ html[data-se-theme="light"] .side-nav{box-shadow:var(--cp-lift)}
  #logged .cg-rules>div,#logged .cg-rules>div+div{border-left:0;padding:10px 0;border-top:1px solid var(--cp-edge)}
  #logged .cg-rules>div:first-child{border-top:0}
 }
+.leaflet-control-layers{border:1px solid var(--cp-edge)!important;border-radius:10px!important;box-shadow:var(--cp-lift)!important;background:var(--card)!important}
+.leaflet-control-layers label{font:600 .8rem var(--m-body);color:var(--ink);margin:2px 0}
 </style>
 
 </head>
@@ -1710,10 +1712,13 @@ const escAd = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&a
 const adEl = id => document.getElementById(id);
 const gmapsUrl = (lat, lng) => 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
 let _adMap = null, _adMk = {}, _adRows = [], _adPick = null, _adPickMk = null, _adDraft = null, _adEditId = null, _adType = 'Domicile', _adSug = '';
-function adMakeMap(id){
+function adMakeMap(id, preferSat){
   const m = L.map(id, { zoomControl: true, attributionControl: false }).setView([14.791, -16.926], 13);
-  L.tileLayer(TILES, { maxZoom: 19 }).addTo(m);
-  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap').addTo(m);
+  const plan = L.tileLayer(TILES, { maxZoom: 20, maxNativeZoom: 19 });
+  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 20, maxNativeZoom: 18 });
+  (preferSat ? sat : plan).addTo(m);
+  L.control.layers({ 'Plan': plan, 'Satellite': sat }, null, { position: 'topright', collapsed: false }).addTo(m);
+  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap · Imagerie © Esri').addTo(m);
   return m;
 }
 function pinIcon(color, big){
@@ -1791,7 +1796,7 @@ function adOpen(row){
   m.hidden = false; document.body.style.overflow = 'hidden';
   setTimeout(() => {
     if (!window.L) return;
-    if (!_adPick) _adPick = adMakeMap('ad-pick'), _adPick.on('click', e => adSetDraft(e.latlng, true));
+    if (!_adPick) _adPick = adMakeMap('ad-pick', true), _adPick.on('click', e => adSetDraft(e.latlng, true));
     _adPick.invalidateSize();
     if (_adPickMk) { _adPick.removeLayer(_adPickMk); _adPickMk = null; }
     if (row && row.lat && row.lng) { _adPick.setView([row.lat, row.lng], 17); adSetDraft({ lat: row.lat, lng: row.lng }, false); }

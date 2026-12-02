@@ -14,32 +14,32 @@
   const THEMES = {
     'clair': {
       label: 'Clair', desc: 'Crème chaud, énergie accessible', icon: '☀',
-      class: 'theme-clair', scheme: 'light', meta: '#FAF6F0',
-      preview: ['#FAF6F0', '#1A1A1A', '#E8DDD0'],
+      class: 'theme-clair', scheme: 'light', meta: '#F1ECE2',
+      preview: ['#F1ECE2', '#1A1A1A', '#E3DACB'],
       vars: {
-        '--bg': '#FAF6F0', '--bg2': '#F2EBE0', '--card': '#FFFFFF', '--card2': '#EDE4D8',
-        '--border': 'rgba(30,20,10,.1)',
-        '--or': '#1A1A1A', '--or2': '#333333', '--prix': '#B8882A',
+        '--bg': '#F1ECE2', '--bg2': '#E8E1D4', '--card': '#FAF7F0', '--card2': '#E3DACB',
+        '--border': 'rgba(30,20,10,.13)',
+        '--or': '#1A1A1A', '--or2': '#333333', '--prix': '#8A6410',
         '--or-dim': 'rgba(30,20,10,.06)', '--or-line': 'rgba(30,20,10,.15)',
-        '--ink': '#1A1208', '--slate': '#3D2E1E', '--stone': '#7A6655', '--muted': '#A89080',
+        '--ink': '#1E160C', '--slate': '#3F3020', '--stone': '#6C5B4B', '--muted': '#85735F',
         '--green': '#16A34A', '--red': '#DC2626', '--blue': '#2563EB',
         '--ff-d': "'Public Sans', system-ui, sans-serif", '--ff-b': "'Public Sans', system-ui, sans-serif",
-        '--hero-bg': 'linear-gradient(150deg, #FAF6F0 0%, #F2EBE0 100%)'
+        '--hero-bg': 'linear-gradient(150deg, #F1ECE2 0%, #E8E1D4 100%)'
       }
     },
     'sombre': {
       label: 'Sombre', desc: 'Fond charbon, accents dorés', icon: '☾',
-      class: '', scheme: 'dark', meta: '#0F0F0F',
-      preview: ['#0F0F0F', '#D4AF37', '#1A1A1A'],
+      class: '', scheme: 'dark', meta: '#1C1B1F',
+      preview: ['#1C1B1F', '#D4AF37', '#2A292F'],
       vars: {
-        '--bg': '#0F0F0F', '--bg2': '#141414', '--card': '#1A1A1A', '--card2': '#212121',
-        '--border': 'rgba(255,255,255,.08)',
+        '--bg': '#1C1B1F', '--bg2': '#222126', '--card': '#2A292F', '--card2': '#333238',
+        '--border': 'rgba(255,255,255,.12)',
         '--or': '#D4AF37', '--or2': '#E0C04A', '--prix': '#F5C842',
         '--or-dim': 'rgba(212,175,55,.1)', '--or-line': 'rgba(212,175,55,.2)',
-        '--ink': '#F5F5F5', '--slate': '#C0C0C0', '--stone': '#9A9A9A', '--muted': '#6A6A6A',
+        '--ink': '#ECE8E0', '--slate': '#CFCAC2', '--stone': '#A8A39B', '--muted': '#8A8680',
         '--green': '#4ADE80', '--red': '#F87171', '--blue': '#60A5FA',
         '--ff-d': "'Newsreader', Georgia, serif", '--ff-b': "'Public Sans', system-ui, sans-serif",
-        '--hero-bg': 'linear-gradient(150deg, #0F0F0F 0%, #161616 100%)'
+        '--hero-bg': 'linear-gradient(150deg, #1C1B1F 0%, #242328 100%)'
       }
     }
   };
