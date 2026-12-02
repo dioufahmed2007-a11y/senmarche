@@ -67,67 +67,22 @@
    UNIVERS MAISON (Brico & Électroménager)
    S'active automatiquement sur la page maison.html
    ═══════════════════════════════════════════════════════════════ */
-body[data-univers="maison"] {
-  --bg:        #F4F5F0; /* Fond clair type béton/usine */
-  --bg2:       #EAEAEA;
-  --card:      #FFFFFF;
-  --card2:     #F9F9F9;
-  --border:    rgba(0,0,0,.1);
-  --ink:       #1A1A1A; /* Texte sombre */
-  --slate:     #333333;
-  --stone:     #666666;
-  --muted:     #888888;
-  
-  --or:        #F5A623; /* Le fameux jaune/orange BricoDépôt */
-  --or2:       #FFB84D;
-  --or-dim:    rgba(245,166,35,.1);
-  --or-line:   rgba(245,166,35,.3);
+body[data-univers="maison"]{--or:#F5A623;--or2:#FFB84D;--or-dim:rgba(245,166,35,.1);--or-line:rgba(245,166,35,.3);--ff-d:'Archivo',sans-serif;--ff-b:'Public Sans',system-ui,sans-serif}
+:root[data-se-theme="light"] body[data-univers="maison"]{--bg:#EFEEE6;--bg2:#E5E4DA;--card:#F8F7F1;--card2:#E0DFD4;--border:rgba(30,30,20,.13);--ink:#1B1B18;--slate:#3A3A34;--stone:#66665D;--muted:#85857A;--or:#C2780A;--or2:#D98F1A}
+:root[data-se-theme="dark"] body[data-univers="maison"]{--bg:#1C1D22;--bg2:#23252B;--card:#2B2D34;--card2:#34363E;--border:rgba(255,255,255,.12);--ink:#ECEBE6;--slate:#CFCEC8;--stone:#A6A59E;--muted:#86857F}
 
-  --ff-d: 'Archivo', sans-serif; /* Police plus industrielle */
-  --ff-b: 'Public Sans', system-ui, sans-serif;
-}
-/* ═══════════════════════════════════════════════════════════════
-   UNIVERS FILLE (Girly & Cosmétiques)
-   ═══════════════════════════════════════════════════════════════ */
-body[data-univers="fille"] {
-  --bg:        #FFF5F8; /* Fond rose très pâle */
-  --bg2:       #FFEBF2;
-  --card:      #FFFFFF;
-  --card2:     #FFF0F5;
-  --border:    rgba(255,143,177,.2);
-  --ink:       #4A4A4A; /* Texte gris doux */
-  --slate:     #6B6B6B;
-  --stone:     #8A8A8A;
-  --muted:     #B0B0B0;
-  
-  --or:        #FF8FB1; /* Accent Rose girly */
-  --or2:       #FFA6C4;
-  --or-dim:    rgba(255,143,177,.1);
-  --or-line:   rgba(255,143,177,.3);
+body[data-univers="fille"]{--or:#FF8FB1;--or2:#FFA6C4;--or-dim:rgba(255,143,177,.1);--or-line:rgba(255,143,177,.3);--ff-d:'Newsreader',serif;--ff-b:'Public Sans',system-ui,sans-serif}
+:root[data-se-theme="light"] body[data-univers="fille"]{--bg:#F9EEF1;--bg2:#F3E2E8;--card:#FDF6F8;--card2:#F4E3EA;--border:rgba(214,92,135,.22);--ink:#3F2A33;--slate:#5E4650;--stone:#7A5E6C;--muted:#9C8391;--or:#D9568A;--or2:#E5709D}
+:root[data-se-theme="dark"] body[data-univers="fille"]{--bg:#231A20;--bg2:#2B2027;--card:#34262E;--card2:#3E2E37;--border:rgba(255,143,177,.2);--ink:#F3E9EE;--slate:#D9C9D1;--stone:#B39DA9;--muted:#8F7885}
 
-  --ff-d: 'Newsreader', serif;
-  --ff-b: 'Public Sans', system-ui, sans-serif;
-}
+body[data-univers="sport"]{--or:#D0021B;--or2:#FF1A33;--or-dim:rgba(208,2,27,.1);--or-line:rgba(208,2,27,.3);--ff-d:'Archivo',sans-serif;--ff-b:'Public Sans',system-ui,sans-serif}
+:root[data-se-theme="light"] body[data-univers="sport"]{--bg:#F1EAE9;--bg2:#E8DEDD;--card:#FAF5F4;--card2:#E3D7D6;--border:rgba(160,10,25,.2);--ink:#1F1213;--slate:#432E30;--stone:#6F5558;--muted:#8E7578;--or:#C20A1E;--or2:#D61A2E}
+:root[data-se-theme="dark"] body[data-univers="sport"]{--bg:#1C1819;--bg2:#231E1F;--card:#2A2425;--card2:#332C2D;--border:rgba(208,2,27,.32);--ink:#F3EFEE;--slate:#D2CBCB;--stone:#A99F9F;--muted:#877C7C;--or:#E3202F;--or2:#FF4455}
 
-/* ═══════════════════════════════════════════════════════════════
-   UNIVERS SPORT (Foot & Sports de combat)
-   ═══════════════════════════════════════════════════════════════ */
-body[data-univers="sport"] {
-  --bg:        #0A0A0A; /* Fond noir profond */
-  --bg2:       #121212;
-  --card:      #1A1A1A;
-  --card2:     #222222;
-  --border:    rgba(208,2,27,.3);
-  --ink:       #FFFFFF;
-  --slate:     #CCCCCC;
-  --stone:     #999999;
-  --muted:     #666666;
-  
-  --or:        #D0021B; /* Accent Rouge sang */
-  --or2:       #FF1A33;
-  --or-dim:    rgba(208,2,27,.1);
-  --or-line:   rgba(208,2,27,.3);
+/* bandes défilantes retirées sur tout le site */
+.street-tape{display:none!important}
 
-  --ff-d: 'Archivo', sans-serif;
-  --ff-b: 'Public Sans', system-ui, sans-serif;
-}
+/* Thème sombre : les couleurs de marque profondes (fonds) ne servent pas de texte ni de contour */
+:root[data-se-theme="dark"] .ht-2.out{color:var(--pt-acc,var(--m-acc-bissap))!important}
+:root[data-se-theme="dark"] .sh-n{-webkit-text-stroke-color:var(--pt2,var(--m-bissap-2))!important}
+:root[data-se-theme="dark"] .sticker{background:var(--m-bissap-2,var(--m-bissap))!important}

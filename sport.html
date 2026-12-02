@@ -679,18 +679,21 @@ body.se-mode.sport .p-image-wrap.noimg::after{color:rgba(255,255,255,.55)}
  body.sport .sp-strip img{animation:spKb 22s ease-in-out infinite alternate}
 }
 </style>
-<style id="sport-mobile">
-/* Sport sur téléphone : les photos font ~220 px de large, elles ne supportent pas d'être étirées en tranches */
-@media(max-width:700px){
-  body.sport .sp-strip img{display:none}
-  body.sport .sp-strip img:first-child{display:block;flex:1 1 100%;margin:0;-webkit-mask-image:none;mask-image:none;object-position:50% 40%;animation:none;transform:none;filter:grayscale(1) contrast(1.1) brightness(.95)}
-  body.sport .hero-s-tint{background:linear-gradient(180deg,rgba(8,2,4,.35) 0%,rgba(8,2,4,.22) 40%,rgba(193,18,31,.32) 100%)}
-  body.sport .hero-s-shade{background:linear-gradient(to top,rgba(8,2,4,.94) 0%,rgba(8,2,4,.55) 40%,transparent 72%)}
-  body.sport .mkt-img.photos.one{height:auto;aspect-ratio:4/5;max-height:70svh}
-  body.sport .mkt-img.photos.one figure img{object-position:50% 30%}
-  body.sport .mkt-img.photos.one figure[data-video*="foot"] img{object-position:50% 55%}
-  body.sport .mkt-img.photos.one figure::after{background:linear-gradient(to top,rgba(20,4,10,.6),transparent 55%),rgba(193,18,31,.16);mix-blend-mode:normal}
-}
+<style id="sport-v2">
+/* Sport v2 : en-tête typographique (les photos font ~220 px, trop petites pour un plein écran), images nettes sans voile */
+body.sport .sp-strip,body.sport .hero-s-tint,body.sport .hero-s-shade,body.sport .hero-s-bg,body.sport .sticker{display:none!important}
+body.sport .hero-s{background:radial-gradient(70% 90% at 100% 0%,rgba(208,2,27,.38),transparent 62%),linear-gradient(165deg,#2B0A11 0%,#170A0D 58%,#100709 100%)!important;min-height:min(62svh,560px)}
+body.sport .hero-title{font-size:clamp(5.2rem,13vw,10rem)!important;line-height:.88!important}
+@media(max-width:700px){body.sport .hero-title{font-size:clamp(4.6rem,23vw,7.5rem)!important}body.sport .hero-s{min-height:min(54svh,430px)}}
+body.sport .mkt{grid-template-columns:minmax(0,.8fr) 1fr}
+body.sport .mkt.reverse{grid-template-columns:1fr minmax(0,.8fr)}
+body.sport .mkt:not(.reverse) .mkt-img.one figure,body.sport .mkt.reverse .mkt-img.one figure{-webkit-mask-image:none;mask-image:none}
+body.sport .mkt-img.photos.one{height:auto;min-height:340px}
+body.sport .mkt-img.photos.one figure img{object-position:50% 35%}
+body.sport .mkt-img.photos.one figure[data-pos="foot"] img{object-position:50% 70%}
+body.sport .mkt-img.photos.one figure::after{background:linear-gradient(to top,rgba(20,4,10,.5),transparent 50%),rgba(193,18,31,.14);mix-blend-mode:normal}
+@media(max-width:900px){body.sport .mkt,body.sport .mkt.reverse{grid-template-columns:1fr}body.sport .mkt-img.photos.one{aspect-ratio:4/5;min-height:0;max-height:70svh}}
+body.sport .mkt-text h3 i{white-space:nowrap}
 </style>
 </head>
 <body class="se-mode cosm sport" data-part="hub">
@@ -758,7 +761,7 @@ body.se-mode.sport .p-image-wrap.noimg::after{color:rgba(255,255,255,.55)}
 <!-- MOTIVATION -->
 <section class="sec"><div class="container">
   <div class="mkt" style="--c1:var(--m-bissap)">
-    <div class="mkt-img photos one"><figure data-video="sport-video-combat.mp4"><img src="sport-4.jpg" alt=""></figure></div>
+    <div class="mkt-img photos one"><figure data-pos="combat"><img src="sport-4.jpg" alt=""></figure></div>
     <div class="mkt-text">
       <h3>Pas d’excuses. <i>Équipe-toi.</i></h3>
       <p>Le meilleur moment pour commencer, c’est maintenant. Gants, ballons, haltères : le matériel qu’il te faut, à prix justes, vérifié avant l’envoi.</p>
@@ -767,7 +770,7 @@ body.se-mode.sport .p-image-wrap.noimg::after{color:rgba(255,255,255,.55)}
     </div>
   </div>
   <div class="mkt reverse" style="--c1:var(--m-bissap-2)">
-    <div class="mkt-img photos one"><figure data-video="sport-video-foot.mp4"><img src="sport-night.jpg" alt=""></figure></div>
+    <div class="mkt-img photos one"><figure data-pos="foot"><img src="sport-night.jpg" alt=""></figure></div>
     <div class="mkt-text">
       <h3>Du premier jour <i>au dernier round</i></h3>
       <p>Débutant ou compétiteur, on a de quoi t’équiper. Un doute sur la taille ou le niveau ? Écris-nous sur WhatsApp, on te conseille.</p>
