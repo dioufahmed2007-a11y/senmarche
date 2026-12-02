@@ -992,6 +992,22 @@ html[data-se-theme="light"] .side-nav{box-shadow:var(--cp-lift)}
 .ad-expand:hover{background:var(--cp-fill2)}
 .ad-mapbox.ad-full{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;padding:12px;background:var(--bg)}
 .ad-mapbox.ad-full .ad-map{flex:1;height:auto;min-height:0}
+/* v3e : moins de carrés — chiffres et progression dans un seul panneau, règles en rangée */
+.ad-map .leaflet-tile-pane{filter:saturate(.5) brightness(1.08) contrast(.9)}
+.stats-grid{gap:0!important;background:var(--cp-fill);border:1px solid var(--cp-edge);border-radius:16px;box-shadow:var(--cp-lift);overflow:hidden}
+#logged .stats-grid .stat{background:none;border:0;border-radius:0;box-shadow:none;padding:18px 20px}
+#logged .stats-grid .stat+.stat{border-left:1px solid var(--cp-edge)}
+.cg-panel{background:var(--cp-fill);border:1px solid var(--cp-edge);border-radius:16px;box-shadow:var(--cp-lift);overflow:hidden}
+#logged .cg-panel .stats-grid{margin:0;border:0;border-radius:0;box-shadow:none;background:none}
+#logged .cg-panel .tier-progress{margin:0;background:none;border:0;border-top:1px solid var(--cp-edge);border-radius:0;box-shadow:none;padding:16px 20px}
+.cg-rules{gap:0!important;margin:18px 0 22px!important}
+#logged .cg-rules>div{background:none;border:0;box-shadow:none;border-radius:0;padding:2px 18px 2px 0}
+#logged .cg-rules>div+div{border-left:1px solid var(--cp-edge);padding-left:18px}
+@media(max-width:700px){
+ #logged .stats-grid .stat{padding:14px 12px}
+ #logged .cg-rules>div,#logged .cg-rules>div+div{border-left:0;padding:10px 0;border-top:1px solid var(--cp-edge)}
+ #logged .cg-rules>div:first-child{border-top:0}
+}
 </style>
 
 </head>
@@ -1101,12 +1117,9 @@ setTimeout(() => {
     <!-- Section Overview / Fidélité -->
     <section class="acc-card" id="sec-overview" style="display:none">
       <h2>Ma cagnotte</h2>
-      <div class="cg-rules">
-        <div><b>Gagner</b><span>1 % de chaque commande dès 10 000 F d’achats, 1,5 % dès 50 000 F.</span></div>
-        <div><b>Utiliser</b><span>Sur le site ou au dépôt.</span></div>
-        <div><b>Quand</b><span>Dès qu’une commande est récupérée.</span></div>
-      </div>
+      
 
+      <div class="cg-panel">
       <div class="stats-grid">
         <div class="stat"><div class="stat-v" id="s-points">0 F</div><div class="stat-l">Cagnotte disponible</div></div>
         <div class="stat"><div class="stat-v" id="s-nb">0</div><div class="stat-l">Achats</div></div>
@@ -1121,6 +1134,14 @@ setTimeout(() => {
         </div>
         <div class="tier-progress-bar"><div class="tier-progress-fill" id="tier-fill" style="width:0%"></div></div>
         <div class="tier-progress-info"><strong id="tier-points-needed">10 000</strong> FCFA d'achats à atteindre pour le palier suivant</div>
+      </div>
+
+      </div>
+
+      <div class="cg-rules">
+        <div><b>Gagner</b><span>1 % de chaque commande dès 10 000 F d’achats, 1,5 % dès 50 000 F.</span></div>
+        <div><b>Utiliser</b><span>Sur le site ou au dépôt.</span></div>
+        <div><b>Quand</b><span>Dès qu’une commande est récupérée.</span></div>
       </div>
 
       <!-- Historique de la cagnotte -->
@@ -1684,16 +1705,15 @@ async function renderParrainage(c){
 /* ═══ Mes adresses : liste, fenêtre d'ajout/modification, carte en couleurs ═══ */
 const AD_MAX = 5;
 const AD_COL = { Domicile: '#A3193F', Travail: '#1F2C6B', Autre: '#0E4D3A' };
-const TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png'; /* fond clair CARTO ; repli OSM si indisponible */
+const TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
 const escAd = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
 const adEl = id => document.getElementById(id);
 const gmapsUrl = (lat, lng) => 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
 let _adMap = null, _adMk = {}, _adRows = [], _adPick = null, _adPickMk = null, _adDraft = null, _adEditId = null, _adType = 'Domicile', _adSug = '';
 function adMakeMap(id){
   const m = L.map(id, { zoomControl: true, attributionControl: false }).setView([14.791, -16.926], 13);
-  const tl = L.tileLayer(TILES, { maxZoom: 19, subdomains: 'abcd' }).addTo(m);
-  let fb = false; tl.on('tileerror', () => { if (fb) return; fb = true; tl.setUrl('https://tile.openstreetmap.org/{z}/{x}/{y}.png'); });
-  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap · © CARTO').addTo(m);
+  L.tileLayer(TILES, { maxZoom: 19 }).addTo(m);
+  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap').addTo(m);
   return m;
 }
 function pinIcon(color, big){
