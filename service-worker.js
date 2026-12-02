@@ -5,7 +5,7 @@
    - Cache-first pour les fonts et images
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'senmarche-v3';
+const CACHE_NAME = 'senmarche-v4';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -52,6 +52,7 @@ self.addEventListener('activate', event => {
 
 /* ─── FETCH : Stratégie selon la ressource ─── */
 self.addEventListener('fetch', event => {
+  try { if (/tile\.openstreetmap\.org|arcgisonline\.com|cartocdn\.com/.test(new URL(event.request.url).hostname)) return; } catch (e) {}
   const { request } = event;
   const url = new URL(request.url);
 

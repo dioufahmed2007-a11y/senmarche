@@ -86,3 +86,7 @@ body[data-univers="sport"]{--or:#D0021B;--or2:#FF1A33;--or-dim:rgba(208,2,27,.1)
 :root[data-se-theme="dark"] .ht-2.out{color:var(--pt-acc,var(--m-acc-bissap))!important}
 :root[data-se-theme="dark"] .sh-n{-webkit-text-stroke-color:var(--pt2,var(--m-bissap-2))!important}
 :root[data-se-theme="dark"] .sticker{background:var(--m-bissap-2,var(--m-bissap))!important}
+
+/* Démarcation entre l'en-tête de page et le contenu */
+body[data-univers] .hero-s{border-bottom:1px solid var(--border);box-shadow:0 22px 30px -26px rgba(0,0,0,.6)}
+body[data-univers="maison"] .hero-s{background:var(--bg2)!important}

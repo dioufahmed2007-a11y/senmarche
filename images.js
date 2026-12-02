@@ -9,4 +9,11 @@ window.SE_IMAGES = {
   heroMaison:    'hero-maison.jpg',
   splash:        'hero-boutique-crop.jpg',
   apropos:       'hero-silhouette-crop.jpg',
+  steps:         'hero-silhouette-crop.jpg',
+  story:         'hero-mode-crop.jpg',
+  storyB:        'hero-maison.jpg',
+  temo:          'hero-boutique-crop.jpg',
+  trust:         'hero-mode-crop.jpg',
+  catalogueBg:   'hero-boutique-crop.jpg',
+  arrivalsCta:   'tile-fille.jpg',
 };

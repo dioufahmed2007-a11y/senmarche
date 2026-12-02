@@ -993,7 +993,6 @@ html[data-se-theme="light"] .side-nav{box-shadow:var(--cp-lift)}
 .ad-mapbox.ad-full{position:fixed;inset:0;z-index:9500;display:flex;flex-direction:column;padding:12px;background:var(--bg)}
 .ad-mapbox.ad-full .ad-map{flex:1;height:auto;min-height:0}
 /* v3e : moins de carrés — chiffres et progression dans un seul panneau, règles en rangée */
-.ad-map .leaflet-tile-pane{filter:saturate(.5) brightness(1.08) contrast(.9)}
 .stats-grid{gap:0!important;background:var(--cp-fill);border:1px solid var(--cp-edge);border-radius:16px;box-shadow:var(--cp-lift);overflow:hidden}
 #logged .stats-grid .stat{background:none;border:0;border-radius:0;box-shadow:none;padding:18px 20px}
 #logged .stats-grid .stat+.stat{border-left:1px solid var(--cp-edge)}
@@ -1713,12 +1712,18 @@ const adEl = id => document.getElementById(id);
 const gmapsUrl = (lat, lng) => 'https://www.google.com/maps/search/?api=1&query=' + lat + ',' + lng;
 let _adMap = null, _adMk = {}, _adRows = [], _adPick = null, _adPickMk = null, _adDraft = null, _adEditId = null, _adType = 'Domicile', _adSug = '';
 function adMakeMap(id, preferSat){
-  const m = L.map(id, { zoomControl: true, attributionControl: false }).setView([14.791, -16.926], 13);
-  const plan = L.tileLayer(TILES, { maxZoom: 20, maxNativeZoom: 19 });
-  const sat = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 20, maxNativeZoom: 18 });
-  (preferSat ? sat : plan).addTo(m);
-  L.control.layers({ 'Plan': plan, 'Satellite': sat }, null, { position: 'topright', collapsed: false }).addTo(m);
-  L.control.attribution({ prefix: false }).addAttribution('© OpenStreetMap · Imagerie © Esri').addTo(m);
+  const m = L.map(id, { zoomControl: true, attributionControl: false, preferCanvas: true, zoomSnap: .5, wheelDebounceTime: 30 }).setView([14.791, -16.926], 13);
+  /* tuiles chargées pendant le déplacement (pas seulement à l'arrêt), avec une marge pour éviter les blocs vides */
+  const T = { updateWhenIdle: false, updateWhenZooming: false, keepBuffer: 6, updateInterval: 60, maxZoom: 20 };
+  const E = 'https://server.arcgisonline.com/ArcGIS/rest/services/';
+  const plan = L.tileLayer(E + 'World_Street_Map/MapServer/tile/{z}/{y}/{x}', { ...T, maxNativeZoom: 19 });
+  const osm = L.tileLayer(TILES, { ...T, maxNativeZoom: 19 });
+  const sat = L.tileLayer(E + 'World_Imagery/MapServer/tile/{z}/{y}/{x}', { ...T, maxNativeZoom: 18 });
+  const noms = L.tileLayer(E + 'Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}', { ...T, maxNativeZoom: 18 });
+  const hybride = L.layerGroup([sat, noms]);
+  (preferSat ? hybride : plan).addTo(m);
+  L.control.layers({ 'Satellite': hybride, 'Plan': plan, 'OSM': osm }, null, { position: 'topright', collapsed: false }).addTo(m);
+  L.control.attribution({ prefix: false }).addAttribution('Imagerie © Esri · © OpenStreetMap').addTo(m);
   return m;
 }
 function pinIcon(color, big){
@@ -1735,7 +1740,7 @@ function adBanner(msg, ok){
 function adInitMap(){
   const el = adEl('ad-map'); if (!el || !window.L) return;
   if (_adMap) { setTimeout(() => { _adMap.invalidateSize(); adFit(); }, 80); return; }
-  _adMap = adMakeMap('ad-map');
+  _adMap = adMakeMap('ad-map', true);
   setTimeout(() => { _adMap.invalidateSize(); adDrawMarkers(); adFit(); }, 120);
 }
 function adDrawMarkers(){
