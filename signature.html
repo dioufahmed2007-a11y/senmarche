@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Ma signature · SenMarché</title>
+<style>
+:root{color-scheme:light dark;--bg:#F1ECE2;--card:#FAF7F0;--ink:#1E160C;--soft:#6C5B4B;--line:rgba(30,20,10,.15);--acc:#A31941}
+@media(prefers-color-scheme:dark){:root{--bg:#1C1B1F;--card:#2A292F;--ink:#ECE8E0;--soft:#A8A39B;--line:rgba(255,255,255,.14)}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif;padding:20px}
+main{max-width:720px;margin:0 auto}h1{font-size:1.6rem;margin:.2em 0}p{color:var(--soft)}
+.pad{position:relative;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px}
+canvas{display:block;width:100%;height:240px;touch-action:none;border-radius:10px;cursor:crosshair;background:repeating-conic-gradient(rgba(128,128,128,.12) 0 25%,transparent 0 50%) 0 0/20px 20px}
+.hint{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:var(--soft);font-size:.95rem}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:14px 0}
+button{font:600 .95rem system-ui;padding:12px 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.main{background:var(--acc);color:#fff;border-color:var(--acc)}button:disabled{opacity:.45;cursor:not-allowed}
+.sw{width:30px;height:30px;border-radius:50%;padding:0;border:2px solid var(--line)}.sw.on{outline:2px solid var(--acc);outline-offset:2px}
+label{font-size:.9rem;color:var(--soft)}ol{color:var(--soft);padding-left:1.2em}code{background:var(--card);padding:1px 6px;border-radius:6px}
+img#prev{max-height:70px;background:#fff;border:1px dashed var(--line);border-radius:8px;padding:6px;display:none}
+</style></head><body><main>
+<h1>Ma signature</h1>
+<p>Signe avec le doigt ou la souris. Le fichier créé a un fond transparent et sera utilisé automatiquement sur les factures.</p>
+<div class="pad"><canvas id="c"></canvas><div class="hint" id="hint">Signe ici</div></div>
+<div class="row">
+  <span class="sw on" data-c="#1B2A6B" style="background:#1B2A6B" role="button" aria-label="Bleu nuit"></span>
+  <span class="sw" data-c="#111111" style="background:#111" role="button" aria-label="Noir"></span>
+  <label>Épaisseur <input id="w" type="range" min="2" max="8" value="4"></label>
+  <button id="undo" disabled>Annuler</button><button id="clear" disabled>Effacer</button>
+</div>
+<div class="row"><button class="main" id="dl" disabled>Télécharger signature.png</button><img id="prev" alt="Aperçu"></div>
+<ol><li>Télécharge <code>signature.png</code>.</li><li>Dépose-le dans ton dépôt GitHub, à la racine (à côté de <code>commande.html</code>).</li><li>Les prochaines factures l'affichent à la place du nom écrit.</li></ol>
+</main>
+<script>
+(function(){
+  const cv=document.getElementById('c'),ctx=cv.getContext('2d'),hint=document.getElementById('hint');
+  const dl=document.getElementById('dl'),undo=document.getElementById('undo'),clr=document.getElementById('clear'),prev=document.getElementById('prev');
+  let strokes=[],cur=null,color='#1B2A6B',width=4,dpr=Math.max(1,window.devicePixelRatio||1);
+  function size(){const r=cv.getBoundingClientRect();cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw()}
+  function line(s,g){g.strokeStyle=s.c;g.lineWidth=s.w;g.lineCap=g.lineJoin='round';const p=s.p;if(p.length<2){g.beginPath();g.arc(p[0].x,p[0].y,s.w/2,0,7);g.fillStyle=s.c;g.fill();return}
+    g.beginPath();g.moveTo(p[0].x,p[0].y);for(let i=1;i<p.length-1;i++){const m={x:(p[i].x+p[i+1].x)/2,y:(p[i].y+p[i+1].y)/2};g.quadraticCurveTo(p[i].x,p[i].y,m.x,m.y)}g.lineTo(p[p.length-1].x,p[p.length-1].y);g.stroke()}
+  function draw(){ctx.clearRect(0,0,cv.width,cv.height);strokes.forEach(s=>line(s,ctx));const has=strokes.length>0;hint.style.display=has?'none':'grid';dl.disabled=undo.disabled=clr.disabled=!has}
+  function pt(e){const r=cv.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}}
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);cur={c:color,w:width,p:[pt(e)]};strokes.push(cur);draw()});
+  cv.addEventListener('pointermove',e=>{if(!cur)return;cur.p.push(pt(e));draw()});
+  ['pointerup','pointercancel'].forEach(t=>cv.addEventListener(t,()=>{cur=null;preview()}));
+  undo.onclick=()=>{strokes.pop();draw();preview()};clr.onclick=()=>{strokes=[];draw();preview()};
+  document.getElementById('w').oninput=e=>width=+e.target.value;
+  document.querySelectorAll('.sw').forEach(b=>b.onclick=()=>{document.querySelectorAll('.sw').forEach(x=>x.classList.remove('on'));b.classList.add('on');color=b.dataset.c});
+  function out(){ // rogne autour du tracé, fond transparent
+    const pad=12;let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;strokes.forEach(s=>s.p.forEach(p=>{x0=Math.min(x0,p.x);y0=Math.min(y0,p.y);x1=Math.max(x1,p.x);y1=Math.max(y1,p.y)}));
+    const w=Math.ceil(x1-x0)+pad*2,h=Math.ceil(y1-y0)+pad*2,k=3,o=document.createElement('canvas');o.width=w*k;o.height=h*k;const g=o.getContext('2d');g.scale(k,k);g.translate(pad-x0,pad-y0);strokes.forEach(s=>line(s,g));return o}
+  function preview(){if(!strokes.length){prev.style.display='none';return}prev.src=out().toDataURL('image/png');prev.style.display='inline-block'}
+  dl.onclick=()=>{out().toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='signature.png';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)},'image/png')};
+  addEventListener('resize',size);size();
+})();
+</script></body></html>

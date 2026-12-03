@@ -129,3 +129,10 @@
     if (w) renderWidget(w);
   });
 })();
+
+/* Chargement du système d'animations sur toutes les pages */
+(function () {
+  if (window.__seMotionLoader) return; window.__seMotionLoader = true;
+  const load = () => { const s = document.createElement('script'); s.src = 'motion.js'; s.defer = true; document.body.appendChild(s); };
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
+})();

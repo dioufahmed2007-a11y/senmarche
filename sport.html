@@ -702,6 +702,13 @@ body.sport .sp-posters figure:nth-child(2){transform:translateY(34px)}
 body.sport .sp-posters img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.08)}
 body.sport .sp-posters figure::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,4,6,.6),transparent 50%),rgba(208,2,27,.2)}
 @media(max-width:900px){body.sport .sp-posters{display:none}}
+body.sport .mkt-img.photos.one::after{display:none}
+@media(max-width:900px){
+ body.sport .hero-s{min-height:0!important;padding-bottom:1.4rem}
+ body.sport .mkt-img.photos.one{aspect-ratio:16/11;max-height:300px}
+ body.sport .mkt:not(.reverse) .mkt-img.one figure{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+ body.sport .mkt.reverse .mkt-img.one figure{-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent 100%);mask-image:linear-gradient(180deg,#000 55%,transparent 100%)}
+}
 </style>
 </head>
 <body class="se-mode cosm sport" data-part="hub">

@@ -90,3 +90,18 @@ body[data-univers="sport"]{--or:#D0021B;--or2:#FF1A33;--or-dim:rgba(208,2,27,.1)
 /* Démarcation entre l'en-tête de page et le contenu */
 body[data-univers] .hero-s{border-bottom:1px solid var(--border);box-shadow:0 22px 30px -26px rgba(0,0,0,.6)}
 body[data-univers="maison"] .hero-s{background:var(--bg2)!important}
+
+/* Pied de page : texte lisible dans les deux thèmes, compact sur téléphone */
+:root[data-se-theme="light"] .footer{background:#241B13;color:#F1EBE1;border-top:0}
+:root[data-se-theme="light"] .footer-col a,:root[data-se-theme="light"] .footer p,:root[data-se-theme="light"] .footer-bottom p,:root[data-se-theme="light"] .footer-bottom a{color:#CFC5B7!important}
+:root[data-se-theme="light"] .footer-col h4{color:#E6B84A}
+:root[data-se-theme="light"] .footer-col a:hover,:root[data-se-theme="light"] .footer-bottom a:hover{color:#fff!important}
+.footer .pay-tag{border:1px solid rgba(255,255,255,.28);color:inherit;opacity:.9}
+@media(max-width:700px){
+  .footer{padding-bottom:5.5rem}
+  .footer-grid{grid-template-columns:1fr 1fr!important;gap:1.6rem 1rem!important}
+  .footer-brand{grid-column:1/-1}
+  .footer-col h4{margin-bottom:.7rem}
+  .footer-col a{display:inline-block;padding:.2rem 0}
+  .footer-bottom{flex-direction:column;gap:.4rem}
+}

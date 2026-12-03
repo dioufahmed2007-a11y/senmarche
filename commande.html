@@ -272,10 +272,10 @@ body{--bd2:color-mix(in srgb,var(--ink) 14%,transparent)}
 <body>
 
 <nav class="nav" id="nav">
-  <a href="index.html" class="nav-logo">Sen<em>Marché</em></a>
+  <a href="index.html" class="nav-logo">Sen<span style="color:var(--m-acc-bissap,var(--or))">·</span>Marché</a>
   <ul class="nav-links">
     <li><a href="mode.html">Mode</a></li>
-    <li><a href="maison.html">Maison</a></li>
+    <li><a href="maison.html">Maison</a></li><li><a href="fille.html">Fille</a></li><li><a href="sport.html">Sport</a></li>
     <li><a href="catalogue.html">Catalogue</a></li>
     <li><a href="collections.html">Collections</a></li>
   </ul>
@@ -638,6 +638,8 @@ function render(cmd){
   const chipStep = stepData[Math.min(step, stepData.length - 1)];
   const chipLabel = isAnnulee ? 'Annulée' : chipStep.lbl;
   const chipCls = isAnnulee ? 'cancel' : (step >= stepData.length - 1 ? 'done' : '');
+  /* colonne gauche presque vide (retrait, sans carte ni frais) : la facture passe à gauche pour équilibrer */
+  const leftOnly = !feeHTML && !mapHTML && !editHTML;
   let html = `
     <div class="trk-head">
       <div><div class="trk-num">${cmd.numero}</div><div class="trk-date">Commande passée le ${date}</div></div>
@@ -656,8 +658,9 @@ function render(cmd){
         ${mapHTML}
         ${editHTML}
         ${histHTML}
-      </div>
-      <div class="trk-col">
+ ${leftOnly ? invoiceHTML : ''}
+ </div>
+ <div class="trk-col">
         <div class="detail-card">
           <h3>Vos articles</h3>
           ${itemsHTML}
@@ -673,7 +676,7 @@ function render(cmd){
           ${isLivraison && cmd.adresse_livraison ? `<div class="address-line"><div class="info"><div class="info-label">Adresse de livraison</div><div class="info-val">${escH(cmd.adresse_livraison)}</div></div></div>` : ''}
           ${noteClean ? `<div class="address-line"><div class="info"><div class="info-label">Vos notes</div><div class="info-val" style="font-style:italic">« ${noteClean} »</div></div></div>` : ''}
         </div>
-        ${invoiceHTML}
+        ${leftOnly ? '' : invoiceHTML}
         <div class="actions">${cancelHTML}
           <a href="https://wa.me/${tel}?text=${wamsg}" target="_blank" rel="noopener" class="btn-action btn-wa">Contacter SenMarché</a>
           <a href="compte.html" class="btn-action btn-back">← Retour à mon compte</a>
