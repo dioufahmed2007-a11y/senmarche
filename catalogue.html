@@ -155,6 +155,31 @@ button{cursor:pointer;font-family:inherit}
 #grid .p-action[data-cart-add]:hover{background:var(--m-safran,var(--or));border-color:var(--m-safran,var(--or));color:var(--m-on-safran,#1A1208)}
 #grid .p-action.added{background:transparent;color:var(--ink)}
 @media(max-width:600px){.p-grid{gap:10px}#grid .p-body{padding:.75rem .8rem .85rem}#grid .p-name{font-size:.85rem}}
+/* v2b : filtres en barre de pastilles + tiroir (plus de gros bloc à gauche) ; un peu plus de contraste */
+:root{--border:rgba(255,255,255,.17)}
+:root[data-se-theme="light"]{--border:rgba(30,20,10,.17)}
+.lay{grid-template-columns:1fr!important}
+.qrows{display:flex;flex-direction:column;gap:.6rem;margin-bottom:1.1rem}
+.qr{display:flex;gap:.5rem;overflow-x:auto;scrollbar-width:none;padding:2px 1px}
+.qr::-webkit-scrollbar{display:none}.qr:empty{display:none}
+.qc{flex:0 0 auto;display:inline-flex;align-items:center;gap:.5rem;min-height:42px;padding:0 1.05rem;border-radius:999px;border:1.5px solid var(--border);background:var(--card);color:var(--ink);font:600 .92rem var(--m-body,var(--ff-b));cursor:pointer;transition:background .15s,border-color .15s,color .15s}
+.qc em{font-style:normal;font-weight:500;font-size:.78rem;color:var(--stone)}
+.qc:hover{border-color:var(--ink)}
+.qc.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}.qc.on em{color:inherit;opacity:.7}
+.qc.sm{min-height:36px;font-size:.85rem;padding:0 .9rem;background:transparent}
+.qc.sm.on{background:var(--m-acc-bissap,var(--ink));border-color:var(--m-acc-bissap,var(--ink));color:var(--bg)}
+#f-open{display:inline-flex!important;align-items:center;font:600 .9rem var(--m-body,var(--ff-b))}
+.fil{position:static}
+@media(min-width:920px){
+  .fil{display:none!important}
+  .fil.open{display:flex!important;flex-direction:column;position:fixed!important;inset:0 0 0 auto!important;width:min(420px,100%);max-height:none!important;z-index:700;background:var(--bg);box-shadow:0 0 0 100vmax rgba(0,0,0,.55)}
+  .fil.open .ftop,.fil.open .fbot{display:flex!important}
+  .fil.open .fin{padding:1rem 1.25rem!important;overflow-y:auto!important;background:transparent!important;border:0!important;box-shadow:none!important}
+}
+#grid .p-card{border-color:var(--border)}
+.p-ph{--mix:38%}
+.lay>*,.qrows,.qr{min-width:0;max-width:100%}
+@media(min-width:1100px){.p-grid{grid-template-columns:repeat(4,1fr)}}
 </style>
 </head>
 <body>
@@ -183,7 +208,7 @@ button{cursor:pointer;font-family:inherit}
       <div class="ftop"><span>Filtres</span><button id="f-close" aria-label="Fermer">×</button></div>
       <div class="fin">
         <div class="fg hid" id="g-uni"><h4>Univers</h4><div id="f-uni"></div></div>
-        <div class="fg"><h4>Catégorie</h4><div id="f-cat">Chargement…</div></div>
+        <div class="fg hid" id="g-cat"><h4>Catégorie</h4><div id="f-cat">Chargement…</div></div>
         <div class="fg"><h4>État</h4>
           <label class="fo"><input type="checkbox" data-e="neuf"> Neuf</label>
           <label class="fo"><input type="checkbox" data-e="sh"> Seconde main</label>
@@ -194,6 +219,7 @@ button{cursor:pointer;font-family:inherit}
     </aside>
 
     <section>
+      <div class="qrows"><div class="qr" id="q-uni"></div><div class="qr" id="q-cat"></div></div>
       <div class="rh">
         <div class="l"><button id="f-open">Filtres</button><span><b id="count">0</b> article<span id="pl">s</span></span></div>
         <select class="sel" id="sort" aria-label="Trier"><option value="recent">Plus récents</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select>
@@ -277,19 +303,36 @@ function render() {
   }
   lastKey = key; lastShown = Math.min(S.shown, l.length);
   $('more').classList.toggle('hid', n <= S.shown);
-  chips();
+  chips(); qrows();
 }
 
 function chips() {
+  if (ARTS.length) qrows();
   const c = [];
-  S.unis.forEach(u => c.push([UNI[u], () => S.unis = S.unis.filter(x => x !== u)]));
-  S.cats.forEach(id => c.push([catName[id] || 'Catégorie', () => S.cats = S.cats.filter(x => x !== id)]));
   S.etats.forEach(e => c.push([e === 'sh' ? 'Seconde main' : 'Neuf', () => S.etats = S.etats.filter(x => x !== e)]));
   if (S.min !== null) c.push([`Min ${SE.fnum(S.min)}`, () => { S.min = null; $('p-min').value = ''; }]);
   if (S.max !== null) c.push([`Max ${SE.fnum(S.max)}`, () => { S.max = null; $('p-max').value = ''; }]);
   $('chips').innerHTML = c.map((x, i) => `<span class="chip" data-i="${i}">${esc(x[0])} ×</span>`).join('');
   document.querySelectorAll('.chip').forEach(el => el.onclick = () => { c[+el.dataset.i][1](); sync(); S.shown = 12; render(); });
 }
+
+
+function qrows() {
+  const uc = {}; ARTS.forEach(a => { if (S.stock && !inStock(a)) return; const u = univers(a.categorie_id); if (UNI[u]) uc[u] = (uc[u] || 0) + 1; });
+  const us = Object.keys(UNI).filter(u => uc[u]);
+  $('q-uni').innerHTML = us.length > 1 ? `<button class="qc${S.unis.length ? '' : ' on'}" data-q="u:">Tout</button>` + us.map(u => `<button class="qc${S.unis.includes(u) ? ' on' : ''}" data-q="u:${u}">${UNI[u]}<em>${uc[u]}</em></button>`).join('') : '';
+  const cats = CATS.map(x => ({ x, n: ARTS.filter(a => a.categorie_id === x.id && (!S.stock || inStock(a))).length })).filter(o => o.n > 0 && (!S.unis.length || S.unis.includes(univers(o.x.id))));
+  $('q-cat').innerHTML = cats.length > 1 ? cats.map(o => `<button class="qc sm${S.cats.includes(o.x.id) ? ' on' : ''}" data-q="c:${o.x.id}">${esc(o.x.nom)}<em>${o.n}</em></button>`).join('') : '';
+  const f = S.etats.length + (S.min !== null ? 1 : 0) + (S.max !== null ? 1 : 0);
+  $('f-open').textContent = f ? `Filtres · ${f}` : 'Filtres';
+}
+document.querySelector('.qrows').addEventListener('click', e => {
+  const b = e.target.closest('[data-q]'); if (!b) return;
+  const [t, v] = b.dataset.q.split(':');
+  if (t === 'u') { S.unis = v && !(S.unis.length === 1 && S.unis[0] === v) ? [v] : []; S.cats = S.cats.filter(id => !S.unis.length || S.unis.includes(univers(id))); }
+  else { const id = +v; S.cats = S.cats.includes(id) ? S.cats.filter(x => x !== id) : [...S.cats, id]; }
+  sync(); S.shown = 12; render();
+});
 
 function sync() {
   document.querySelectorAll('[data-c]').forEach(x => x.checked = S.cats.includes(+x.dataset.c));
@@ -316,7 +359,7 @@ async function boot() {
 
   const uc = {}; ARTS.forEach(a => { const u = univers(a.categorie_id); if (UNI[u]) uc[u] = (uc[u] || 0) + 1; });
   const us = Object.keys(UNI).filter(u => uc[u]);
-  if (us.length > 1) { $('g-uni').classList.remove('hid'); $('f-uni').innerHTML = us.map(u => `<label class="fo"><input type="checkbox" data-u="${u}"> ${UNI[u]}<span class="n">${uc[u]}</span></label>`).join(''); }
+  if (us.length > 1) { $('f-uni').innerHTML = us.map(u => `<label class="fo"><input type="checkbox" data-u="${u}"> ${UNI[u]}<span class="n">${uc[u]}</span></label>`).join(''); }
 
   if (S.cats.length === 1 && catName[S.cats[0]]) {
     const n = catName[S.cats[0]]; { const w = String(n).split(' '); $('h1').innerHTML = esc(w.slice(0, -1).join(' ')) + (w.length > 1 ? ' ' : '') + '<i>' + esc(w[w.length - 1]) + '</i>'; } $('sub').textContent = 'Tous les articles de la catégorie ' + n + '.'; document.title = n + ' — SenMarché';
@@ -344,6 +387,8 @@ $('f-clear').onclick = clearAll;
 $('f-open').onclick = () => { $('fil').classList.add('open'); document.body.style.overflow = 'hidden'; };
 const closeF = () => { $('fil').classList.remove('open'); document.body.style.overflow = ''; };
 $('f-close').onclick = closeF; $('f-apply').onclick = closeF;
+document.addEventListener('click', e => { if ($('fil').classList.contains('open') && !e.target.closest('#fil') && !e.target.closest('#f-open')) closeF(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeF(); });
 let t1, t2;
 $('search').oninput = e => {
   const v = e.target.value; clearTimeout(t1); clearTimeout(t2);

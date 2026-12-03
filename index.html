@@ -318,6 +318,9 @@ body.se-home .cta-cat .cta-title{font-family:var(--m-display);font-weight:800;fo
 .ticker-track span{padding:.75rem 1.2rem}
 .ticker-track span:nth-child(5)::after{display:none}
 @media(max-width:700px){.ticker-track{display:grid;grid-template-columns:1fr 1fr}.ticker-track span{padding:.55rem .6rem;font-size:.78rem;justify-content:center;gap:0}.ticker-track span::after{display:none}.ticker-track span:nth-child(5){grid-column:1/-1}}
+.tile-title{overflow-wrap:break-word;hyphens:auto;max-width:100%}
+@media(min-width:900px){.tile-title{font-size:clamp(1.25rem,1.7vw,1.6rem)}}
+@media(max-width:700px){.tiles{display:grid!important;grid-template-columns:1fr 1fr!important;gap:.7rem!important}.tile{aspect-ratio:4/5;min-height:0!important;height:auto!important}.tile-body{padding:.85rem}.tile-title{font-size:1.05rem!important;line-height:1.1}.tile-label,.tile-cta{display:none}}
 </style>
 </head>
 <body class="se-home">
