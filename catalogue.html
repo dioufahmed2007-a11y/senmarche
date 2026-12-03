@@ -111,6 +111,51 @@ button{cursor:pointer;font-family:inherit}
 .p-badge{font:700 .64rem/1 var(--m-body)!important;letter-spacing:.05em!important;text-transform:uppercase;border-radius:999px!important;padding:4px 9px!important}
 .p-badge.low{background:var(--m-bissap)!important;color:#fff!important;border-color:transparent!important}
 </style>
+<style id="cat-v2">
+/* Catalogue v2 : même langage que les pages Mode / Maison / Fille / Sport */
+:root{--lift:0 1px 0 color-mix(in srgb,var(--ink) 8%,transparent) inset,0 10px 22px -16px rgba(0,0,0,.6),0 1px 2px rgba(0,0,0,.2);--lift2:0 18px 30px -18px rgba(0,0,0,.7)}
+:root[data-se-theme="light"]{--lift:0 1px 0 rgba(255,255,255,.85) inset,0 8px 18px -14px rgba(70,45,25,.28),0 1px 2px rgba(70,45,25,.08);--lift2:0 16px 28px -16px rgba(70,45,25,.35)}
+.chead{background:var(--bg2);border-bottom:1px solid var(--border);box-shadow:0 18px 26px -24px rgba(0,0,0,.5);padding:1.5rem 0 1.3rem;margin-bottom:1.6rem}
+.chead .sh{border-bottom:0;padding-bottom:0;margin-bottom:1.1rem}
+.chead .sbar{margin:0}
+.sbar input{border-radius:999px;padding:.95rem 3rem .95rem 3.1rem;border:1px solid var(--border);box-shadow:var(--lift);background:var(--card) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%23999' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") no-repeat 1.1rem center}
+.sbar input:focus{outline:2px solid var(--m-acc-bissap,var(--or));outline-offset:2px}
+/* filtres : un seul panneau, séparateurs fins */
+.fg{background:none;border:0;border-bottom:1px solid var(--border);border-radius:0;margin:0;padding:1.1rem 0}
+.fil .fin .fg:last-child{border-bottom:0}
+.fg h4{font:700 .98rem var(--m-display,var(--ff-d));text-transform:none;letter-spacing:0;margin-bottom:.55rem}
+.fo{padding:.42rem .2rem;border-radius:8px;font-size:.92rem}
+@media(min-width:920px){
+  .lay{grid-template-columns:260px 1fr}
+  .fil .fin{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:.2rem 1.25rem;box-shadow:var(--lift)}
+  .fil{scrollbar-width:thin;scrollbar-color:var(--border) transparent}
+}
+.rh{margin-bottom:1.2rem}
+/* cartes */
+.p-grid{gap:16px}
+@media(min-width:768px){.p-grid{grid-template-columns:repeat(3,1fr)}}
+#grid .p-card{background:var(--card);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:var(--lift);display:flex;flex-direction:column;position:relative;transition:transform .2s,box-shadow .2s}
+#grid .p-card:hover{transform:translateY(-3px);box-shadow:var(--lift),var(--lift2);border-color:var(--border)}
+#grid .p-image-wrap{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;background:var(--bg2)}
+#grid .p-image-wrap img{width:100%;height:100%;object-fit:cover;object-position:center top}
+#grid .p-body{padding:.95rem 1.05rem 1.05rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
+#grid .p-name{font:600 .92rem/1.3 var(--m-body,var(--ff-b));color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4rem;margin:0}
+#grid .p-prices{display:flex;align-items:baseline;gap:.5rem;margin-top:auto}
+#grid .p-prices .main{font:800 1.08rem var(--m-display,var(--ff-d));color:var(--ink);letter-spacing:-.01em}
+#grid .p-prices .struck{color:var(--muted);font-size:.85rem}
+#grid .p-badges{position:absolute;top:.7rem;left:.7rem;display:flex;flex-direction:column;gap:.35rem;z-index:3}
+#grid .p-badge{font:700 .7rem/1 var(--m-body,var(--ff-b));padding:.4rem .7rem;border-radius:999px;border:0;text-transform:none;letter-spacing:.01em;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#grid .p-badge.state-neuf{background:var(--m-safran,#F5A623);color:var(--m-on-safran,#1A1208)}
+#grid .p-badge.state-bon,#grid .p-badge.state-recon,#grid .p-badge.state-usage{background:var(--bg);color:var(--ink);border:1px solid var(--border)}
+#grid .p-badge.low,#grid .p-badge.discount{background:var(--m-bissap,#7A1230);color:var(--m-on-bissap,#fff)}
+#grid .p-wish{top:.65rem;right:.65rem;width:36px;height:36px;border-radius:50%;background:var(--bg);color:var(--ink);border:1px solid var(--border);z-index:4}
+#grid .p-action{width:100%;min-height:44px;margin:0;border:1.5px solid var(--ink);border-radius:12px;background:transparent;color:var(--ink);font:700 .85rem var(--m-body,var(--ff-b));letter-spacing:0;text-transform:none;cursor:pointer;transition:background .15s,color .15s}
+#grid .p-action:hover{background:var(--ink);color:var(--bg)}
+#grid .p-action[data-cart-add]{background:var(--ink);color:var(--bg)}
+#grid .p-action[data-cart-add]:hover{background:var(--m-safran,var(--or));border-color:var(--m-safran,var(--or));color:var(--m-on-safran,#1A1208)}
+#grid .p-action.added{background:transparent;color:var(--ink)}
+@media(max-width:600px){.p-grid{gap:10px}#grid .p-body{padding:.75rem .8rem .85rem}#grid .p-name{font-size:.85rem}}
+</style>
 </head>
 <body>
 
@@ -128,11 +173,12 @@ button{cursor:pointer;font-family:inherit}
 </nav>
 
 <main>
+<div class="chead"><div class="pw">
+<div class="sh"><span class="sh-n" id="sh-count">0</span><h2 id="h1">Tout le <i>catalogue</i></h2><span class="mono" id="sub">Tous les articles disponibles chez SenMarché.</span></div>
+<div class="sbar" id="sbar"><input id="search" type="search" placeholder="Chercher un article, une référence…" autocomplete="off"><button id="s-x" aria-label="Effacer la recherche">×</button></div>
+</div></div>
 <div class="pw">
-  <div class="sh"><span class="sh-n" id="sh-count">0</span><h2 id="h1">Tout le <i>catalogue</i></h2><span class="mono" id="sub">Tous les articles disponibles chez SenMarché.</span></div>
-  <div class="sbar" id="sbar"><input id="search" type="search" placeholder="Chercher un article, une référence…" autocomplete="off"><button id="s-x" aria-label="Effacer la recherche">×</button></div>
-
-  <div class="lay">
+<div class="lay">
     <aside class="fil" id="fil">
       <div class="ftop"><span>Filtres</span><button id="f-close" aria-label="Fermer">×</button></div>
       <div class="fin">
@@ -162,10 +208,14 @@ button{cursor:pointer;font-family:inherit}
 
 <footer class="footer">
   <div class="footer-grid">
-    <div class="footer-brand"><div>Sen<em style="color:inherit;opacity:.75;font-style:italic">Marché</em></div><p>Mode, seconde main et maison. Paiement à la récupération.</p></div>
-    <nav class="footer-col"><h4>Univers</h4><ul><li><a href="mode.html">Mode</a></li><li><a href="fille.html">Fille</a></li><li><a href="maison.html">Maison</a></li><li><a href="collections.html">Collections</a></li></ul></nav>
-    <nav class="footer-col"><h4>Compte</h4><ul><li><a href="compte.html">Mon compte</a></li><li><a href="panier.html">Panier</a></li><li><a href="favoris.html">Favoris</a></li></ul></nav>
-    <nav class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/221778038874" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="cgv.html">CGV</a></li></ul></nav>
+    <div class="footer-brand">
+      <div style="font-family:var(--m-display);font-size:1.5rem;font-weight:800;margin-bottom:.9rem">Sen<span style="color:var(--m-safran)">·</span>Marché</div>
+      <p style="font-size:.84rem;color:var(--stone);line-height:1.65;max-width:240px;margin-bottom:1.25rem">Des articles sélectionnés et vérifiés, payés à la récupération.</p>
+      <div class="pay-tags"><span class="pay-tag">Wave</span><span class="pay-tag">Orange Money</span><span class="pay-tag">Espèces</span></div>
+    </div>
+    <nav class="footer-col"><h4>Univers</h4><ul><li><a href="mode.html">Mode</a></li><li><a href="fille.html">Fille</a></li><li><a href="sport.html">Sport</a></li><li><a href="maison.html">Maison</a></li><li><a href="catalogue.html">Catalogue</a></li></ul></nav>
+    <nav class="footer-col"><h4>Compte</h4><ul><li><a href="compte.html">Mon compte</a></li><li><a href="panier.html">Panier</a></li><li><a href="favoris.html">Favoris</a></li><li><a href="connexion.html">Connexion</a></li></ul></nav>
+    <nav class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/221778038874" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="demande-speciale.html">Demande spéciale</a></li><li><a href="cgv.html">CGV</a></li></ul></nav>
   </div>
   <div class="footer-bottom"><p>© 2026 SenMarché</p><a href="cgv.html">Conditions générales</a></div>
 </footer>
@@ -181,12 +231,12 @@ button{cursor:pointer;font-family:inherit}
 const $ = id => document.getElementById(id);
 const esc = s => s == null ? '' : String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const P = new URLSearchParams(location.search);
-const UNI = { mode: 'Mode', feugjay: 'Feug Jay', maison: 'Maison' };
+const UNI = { mode: 'Mode', fille: 'Fille', sport: 'Sport', maison: 'Maison', feugjay: 'Feug Jay' };
 const S = { cats: P.get('cat') ? [+P.get('cat')] : [], unis: [], etats: [], min: null, max: null, stock: true, sort: 'recent', q: P.get('q') || '', shown: 12 };
 let ARTS = [], CATS = [], catName = {}, HC = {}, lastKey = null, lastShown = 0;
 const card = a => HC[a.reference] || (HC[a.reference] = SE.productCard(a));
 
-const univers = id => { const n = (catName[id] || '').toLowerCase(); return /feug/.test(n) ? 'feugjay' : /maison/.test(n) ? 'maison' : /mode|fille|sport|v[eê]tement|homme|femme|enfant/.test(n) ? 'mode' : 'autre'; };
+const univers = id => { const n = (catName[id] || '').toLowerCase(); return /feug/.test(n) ? 'feugjay' : /maison/.test(n) ? 'maison' : /fille/.test(n) ? 'fille' : /sport/.test(n) ? 'sport' : /mode|v[eê]tement|homme|femme|enfant/.test(n) ? 'mode' : 'autre'; };
 const seconde = a => /feug/i.test(catName[a.categorie_id] || '') || (!!a.etat && !/neuf/i.test(a.etat));
 const inStock = a => (a.quantite || 0) > 0 && a.etat !== 'Vendu';
 
@@ -258,10 +308,11 @@ function toggle(arr, v, on) { return on ? [...arr, v] : arr.filter(x => x !== v)
 async function boot() {
   await new Promise(r => setTimeout(r, 50));
   [ARTS, CATS] = await Promise.all([SE.Articles.load(), SE.Categories.load()]);
+    CATS.forEach(x => { if (/^vetements$/i.test(x.nom)) x.nom = 'Vêtements'; });
   CATS.forEach(c => catName[c.id] = c.nom);
 
   const cc = c => ARTS.filter(a => a.categorie_id === c.id && (!S.stock || inStock(a))).length;
-  $('f-cat').innerHTML = CATS.filter(c => cc(c) > 0).map(c => `<label class="fo"><input type="checkbox" data-c="${c.id}"> ${esc(c.emoji || '')} ${esc(c.nom)}<span class="n">${cc(c)}</span></label>`).join('') || '<span style="color:var(--stone)">Aucune catégorie</span>';
+  $('f-cat').innerHTML = CATS.filter(c => cc(c) > 0).map(c => `<label class="fo"><input type="checkbox" data-c="${c.id}"> ${esc(c.nom)}<span class="n">${cc(c)}</span></label>`).join('') || '<span style="color:var(--stone)">Aucune catégorie</span>';
 
   const uc = {}; ARTS.forEach(a => { const u = univers(a.categorie_id); if (UNI[u]) uc[u] = (uc[u] || 0) + 1; });
   const us = Object.keys(UNI).filter(u => uc[u]);

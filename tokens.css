@@ -105,3 +105,10 @@ body[data-univers="maison"] .hero-s{background:var(--bg2)!important}
   .footer-col a{display:inline-block;padding:.2rem 0}
   .footer-bottom{flex-direction:column;gap:.4rem}
 }
+
+/* Visuel de remplacement des articles sans photo (remplace les images placehold.co) */
+.p-image-wrap{position:relative}
+.p-ph{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:.35rem;overflow:hidden;background:linear-gradient(150deg,color-mix(in srgb,hsl(var(--h,345) 55% 55%) 30%,var(--card2)),color-mix(in srgb,hsl(var(--h,345) 55% 55%) 9%,var(--card)))}
+.p-ph::before{content:"";position:absolute;width:75%;aspect-ratio:1;border-radius:50%;right:-20%;top:-16%;border:1px solid color-mix(in srgb,hsl(var(--h,345) 55% 60%) 38%,transparent)}
+.p-ph b{font:800 clamp(3rem,9vw,5.2rem)/1 var(--m-display,var(--ff-d));font-style:italic;color:color-mix(in srgb,hsl(var(--h,345) 60% 62%) 78%,var(--ink));position:relative}
+.p-ph i{font:600 .72rem var(--m-body,var(--ff-b));font-style:normal;color:var(--stone);letter-spacing:.02em;position:relative}

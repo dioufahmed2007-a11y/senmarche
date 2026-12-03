@@ -180,6 +180,12 @@ SE.Categories = {
    - vêtements : bouton "Choisir la taille" (renvoie à la page produit)
    - autres articles : bouton "Ajouter"
 */
+SE.phSwap = img => {
+  img.onerror = null;
+  const s = document.createElement('span'); s.className = 'p-ph'; s.style.setProperty('--h', img.dataset.h || 345);
+  s.innerHTML = '<b></b><i>Photo bientôt</i>'; s.firstChild.textContent = img.dataset.mk || '?';
+  img.replaceWith(s);
+};
 SE.productCard = a => {
   const E = SE.esc, ref = E(a.reference), nom = E(a.nom);
   const prix   = a.prix_vente_fcfa || 0;
@@ -192,19 +198,22 @@ SE.productCard = a => {
   const isWish = SE.Wishlist.has(a.reference);
   const inCart = SE.Cart.has(a.reference);
   const photo  = E(SE.imgUrl(a.photo_url, 600));
+  const isPh   = !a.photo_url || /placehold\.co|placeholder\.com|dummyimage\.com/i.test(a.photo_url);
+  const mark   = (a.nom || '?').trim().charAt(0).toUpperCase();
+  const hue    = [345, 160, 225, 28, 350][(String(a.categorie_id || '') + (a.nom || '')).split('').reduce((s, ch) => s + ch.charCodeAt(0), 0) % 5];
+  const phHTML = `<span class="p-ph" style="--h:${hue}"><b>${E(mark)}</b><i>Photo bientôt</i></span>`;
   const link   = 'produit.html?ref=' + encodeURIComponent(a.reference);
   const linkBtn = 'display:flex;align-items:center;justify-content:center;text-decoration:none';
   const cartBtn = isOut
     ? `<a class="p-action p-action--out" href="${link}" style="${linkBtn}">Voir l’article</a>`
     : SE.needsSize(a)
       ? `<a class="p-action" href="${link}" style="${linkBtn}">Choisir la taille</a>`
-      : `<button class="p-action ${inCart?'added':''}" data-cart-add="${ref}">${inCart ? '✓ Dans le panier' : '🛒 Ajouter'}</button>`;
+      : `<button class="p-action ${inCart?'added':''}" data-cart-add="${ref}">${inCart ? '✓ Dans le panier' : 'Ajouter au panier'}</button>`;
 
   return `
     <article class="p-card${isOut?' p-card--out':''}">
       <a href="${link}" class="p-image-wrap" aria-label="${nom}">
-        <img src="${photo}" alt="${nom}" loading="lazy"
-             onerror="this.onerror=null;this.src='https://placehold.co/600x600?text=SenMarch%C3%A9'">
+        ${isPh ? phHTML : `<img src="${photo}" alt="${nom}" loading="lazy" data-mk="${E(mark)}" data-h="${hue}" onerror="SE.phSwap(this)">`}
         ${isOut?'<div class="p-out-overlay"><span class="p-out-label">Rupture de stock</span></div>':''}
         <div class="p-badges">
           ${reduc>0?`<span class="p-badge discount">-${reduc}%</span>`:''}
