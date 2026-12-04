@@ -1,9 +1,9 @@
 window.SE_IMAGES = {
   hero:          'hero-boutique-crop.jpg',
-  tileMode:      'cat-tenues.jpg',
+  tileMode:      'home-mode.jpg',
   tileMaison:    'tile-maison.jpg',
   tileFille:     'tile-fille.jpg',
-  tileSport:     'sport-4.jpg',
+  tileSport:     'home-sport.jpg',
   tileCatalogue: 'hero-catalogue-crop.jpg',
   heroMode:      'hero-mode-crop.jpg',
   heroMaison:    'hero-maison.jpg',
@@ -11,9 +11,9 @@ window.SE_IMAGES = {
   apropos:       'hero-silhouette-crop.jpg',
   steps:         'hero-silhouette-crop.jpg',
   story:         'fille-hero.jpg',
-  storyB:        'hero-maison.jpg',
+  storyB:        'home-story.jpg',
   temo:          'hero-boutique-crop.jpg',
-  trust:         'hero-silhouette-crop.jpg',
+  trust:         'home-trust.jpg',
   catalogueBg:   'hero-boutique-crop.jpg',
   arrivalsCta:   'tile-fille.jpg',
 };

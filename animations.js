@@ -333,7 +333,7 @@
      INIT
   ───────────────────────────────────────────────────────── */
   function init() {
-    initSplash();
+    /* animation d'entrée déplacée dans intro.js : accueil seulement, première visite */
     document.documentElement.style.visibility = '';
     fadeIn();
     initHeader();

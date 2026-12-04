@@ -136,3 +136,23 @@
   const load = () => { const s = document.createElement('script'); s.src = 'motion.js'; s.defer = true; document.body.appendChild(s); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
 })();
+
+/* Animation d'entrée : accueil uniquement, première visite (ou ?intro pour la revoir) */
+(function () {
+  try {
+    const path = location.pathname.replace(/\/+$/, '');
+    const home = path === '' || /\/index(\.html)?$/.test(path);
+    if (!home) return;
+    const force = /[?&]intro\b/.test(location.search);
+    if (!force && localStorage.getItem('se_intro_v1')) return;
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches || /bot|crawl|spider|lighthouse/i.test(navigator.userAgent)) return;
+    localStorage.setItem('se_intro_v1', '1');
+    const st = document.createElement('style');
+    st.textContent = 'html.se-intro-pre::before{content:"";position:fixed;inset:0;background:#08090E;z-index:99998}';
+    (document.head || document.documentElement).appendChild(st);
+    document.documentElement.classList.add('se-intro-pre');
+    setTimeout(() => document.documentElement.classList.remove('se-intro-pre'), 6000);   // filet de sécurité
+    const s = document.createElement('script'); s.src = 'intro.js';
+    (document.head || document.documentElement).appendChild(s);
+  } catch (e) {}
+})();
