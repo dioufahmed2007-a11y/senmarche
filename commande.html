@@ -273,12 +273,7 @@ body{--bd2:color-mix(in srgb,var(--ink) 14%,transparent)}
 
 <nav class="nav" id="nav">
   <a href="index.html" class="nav-logo">Sen<span style="color:var(--m-acc-bissap,var(--or))">·</span>Marché</a>
-  <ul class="nav-links">
-    <li><a href="mode.html">Mode</a></li>
-    <li><a href="maison.html">Maison</a></li><li><a href="fille.html">Fille</a></li><li><a href="sport.html">Sport</a></li>
-    <li><a href="catalogue.html">Catalogue</a></li>
-    <li><a href="collections.html">Collections</a></li>
-  </ul>
+  <ul class="nav-links"><li><a href="mode.html">Mode</a></li><li><a href="maison.html">Maison</a></li><li><a href="fille.html">Fille</a></li><li><a href="sport.html">Sport</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="collections.html">Collections</a></li></ul>
   <div class="nav-right">
     <a href="favoris.html" class="nav-icon" aria-label="Favoris">
       <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -303,6 +298,19 @@ body{--bd2:color-mix(in srgb,var(--ink) 14%,transparent)}
   
   <div id="content" style="display:none"></div>
 </main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div style="font-family:var(--m-display);font-size:1.5rem;font-weight:800;margin-bottom:.9rem">Sen<span style="color:var(--m-safran)">·</span>Marché</div>
+      <p style="font-size:.84rem;color:var(--stone);line-height:1.65;max-width:240px;margin-bottom:1.25rem">Des articles sélectionnés et vérifiés, payés à la récupération.</p>
+      <div class="pay-tags"><span class="pay-tag">Wave</span><span class="pay-tag">Orange Money</span><span class="pay-tag">Espèces</span></div>
+    </div>
+    <nav class="footer-col"><h4>Univers</h4><ul><li><a href="mode.html">Mode</a></li><li><a href="fille.html">Fille</a></li><li><a href="sport.html">Sport</a></li><li><a href="maison.html">Maison</a></li><li><a href="catalogue.html">Catalogue</a></li></ul></nav>
+    <nav class="footer-col"><h4>Compte</h4><ul><li><a href="compte.html">Mon compte</a></li><li><a href="panier.html">Panier</a></li><li><a href="favoris.html">Favoris</a></li><li><a href="connexion.html">Connexion</a></li></ul></nav>
+    <nav class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/221778038874" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="demande-speciale.html">Demande spéciale</a></li><li><a href="cgv.html">CGV</a></li></ul></nav>
+  </div>
+  <div class="footer-bottom"><p>© 2026 SenMarché</p><a href="cgv.html">Conditions générales</a></div>
+</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
