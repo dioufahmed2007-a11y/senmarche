@@ -95,11 +95,17 @@ SE.Articles = {
   cache: null,
   _loading: null,
 
+  /* Cache persistant : la liste s'affiche tout de suite aux pages suivantes, puis se met à jour en arrière-plan */
+  _ls(){ try { const o = JSON.parse(localStorage.getItem('se_art_v1') || 'null'); return o && Array.isArray(o.d) && o.d.length && Date.now() - o.t < 180000 ? o.d : null; } catch(e){ return null; } },
   async load(force=false){
     if (this.cache && !force) return this.cache;
+    if (!force){ const c = this._ls(); if (c){ this.cache = c; if (!this._loading) this._net().catch(()=>{}); return c; } }
+    return this._net();
+  },
+  _net(){
     if (this._loading) return this._loading;
     this._loading = (async () => {
-      if (!SE.sb){ this.cache = []; return []; }
+      if (!SE.sb){ this.cache = this.cache || []; return this.cache; }
       try {
         const { data, error } = await SE.sb
           .from('articles')
@@ -110,13 +116,14 @@ SE.Articles = {
           .order('quantite', { ascending: false })   // articles en stock d'abord
           .order('updated_at', { ascending: false })
           .limit(1000);
-        if (error){ console.error('Articles load:', error); this.cache = []; return []; }
+        if (error){ console.error('Articles load:', error); this.cache = this.cache || []; return this.cache; }
         this.cache = data || [];
+        try { localStorage.setItem('se_art_v1', JSON.stringify({ t: Date.now(), d: this.cache })); } catch(e){}
         return this.cache;
       } catch(e){
         console.error('Articles load error:', e);
-        this.cache = [];
-        return [];
+        this.cache = this.cache || [];
+        return this.cache;
       } finally {
         this._loading = null;
       }
@@ -154,11 +161,13 @@ SE.Categories = {
 
   async load(){
     if (this.cache) return this.cache;
+    try { const o = JSON.parse(localStorage.getItem('se_cat_v1') || 'null'); if (o && Array.isArray(o.d) && o.d.length && Date.now() - o.t < 600000){ this.cache = o.d; return this.cache; } } catch(e){}
     if (!SE.sb){ this.cache = []; return []; }
     try {
       const { data, error } = await SE.sb.from('categories').select('*').order('nom');
       if (error){ console.error(error); this.cache = []; return []; }
       this.cache = data || [];
+      try { localStorage.setItem('se_cat_v1', JSON.stringify({ t: Date.now(), d: this.cache })); } catch(e){}
       return this.cache;
     } catch(e){ console.error(e); this.cache = []; return []; }
   },
@@ -556,6 +565,7 @@ SE.Commandes = {
           }
         }
 
+        try { localStorage.removeItem('se_art_v1'); } catch(e){} SE.Articles.cache = null;
         // Invalide le cache articles pour que les autres clients voient le nouvel état
         SE.Articles.cache = null;
 

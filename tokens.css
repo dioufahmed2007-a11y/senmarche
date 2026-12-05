@@ -116,3 +116,8 @@ body[data-univers="maison"] .hero-s{background:var(--bg2)!important}
 /* En-tête de page : trait de couleur + ombre nette sous l'en-tête, pour bien le séparer du contenu (toutes les pages d'univers) */
 .hero-s{position:relative;z-index:2;box-shadow:0 3px 0 var(--pt-acc,var(--m-acc-bissap,var(--or))),0 30px 46px -28px rgba(0,0,0,.75)!important}
 :root[data-se-theme="light"] .hero-s{box-shadow:0 3px 0 var(--pt-acc,var(--m-acc-bissap,var(--or))),0 26px 40px -28px rgba(70,45,25,.4)!important}
+
+/* Navigation plus fluide : fondu entre les pages (navigateurs récents ; ignoré ailleurs) */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}

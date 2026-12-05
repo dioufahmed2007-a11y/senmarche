@@ -54,3 +54,19 @@
 
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initMotion); else initMotion();
 })();
+
+/* Préchargement des pages : dès qu'on touche ou survole un lien interne, la page est demandée en avance */
+(function () {
+  const c = navigator.connection || {};
+  if (c.saveData || /2g/.test(c.effectiveType || '')) return;
+  const done = new Set(); let timer;
+  const prefetch = a => {
+    if (a.target === '_blank' || a.hasAttribute('download')) return;
+    let u; try { u = new URL(a.href, location.href); } catch (e) { return; }
+    if (u.origin !== location.origin || !/(\.html|\/)$/.test(u.pathname) || (u.pathname === location.pathname && u.search === location.search)) return;
+    const k = u.pathname + u.search; if (done.has(k)) return; done.add(k);
+    const l = document.createElement('link'); l.rel = 'prefetch'; l.href = u.href; document.head.appendChild(l);
+  };
+  document.addEventListener('touchstart', e => { const a = e.target.closest && e.target.closest('a[href]'); if (a) prefetch(a); }, { passive: true, capture: true });
+  document.addEventListener('mouseover', e => { const a = e.target.closest && e.target.closest('a[href]'); if (!a) return; clearTimeout(timer); timer = setTimeout(() => prefetch(a), 65); }, { passive: true });
+})();

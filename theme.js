@@ -133,7 +133,7 @@
 /* Chargement du système d'animations sur toutes les pages */
 (function () {
   if (window.__seMotionLoader) return; window.__seMotionLoader = true;
-  const load = () => { const s = document.createElement('script'); s.src = 'motion.js'; s.defer = true; document.body.appendChild(s); };
+  const load = () => { const s = document.createElement('script'); s.src = 'motion.js'; s.defer = true; document.body.appendChild(s); const m = document.createElement('script'); m.src = 'mobile-nav.js'; m.defer = true; document.body.appendChild(m); };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', load); else load();
 })();
 
