@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 300" width="300" height="300"><defs>
+<linearGradient id="kr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DDB07C"/><stop offset="1" stop-color="#BC8A58"/></linearGradient>
+<linearGradient id="krt" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#E8C595"/><stop offset="1" stop-color="#D9AC78"/></linearGradient>
+<linearGradient id="nt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2E8B63"/><stop offset="1" stop-color="#0E5A44"/></linearGradient>
+<linearGradient id="cn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFD25A"/><stop offset="1" stop-color="#F2A900"/></linearGradient>
+<filter id="sh" x="-25%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="10" stdDeviation="9" flood-color="#4a2f0f" flood-opacity=".25"/></filter>
+<filter id="sh2" x="-25%" y="-20%" width="150%" height="160%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#2a1a08" flood-opacity=".28"/></filter>
+</defs>
+<defs><linearGradient id="bgB" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#A31941"/><stop offset="1" stop-color="#650E27"/></linearGradient></defs>
+<rect width="300" height="300" fill="url(#bgB)"/>
+<g fill="none" stroke="#fff" opacity=".1" stroke-width="2"><circle cx="0" cy="0" r="60"/><circle cx="0" cy="0" r="95"/><circle cx="300" cy="300" r="70"/><circle cx="300" cy="300" r="110"/></g>
+<path d="M250 42 Q250 52 260 52 Q250 52 250 62 Q250 52 240 52 Q250 52 250 42Z" fill="#FFD25A" opacity="0.9"/><path d="M46 238 Q46 246 54 246 Q46 246 46 254 Q46 246 38 246 Q46 246 46 238Z" fill="#FFD25A" opacity="0.7"/><g transform="rotate(-9 150 160)" filter="url(#sh)"><path d="M150 18 C150 4 168 -2 184 6" fill="none" stroke="#F6EDDA" stroke-width="4" stroke-linecap="round"/>
+<rect x="66" y="52" width="168" height="206" rx="20" fill="#FBF4E4"/><circle cx="150" cy="84" r="11" fill="#7A1230"/><circle cx="150" cy="84" r="11" fill="none" stroke="#E5D8BC" stroke-width="3"/>
+<text x="150" y="150" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="17" letter-spacing="5" fill="#7A6850">PRIX</text>
+<text x="150" y="196" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="900" font-size="46" fill="#8B1538">JUSTE</text>
+<rect x="98" y="214" width="104" height="3" rx="1.5" fill="#E5D8BC"/><text x="150" y="238" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#7A6850">0 F d’avance</text></g><g filter="url(#sh2)"><rect x="196" y="272" width="64" height="10" fill="#D68E00"/><ellipse cx="228" cy="272" rx="32" ry="10" fill="url(#cn)" stroke="#C07F00" stroke-width="1"/></g><g filter="url(#sh2)"><rect x="196" y="261" width="64" height="10" fill="#D68E00"/><ellipse cx="228" cy="261" rx="32" ry="10" fill="url(#cn)" stroke="#C07F00" stroke-width="1"/></g><g filter="url(#sh2)"><rect x="196" y="250" width="64" height="10" fill="#D68E00"/><ellipse cx="228" cy="250" rx="32" ry="10" fill="url(#cn)" stroke="#C07F00" stroke-width="1"/></g></svg>

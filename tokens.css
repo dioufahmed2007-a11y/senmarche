@@ -112,3 +112,7 @@ body[data-univers="maison"] .hero-s{background:var(--bg2)!important}
 .p-ph::before{content:"";position:absolute;width:75%;aspect-ratio:1;border-radius:50%;right:-20%;top:-16%;border:1px solid color-mix(in srgb,hsl(var(--h,345) 55% 60%) 38%,transparent)}
 .p-ph b{font:800 clamp(3rem,9vw,5.2rem)/1 var(--m-display,var(--ff-d));font-style:italic;color:color-mix(in srgb,hsl(var(--h,345) 60% 62%) 78%,var(--ink));position:relative}
 .p-ph i{font:600 .72rem var(--m-body,var(--ff-b));font-style:normal;color:var(--stone);letter-spacing:.02em;position:relative}
+
+/* En-tête de page : trait de couleur + ombre nette sous l'en-tête, pour bien le séparer du contenu (toutes les pages d'univers) */
+.hero-s{position:relative;z-index:2;box-shadow:0 3px 0 var(--pt-acc,var(--m-acc-bissap,var(--or))),0 30px 46px -28px rgba(0,0,0,.75)!important}
+:root[data-se-theme="light"] .hero-s{box-shadow:0 3px 0 var(--pt-acc,var(--m-acc-bissap,var(--or))),0 26px 40px -28px rgba(70,45,25,.4)!important}
