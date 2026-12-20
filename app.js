@@ -491,7 +491,7 @@ SE.Auth = {
 };
 
 /* ──────────────────────────────────────────────────────────────
-   COMMANDES — écrit dans ta table `commandes` existante
+   COMMANDES, écrit dans ta table `commandes` existante
    Colonnes : numero, client_id, client_nom, client_tel, client_email,
               articles_json, sous_total, remise_fidelite, frais_livraison,
               total_ttc, mode_livraison, adresse_livraison, statut, notes
@@ -609,7 +609,7 @@ SE.Commandes = {
 };
 
 /* ──────────────────────────────────────────────────────────────
-   DEMANDES SPÉCIALES — écrit dans `demandes_speciales`
+   DEMANDES SPÉCIALES, écrit dans `demandes_speciales`
 */
 SE.Demandes = {
   async create(demande){
@@ -716,7 +716,7 @@ SE.initCart = () => {
 /* ──────────────────────────────────────────────────────────────
    REVEAL ON SCROLL
 */
-SE.initReveal = () => {
+SE.initReveal = () => { return;
   if (!('IntersectionObserver' in window)) return;
   const io = new IntersectionObserver(entries => {
     entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
@@ -731,8 +731,8 @@ SE.initReveal = () => {
 */
 SE.greeting = () => {
   const h = new Date().getHours();
-  if (h < 6)  return 'Bonne nuit — SenMarché veille';
-  if (h < 12) return 'Bonjour — bienvenue à Thiès';
+  if (h < 6)  return 'Bonne nuit, SenMarché veille';
+  if (h < 12) return 'Bonjour, bienvenue à Thiès';
   if (h < 17) return 'Bon après-midi';
   if (h < 21) return 'Bonsoir';
   return 'Bonne soirée';
@@ -817,7 +817,7 @@ SE.OrderNotif = {
   showBigNotif({numero, newStatut}){
     const info = this.STATUT_MESSAGES[newStatut];
     if (!info) return;
-    try { if (document.hidden && window.Notification && Notification.permission === 'granted' && localStorage.getItem('se_pref_notif') !== '0') new Notification('SenMarché — ' + info.title, { body: 'Commande ' + numero + ' : ' + info.msg, icon: 'icon-192.png' }); } catch (e) {}
+    try { if (document.hidden && window.Notification && Notification.permission === 'granted' && localStorage.getItem('se_pref_notif') !== '0') new Notification('SenMarché, ' + info.title, { body: 'Commande ' + numero + ' : ' + info.msg, icon: 'icon-192.png' }); } catch (e) {}
 
     const overlay = document.createElement('div');
     overlay.style.cssText = `

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Produit — SenMarché</title>
+<title>Produit | SenMarché</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="font-archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -158,7 +158,7 @@ form.f{display:grid;gap:.8rem;max-width:520px;margin-top:1rem}
 .sg-calc label{display:block;font-weight:700;margin-bottom:.5rem}
 .sg-calc input{width:100%;box-sizing:border-box;font:inherit;padding:.8rem 1rem;border:1.5px solid rgba(0,0,0,.2);border-radius:10px}
 #sg-res{margin-top:.8rem;font-size:1.05rem}
-.sg-note{margin:1.2rem 0 .8rem;padding:.9rem 1rem;border-left:4px solid var(--or,#c1121f);background:rgba(0,0,0,.04);border-radius:8px;line-height:1.5}
+.sg-note{margin:1.2rem 0 .8rem;padding:.9rem 1rem;border:1px solid var(--or,#c1121f);background:rgba(0,0,0,.04);border-radius:8px;line-height:1.5}
 .sg-wa{display:inline-block;font-weight:700;text-decoration:underline}
 @media(max-width:700px){.sg-grid{grid-template-columns:1fr}}
 .ld{max-width:1100px;margin:2.2rem auto 0;padding:0 clamp(1rem,4vw,2rem)}
@@ -166,7 +166,7 @@ form.f{display:grid;gap:.8rem;max-width:520px;margin-top:1rem}
 .ld p{line-height:1.7;margin:0 0 .9rem;max-width:760px}
 .kb{max-width:1100px;margin:1.8rem auto 0;padding:0 clamp(1rem,4vw,2rem)}
 .kb h2{font-family:var(--ff-d);font-size:1.3rem;margin:0 0 .8rem}
-.kb p{line-height:1.7;margin:0 0 .7rem;max-width:760px;padding-left:1rem;border-left:3px solid var(--or,#c1121f)}
+.kb p{line-height:1.7;margin:0 0 .7rem;max-width:760px;padding-left:1rem;border:1px solid var(--or,#c1121f)}
 .gn{margin:1rem 0 0;font-size:.9rem;opacity:.8;line-height:1.5}
 .gh{margin:1.2rem 0 .5rem;font-size:1rem}.gh:first-child{margin-top:0}
 </style>
@@ -314,7 +314,7 @@ async function load() {
     const link = cl.includes('fille') ? (/soins?\b/.test(cl) ? 'soins.html' : /cosm|gloss|maquillage|l[eè]vres/.test(cl) ? 'cosmetiques.html' : /abaya|voile|tendance|robe|[ée]l[ée]gance/.test(cl) ? 'tenues.html' : 'fille.html') : cl.includes('maison') ? 'maison.html' : cl.includes('sport') ? 'sport.html' : cl.includes('mode') ? 'mode.html' : 'catalogue.html';
     $('c-cat').innerHTML = `<a href="${link}">${esc(cat)}</a>`;
     $('c-name').textContent = a.nom;
-    document.title = a.nom + ' — SenMarché';
+    document.title = a.nom + ', SenMarché';
 
     const qte = a.quantite || 0, out = qte <= 0, etat = a.etat || '';
     const neuf = /neuf/i.test(etat), seconde = cl.includes('feug') || (etat && !neuf);

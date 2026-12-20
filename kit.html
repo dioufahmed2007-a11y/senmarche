@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Compose ton kit — SenMarché Sport</title>
+<title>Compose ton kit | SenMarché Sport</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="tokens.css">
@@ -32,7 +32,7 @@ body.dark,html.dark body{--ac:#E5383B;--ac-on:#1a0a10}
 .btn.ghost{background:none;color:var(--muted);padding-left:0}
 .rnav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
 .load{text-align:center;margin:auto;padding:40px 0}
-.drop{width:46px;height:46px;margin:0 auto 18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ac);animation:pulse 1.2s ease-in-out infinite}
+.drop{width:46px;height:46px;margin:0 auto 18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ac);}
 @keyframes pulse{50%{transform:rotate(-45deg) scale(1.25);opacity:.6}}
 .tabs{display:flex;gap:8px;margin:6px 0 18px}
 .tab{flex:1;font:inherit;font-weight:600;color:var(--ink);border:1.5px solid var(--border);border-radius:99px;padding:11px;background:var(--card);cursor:pointer}
@@ -44,13 +44,13 @@ body.dark,html.dark body{--ac:#E5383B;--ac-on:#1a0a10}
 .stp .no{font-size:.75rem;color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .stp b{display:block;color:var(--ink);margin:2px 0}
 .stp small{display:block;color:var(--muted);line-height:1.45;margin-top:4px}
-.stp.na{border-style:dashed;border-left:4px solid var(--border)}
+.stp.na{border-style:dashed;border:1px solid var(--border)}
 .tot{display:flex;justify-content:space-between;font-weight:700;color:var(--ink);margin:16px 0}
 .plan{background:color-mix(in srgb,var(--ac) 8%,var(--card));border-radius:var(--r16,16px);padding:14px 16px;margin:6px 0 4px}.plan p{margin:6px 0 0;font-size:.9rem}
 .rt{width:100%;box-sizing:border-box}#v{min-width:0}.tot{gap:1rem}
 .chip{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ink);margin:0 6px 6px 0}.trail{margin:0 0 10px}
 .opt.pop{animation:pop .55s ease}@keyframes pop{40%{transform:translateY(-6px) scale(1.03)}100%{transform:scale(1.01)}}
-.stp{border-left:4px solid var(--ac)}.ph{width:84px;height:84px;flex:none;border-radius:var(--r8,10px);display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:color-mix(in srgb,var(--ac) 10%,var(--card))}.stp img{flex:none}
+.stp{border:1px solid var(--ac)}.ph{width:84px;height:84px;flex:none;border-radius:var(--r8,10px);display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:color-mix(in srgb,var(--ac) 10%,var(--card))}.stp img{flex:none}
 .row{flex-direction:column}.row .btn{width:100%;text-align:center;box-sizing:border-box;white-space:normal;line-height:1.25}
 .hero{background:linear-gradient(155deg,color-mix(in srgb,var(--ac) 16%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--ac) 20%,transparent);border-radius:26px;padding:30px 22px 22px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:color-mix(in srgb,var(--ac) 14%,transparent)}
@@ -71,7 +71,7 @@ body.dark,html.dark body{--ac:#E5383B;--ac-on:#1a0a10}
 </head>
 <body>
 <main class="rt">
-  <div class="rt-top"><a href="sport.html">← Sport</a><span id="cnt" style="color:var(--muted);font-size:.85rem"></span></div>
+  <div class="rt-top"><a href="sport.html">Sport</a><span id="cnt" style="color:var(--muted);font-size:.85rem"></span></div>
   <div class="bar"><i id="bar"></i></div>
   <div id="v"></div>
 </main>
@@ -112,14 +112,14 @@ body.dark,html.dark body{--ac:#E5383B;--ac-on:#1a0a10}
   const setBar = () => { $('bar').style.width = Math.round(qi / (Q.length + 1) * 100) + '%'; $('cnt').textContent = qi > 0 && qi <= Q.length ? 'Question ' + qi + ' / ' + Q.length : ''; };
   function intro() {
     qi = 0; setBar();
-    $('v').innerHTML = `<div class="scr hero"><span class="kick">SENMARCHÉ · SPORT</span><h1>Compose<br><i>ton kit</i></h1>
+    $('v').innerHTML = `<div class="scr hero"><span class="kick">SENMARCHÉ, SPORT</span><h1>Compose<br>ton kit</h1>
       <p>Ton sport, ton niveau, ton budget : on te compose l’équipement qu’il te faut avec les produits en stock, et tu ajoutes tout au panier d’un coup.</p>
       <div class="pills"><span>1 minute</span><span>Sans compte</span><span>Prix en FCFA</span></div><button class="btn big" id="go">Commencer</button></div>`;
     $('go').onclick = () => { qi = 1; ask(); };
   }
   function ask() {
     const q = Q[qi - 1]; setBar();
-    $('v').innerHTML = `<div class="scr"><h2>${esc(q.t)}</h2>${q.o.map(([k, l]) => `<button type="button" class="opt${ans[q.k] === k ? ' on' : ''}" data-k="${k}">${esc(l)}</button>`).join('')}<div class="rnav"><button class="btn ghost" id="bk">← Retour</button></div></div>`;
+    $('v').innerHTML = `<div class="scr"><h2>${esc(q.t)}</h2>${q.o.map(([k, l]) => `<button type="button" class="opt${ans[q.k] === k ? ' on' : ''}" data-k="${k}">${esc(l)}</button>`).join('')}<div class="rnav"><button class="btn ghost" id="bk">Retour</button></div></div>`;
     $('bk').onclick = () => { qi--; qi ? ask() : intro(); };
     document.querySelectorAll('.opt').forEach(b => b.onclick = () => { if (lock) return; lock = 1; ans[q.k] = b.dataset.k; document.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', o === b)); b.classList.add('pop');
       setTimeout(() => { lock = 0; qi < Q.length ? (qi++, ask()) : result(); }, 580); });
@@ -151,7 +151,7 @@ body.dark,html.dark body{--ac:#E5383B;--ac-on:#1a0a10}
   }
   function done(n, total) {
     $('bar').style.width = '100%';
-    $('v').innerHTML = `<div class="scr" style="text-align:center"><div class="ok">✓</div><h2>Ton kit est dans ton panier</h2><p>${n} produit${n > 1 ? 's' : ''} · ${fmt(total)}. Il ne te reste qu’à passer commande.</p>
+    $('v').innerHTML = `<div class="scr" style="text-align:center"><div class="ok">✓</div><h2>Ton kit est dans ton panier</h2><p>${n} produit${n > 1 ? 's' : ''}, ${fmt(total)}. Il ne te reste qu’à passer commande.</p>
       <div class="row"><a class="btn" href="panier.html">Voir mon panier et commander</a></div><div class="rnav" style="justify-content:center"><a class="btn ghost" href="sport.html">Continuer mes achats</a></div></div>`;
   }
   (async () => { try { await new Promise(r => setTimeout(r, 50)); await load(); } catch (e) {} intro(); })();

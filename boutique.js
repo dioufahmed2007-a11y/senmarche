@@ -24,7 +24,7 @@ const comps = (p, all) => { const d = norm(p.description || ''); return all.filt
 const isPack = (a, all) => PACK.test(a.nom || '') || (/ensemble/i.test(a.nom || '') && comps(a, all).length >= 2);
 function packHtml(p, all) {
   const c = comps(p, all), sum = c.reduce((t, a) => t + price(a), 0), ok = c.length >= 2 && sum > price(p);
-  return '<a class="pack" href="' + link(p) + '"><span class="pi"><img loading="lazy" src="' + E(SE.imgUrl(p.photo_url, 500)) + '" alt=""></span><span class="pt"><span class="tag">✿ Offre</span><b>' + E(p.nom) + '</b>' +
+  return '<a class="pack" href="' + link(p) + '"><span class="pi"><img loading="lazy" src="' + E(SE.imgUrl(p.photo_url, 500)) + '" alt=""></span><span class="pt"><span class="tag">Offre</span><b>' + E(p.nom) + '</b>' +
     (ok ? '<span class="cmp"><span>Séparément <s>' + SE.fprix(sum) + '</s></span><span>Ensemble <strong>' + SE.fprix(price(p)) + '</strong></span></span><span class="save">Tu économises ' + SE.fprix(sum - price(p)) + ' (' + Math.round((sum - price(p)) / sum * 100) + ' %)</span><small>Contient : ' + c.map(a => E(a.nom)).join(' + ') + '</small>' : '<span class="fp2">' + SE.fprix(price(p)) + '</span><small>' + E(p.description || '') + '</small>') + '</span></a>';
 }
 B.util = { isPack, packHtml, isDeal, pct, price, link };
@@ -43,14 +43,14 @@ const initInner = function (cfg) {
 
   $('app').innerHTML =
     '<section class="bh"><div class="pw"><div class="bc"><a href="fille.html">Fille</a><i>/</i><span>' + cfg.title + '</span></div>' +
-    '<h1>' + cfg.title + ' <em>' + cfg.em + '</em></h1><p class="lead">' + cfg.lead + '</p>' +
+    '<h1>' + cfg.title + ' ' + cfg.em + '</h1><p class="lead">' + cfg.lead + '</p>' +
     (parts ? '<div class="parts" id="parts"></div>' : '') +
     '<div class="hs"><input id="q" type="search" placeholder="' + E(cfg.placeholder || 'Chercher…') + '" autocomplete="off" aria-label="Chercher"></div></div></section>' +
     (cfg.extraHtml || '') +
     '<div class="pw" id="view"></div>' +
-    '<div id="listing" class="hid"><div class="tb" id="tb"><div class="pw"><div class="row"><button class="chip back" id="back">← Vitrine</button><div class="chips" id="chips"></div><select class="sel" id="sort" aria-label="Trier"><option value="recent">Nouveautés</option><option value="asc">Prix ↑</option><option value="desc">Prix ↓</option></select></div></div></div>' +
+    '<div id="listing" class="hid"><div class="tb" id="tb"><div class="pw"><div class="row"><button class="chip back" id="back">Vitrine</button><div class="chips" id="chips"></div><select class="sel" id="sort" aria-label="Trier"><option value="recent">Nouveautés</option><option value="asc">Prix ↑</option><option value="desc">Prix ↓</option></select></div></div></div>' +
     '<div class="pw"><p class="count" id="count"></p><div class="p-grid" id="grid"></div><div class="more hid" id="more" aria-hidden="true"></div></div></div>' +
-    '<div class="pw"><section class="cross"><div class="sec" style="margin-top:0">' + FL + '<h2>Découvre <em>aussi</em></h2></div><div class="cc">' + (cfg.cross || []).map(c => '<a class="c" href="' + c.href + '"><i>→</i><b>' + c.t + '</b><span>' + c.s + '</span></a>').join('') + '</div></section></div>';
+    '<div class="pw"><section class="cross"><div class="sec" style="margin-top:0">' + FL + '<h2>Découvre aussi</h2></div><div class="cc">' + (cfg.cross || []).map(c => '<a class="c" href="' + c.href + '"><i></i><b>' + c.t + '</b><span>' + c.s + '</span></a>').join('') + '</div></section></div>';
 
   function list() {
     const r = curRays().find(x => x.k === S.ray);
@@ -67,7 +67,7 @@ const initInner = function (cfg) {
     const v = $('view');
     if (parts && !S.part) {
       const AR = window.FilleArt ? { abayas: FilleArt.tenues, tendances: FilleArt.tendances } : {};
-      v.innerHTML = sec('Par quoi <em>commencer</em> ?', 'Choisis ta partie, tu pourras changer à tout moment.') + '<div class="cats two">' + parts.map(p => { const l = ALL.filter(a => a._p === p.k); return '<button class="cat" data-part="' + p.k + '"><div class="cat-art">' + (AR[p.k] ? AR[p.k]() : '<span class="glyph">✿</span>') + '</div><div class="cat-body"><span class="kick2">' + l.length + ' article' + (l.length > 1 ? 's' : '') + '</span><h3>' + p.t + '</h3><p>' + p.s + '</p><span class="cat-go">Choisir <small>→</small></span></div></button>'; }).join('') + '</div>';
+      v.innerHTML = sec('Par quoi <em>commencer</em> ?', 'Choisis ta partie, tu pourras changer à tout moment.') + '<div class="cats two">' + parts.map(p => { const l = ALL.filter(a => a._p === p.k); return '<button class="cat" data-part="' + p.k + '"><div class="cat-art">' + (AR[p.k] ? AR[p.k]() : '<span class="glyph">✿</span>') + '</div><div class="cat-body"><span class="kick2">' + l.length + ' article' + (l.length > 1 ? 's' : '') + '</span><h3>' + p.t + '</h3><p>' + p.s + '</p><span class="cat-go">Choisir <small></small></span></div></button>'; }).join('') + '</div>';
       v.querySelectorAll('[data-part]').forEach(b => b.onclick = () => setPart(b.dataset.part));
       return;
     }
@@ -108,9 +108,9 @@ const initInner = function (cfg) {
   }
   function unitHtml(u) {
     if (u.t === 'p') return card(u.a);
-    if (u.t === 'feat') { const a = u.a, left = a.quantite || 0; return '<div class="ban feat"><a class="im" href="' + link(a) + '"><img loading="lazy" src="' + E(SE.imgUrl(a.photo_url, 700)) + '" alt="' + E(a.nom) + '"></a><div class="tx"><span class="tag">✿ Coup de cœur</span><h3>' + E(a.nom) + '</h3><div class="fp"><b>' + SE.fprix(price(a)) + '</b>' + (isDeal(a) ? '<s>' + SE.fprix(a.prix_min_fcfa) + '</s>' : '') + '</div>' + (left > 0 && left <= 5 ? '<span class="low">Plus que ' + left + ' en stock</span>' : '') + '<a class="btn-p on-plum" href="' + link(a) + '">Je le veux</a></div></div>'; }
+    if (u.t === 'feat') { const a = u.a, left = a.quantite || 0; return '<div class="ban feat"><a class="im" href="' + link(a) + '"><img loading="lazy" src="' + E(SE.imgUrl(a.photo_url, 700)) + '" alt="' + E(a.nom) + '"></a><div class="tx"><span class="tag">Coup de cœur</span><h3>' + E(a.nom) + '</h3><div class="fp"><b>' + SE.fprix(price(a)) + '</b>' + (isDeal(a) ? '<s>' + SE.fprix(a.prix_min_fcfa) + '</s>' : '') + '</div>' + (left > 0 && left <= 5 ? '<span class="low">Plus que ' + left + ' en stock</span>' : '') + '<a class="btn-p on-plum" href="' + link(a) + '">Je le veux</a></div></div>'; }
     if (u.t === 'trust') return '<div class="ban plain"><div class="trust"><div><i>🏠</i><span><b>Retrait ou livraison</b><br>Tu choisis.</span></div><div><i>💸</i><span><b>Paiement à la récupération</b><br>Espèces, Wave ou Orange Money.</span></div><div><i>👀</i><span><b>Tu vérifies avant de payer</b><br>Zéro mauvaise surprise.</span></div></div></div>';
-    if (u.t === 'ask') return '<div class="ban cta"><h3>Tu cherches <em>autre chose</em> ?</h3><p>Une pièce, une teinte, une marque précise ? On te la déniche.</p><a class="btn-p on-plum" href="demande-speciale.html">Faire une demande spéciale</a></div>';
+    if (u.t === 'ask') return '<div class="ban cta"><h3>Tu cherches autre chose ?</h3><p>Une pièce, une teinte, une marque précise ? On te la déniche.</p><a class="btn-p on-plum" href="demande-speciale.html">Faire une demande spéciale</a></div>';
     return '';
   }
   function renderListe() {

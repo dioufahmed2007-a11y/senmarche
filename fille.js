@@ -60,9 +60,9 @@ function renderR() {
   const total = () => plan.reduce((t, x) => t + P(x.a), 0); let over = false;
   if (budget) { while (total() > budget && plan.length > 2) { const opt = plan.filter(x => x.s !== 'nettoyer' && x.s !== 'hydrater').sort((a, b) => P(b.a) - P(a.a))[0]; if (!opt) break; plan = plan.filter(x => x !== opt); } over = total() > budget; }
   const box = $q('parcours');
-  if (!plan.length) { box.innerHTML = '<div class="qcard"><h2>Je n’ai pas <em>encore</em> la routine idéale</h2><p class="lead">Ma sélection de soins se complète. Écris-nous : on te guide sur WhatsApp.</p><div class="qact"><a class="btn-p" target="_blank" rel="noopener" href="https://wa.me/221778038874?text=' + encodeURIComponent('Bonjour SenMarché, je cherche une routine de soins : ' + LAB[ans.peau] + ', ' + LAB[ans.souci]) + '">Demander conseil</a><button class="btn-g" id="again">Recommencer</button></div></div>'; $q('again').onclick = restart; return; }
+  if (!plan.length) { box.innerHTML = '<div class="qcard"><h2>Je n’ai pas encore la routine idéale</h2><p class="lead">Ma sélection de soins se complète. Écris-nous : on te guide sur WhatsApp.</p><div class="qact"><a class="btn-p" target="_blank" rel="noopener" href="https://wa.me/221778038874?text=' + encodeURIComponent('Bonjour SenMarché, je cherche une routine de soins : ' + LAB[ans.peau] + ', ' + LAB[ans.souci]) + '">Demander conseil</a><button class="btn-g" id="again">Recommencer</button></div></div>'; $q('again').onclick = restart; return; }
   const msg = 'Bonjour SenMarché, voici ma routine (' + LAB[ans.peau] + ', ' + LAB[ans.souci] + ') : ' + plan.map(x => x.a.nom).join(', ') + '. Pouvez-vous me conseiller ?';
-  box.innerHTML = '<div class="qcard"><h2>Ta routine <em>sur mesure</em></h2><p class="lead" style="margin:.3rem 0 .6rem">Pour : ' + LAB[ans.peau] + ' · ' + LAB[ans.souci] + '</p>' +
+  box.innerHTML = '<div class="qcard"><h2>Ta routine sur mesure</h2><p class="lead" style="margin:.3rem 0 .6rem">Pour : ' + LAB[ans.peau] + ' · ' + LAB[ans.souci] + '</p>' +
     plan.map(x => '<a class="step" href="produit.html?ref=' + encodeURIComponent(x.a.reference) + '" style="color:inherit;text-decoration:none"><img loading="lazy" src="' + SE.esc(SE.imgUrl(x.a.photo_url, 200)) + '" alt=""><div><small>' + NAME[x.s] + '</small><b>' + SE.esc(x.a.nom) + '</b><em>' + WHY[x.s] + '</em>' + (F(x.a).precautions ? '<em>⚠ ' + SE.esc(F(x.a).precautions) + '</em>' : '') + '<strong style="color:var(--prix)">' + SE.fprix(P(x.a)) + '</strong></div></a>').join('') +
     '<div class="qtot"><span>Total de la routine</span><b>' + SE.fprix(total()) + '</b></div>' + (over ? '<p class="qnote">Cette routine dépasse un peu ton budget : tu peux commencer par le nettoyant et la crème.</p>' : '') +
     '<div class="qact"><button class="btn-p" id="addall">Ajouter la routine au panier</button><a class="btn-g" target="_blank" rel="noopener" href="https://wa.me/221778038874?text=' + encodeURIComponent(msg) + '">Demander conseil sur WhatsApp</a><button class="btn-g" id="again">Recommencer</button></div>' +
@@ -133,28 +133,28 @@ const TITLES = { tenues: 'Tenues', cosmetiques: 'Cosmétiques', soins: 'Soins' }
 /* ── Accueil ── */
 const price = U.price, isDeal = U.isDeal, pct = U.pct, link = U.link;
 const G = [
-  { k: 'tenues', kick: 'Habits', t: 'Tenues', line: 'Abayas · Voiles · Robes', photo: 'cat-tenues.jpg', art: FilleArt.tenues, re: /abaya|voile|[ée]l[ée]gance|tendance|robe/i },
-  { k: 'soins', kick: 'Peau', t: 'Soins', line: 'Crèmes · Sérums · Routine', photo: 'cat-soins.jpg', art: FilleArt.soins, re: /soins?\b/i },
-  { k: 'cosmetiques', kick: 'Beauté', t: 'Cosmétiques', line: 'Gloss · Teint · Parfums', photo: 'cat-cosmetiques.jpg', art: FilleArt.cosmetiques, re: /cosm[ée]tique|gloss|maquillage|l[eè]vres/i }
+  { k: 'tenues', kick: 'Habits', t: 'Tenues', line: 'Abayas, Voiles, Robes', photo: 'cat-tenues.jpg', art: FilleArt.tenues, re: /abaya|voile|[ée]l[ée]gance|tendance|robe/i },
+  { k: 'soins', kick: 'Peau', t: 'Soins', line: 'Crèmes, Sérums, Routine', photo: 'cat-soins.jpg', art: FilleArt.soins, re: /soins?\b/i },
+  { k: 'cosmetiques', kick: 'Beauté', t: 'Cosmétiques', line: 'Gloss, Teint, Parfums', photo: 'cat-cosmetiques.jpg', art: FilleArt.cosmetiques, re: /cosm[ée]tique|gloss|maquillage|l[eè]vres/i }
 ];
-const cardHtml = (g, n) => '<a class="cat" href="#' + g.k + '"><div class="cat-art">' + g.art() + '<img class="ph" src="' + g.photo + '" alt="" onload="this.parentNode.classList.add(\'has-photo\')" onerror="this.remove()"></div><div class="cat-body"><span class="kick2">' + g.kick + '</span><h3>' + g.t + '</h3><p>' + g.line + '</p><span class="cat-go">Découvrir <small>' + (n ? '· ' + n : '· bientôt') + '</small> →</span></div></a>';
+const cardHtml = (g, n) => '<a class="cat" href="#' + g.k + '"><div class="cat-art">' + g.art() + '<img class="ph" src="' + g.photo + '" alt="" onload="this.parentNode.classList.add(\'has-photo\')" onerror="this.remove()"></div><div class="cat-body"><span class="kick2">' + g.kick + '</span><h3>' + g.t + '</h3><p>' + g.line + '</p><span class="cat-go">Découvrir <small>' + (n ? '· ' + n : '· bientôt') + '</small></span></div></a>';
 function phare(a) {
   const left = a.quantite || 0;
-  return '<div class="pf"><a class="im" href="' + link(a) + '"><img src="' + E(SE.imgUrl(a.photo_url, 800)) + '" alt="' + E(a.nom) + '"></a><div class="tx"><span class="tag" style="align-self:flex-start">✿ Coup de cœur</span><h2>' + E(a.nom) + '</h2><div class="fp"><b>' + SE.fprix(price(a)) + '</b>' + (isDeal(a) ? '<s>' + SE.fprix(a.prix_min_fcfa) + '</s>' : '') + '</div>' + (left > 0 && left <= 5 ? '<span class="low">Plus que ' + left + ' en stock</span>' : '') + '<a class="btn-p on-plum" style="align-self:flex-start" href="' + link(a) + '">Je le veux</a></div></div>';
+  return '<div class="pf"><a class="im" href="' + link(a) + '"><img src="' + E(SE.imgUrl(a.photo_url, 800)) + '" alt="' + E(a.nom) + '"></a><div class="tx"><span class="tag" style="align-self:flex-start">Coup de cœur</span><h2>' + E(a.nom) + '</h2><div class="fp"><b>' + SE.fprix(price(a)) + '</b>' + (isDeal(a) ? '<s>' + SE.fprix(a.prix_min_fcfa) + '</s>' : '') + '</div>' + (left > 0 && left <= 5 ? '<span class="low">Plus que ' + left + ' en stock</span>' : '') + '<a class="btn-p on-plum" style="align-self:flex-start" href="' + link(a) + '">Je le veux</a></div></div>';
 }
 async function hub() {
-  document.title = 'Fille — SenMarché';
+  document.title = 'Fille, SenMarché';
   app.innerHTML =
-    '<section class="fh"><div class="fh-in"><div><span class="kick">Univers Fille</span><h1>Pour elle, <em>avec douceur</em></h1><p class="lead">Tenues, soins et cosmétiques.</p>' +
+    '<section class="fh"><div class="fh-in"><div><span class="kick">Univers Fille</span><h1>Pour elle, avec douceur</h1><p class="lead">Tenues, soins et cosmétiques.</p>' +
     '<div class="fh-cta"><button class="btn-p on-plum" id="go-b">Découvrir</button><a class="btn-gl" href="#routine">Ma routine perso</a></div></div>' +
     '<div class="fh-art" id="hero-art"><img class="ph" src="fille-hero.jpg" alt="" onload="this.parentNode.classList.add(\'has-photo\')" onerror="this.remove()"></div></div></section>' +
-    '<div class="pw"><section class="sec" id="boutiques">' + FL + '<h2>Nos <em>boutiques</em></h2></section><div class="cats" id="cats"></div>' +
+    '<div class="pw"><section class="sec" id="boutiques">' + FL + '<h2>Nos boutiques</h2></section><div class="cats" id="cats"></div>' +
     '<div class="routine-cta"><div><b>Un souci de peau ?</b></div><a class="btn-p" href="#routine">Ma routine perso</a></div>' +
-    '<div id="pf-wrap" class="hid"><section class="sec">' + FL + '<h2>Notre <em>coup de cœur</em></h2></section><div id="pf"></div></div>' +
-    '<div id="packs-wrap" class="hid"><section class="sec">' + FL + '<h2>Coffrets &amp; <em>offres</em></h2></section><div class="packs" id="packs"></div></div>' +
-    '<section class="sec">' + FL + '<h2>Nos <em>favorites</em></h2></section><div class="p-grid" id="grid"></div>' +
+    '<div id="pf-wrap" class="hid"><section class="sec">' + FL + '<h2>Notre coup de cœur</h2></section><div id="pf"></div></div>' +
+    '<div id="packs-wrap" class="hid"><section class="sec">' + FL + '<h2>Coffrets &amp; offres</h2></section><div class="packs" id="packs"></div></div>' +
+    '<section class="sec">' + FL + '<h2>Nos favorites</h2></section><div class="p-grid" id="grid"></div>' +
     '<div class="args"><div><i>🏠</i><b>Retrait ou livraison</b></div><div><i>💸</i><b>Paiement à la récupération</b></div><div><i>👀</i><b>Tu vérifies avant de payer</b></div><div><i>💬</i><b>Conseil sur WhatsApp</b></div></div>' +
-    '<div class="ban cta" style="margin:2.6rem 0 3rem;border-radius:24px"><h3>Tu cherches <em>autre chose</em> ?</h3><a class="btn-p on-plum" href="demande-speciale.html">Demande spéciale</a></div></div>';
+    '<div class="ban cta" style="margin:2.6rem 0 3rem;border-radius:24px"><h3>Tu cherches autre chose ?</h3><a class="btn-p on-plum" href="demande-speciale.html">Demande spéciale</a></div></div>';
   $('hero-art').insertAdjacentHTML('afterbegin', FilleArt.hero());
   $('go-b').onclick = () => $('boutiques').scrollIntoView({ behavior: 'smooth' });
   $('cats').innerHTML = G.map(g => cardHtml(g, 0)).join('');
@@ -185,7 +185,7 @@ function route() {
   const h = (location.hash || '').replace('#', '');
   const key = h === 'routine' ? 'soins' : (CFG[h] ? h : null);
   window.scrollTo(0, 0);
-  if (key) { document.title = TITLES[key] + ' — SenMarché'; document.body.dataset.b = key; Boutique.init(CFG[key]); }
+  if (key) { document.title = TITLES[key] + ', SenMarché'; document.body.dataset.b = key; Boutique.init(CFG[key]); }
   else { document.body.dataset.b = 'fille'; hub(); }
 }
 window.addEventListener('hashchange', route);

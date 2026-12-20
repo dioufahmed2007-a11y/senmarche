@@ -215,7 +215,7 @@ section { padding: clamp(3rem, 7vw, 5rem) 0; }
   padding: .28rem .75rem; border-radius: var(--r4);
 }
 .badge-live { background: rgba(63,185,80,.12); border: 1px solid rgba(63,185,80,.3); color: var(--green); }
-.badge-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: blink 1.4s ease infinite; }
+.badge-live::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green);  }
 .badge-gold { background: var(--or-dim); border: 1px solid var(--or-line); color: var(--or); }
 .badge-muted { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); color: var(--stone); }
 @keyframes blink { 0%,100%{opacity:1} 50%{opacity:.2} }

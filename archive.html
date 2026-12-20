@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Archives & déstockage — SenMarché</title>
+<title>Archives & déstockage | SenMarché</title>
 <meta name="description" content="Les pièces des collections précédentes encore disponibles, en dernières quantités.">
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="logo.png">
@@ -33,7 +33,7 @@
   <div class="chero-shade"></div>
   <div class="chero-body">
     <span class="chero-badge">Pièces limitées</span>
-    <h1 class="chero-title disp">Les <em>archives</em></h1>
+    <h1 class="chero-title disp">Les archives</h1>
     <p class="chero-desc">Les pièces des collections précédentes encore disponibles, en dernières quantités.</p>
   </div>
 </header>
@@ -86,7 +86,7 @@
       await SE.Articles.load();
       const { data: cols } = await SE.sb.from('collections').select('*').eq('statut', 'passee').order('date_lancement', { ascending: false });
       if (!cols || !cols.length) {
-        root.innerHTML = `<section class="chap"><div class="m-wrap"><div class="empty-note"><h3 class="t-big">Aucune archive <i>pour le moment</i></h3><a href="catalogue.html" class="btn-s">Voir le catalogue</a></div></div></section>`;
+        root.innerHTML = `<section class="chap"><div class="m-wrap"><div class="empty-note"><h3 class="t-big">Aucune archive pour le moment</h3><a href="catalogue.html" class="btn-s">Voir le catalogue</a></div></div></section>`;
         return;
       }
       const results = await Promise.all(cols.map(async col => {
@@ -98,11 +98,11 @@
       const seen = new Set();
       const groups = results.map(g => ({ col: g.col, arts: g.arts.filter(a => !seen.has(a.reference) && seen.add(a.reference)) })).filter(g => g.arts.length);
       if (!groups.length) {
-        root.innerHTML = `<section class="chap"><div class="m-wrap"><div class="empty-note"><h3 class="t-big">Tout a <i>trouvé preneur</i></h3><p>Il ne reste aucune pièce des collections précédentes.</p><a href="catalogue.html" class="btn-s">Voir le catalogue</a></div></div></section>`;
+        root.innerHTML = `<section class="chap"><div class="m-wrap"><div class="empty-note"><h3 class="t-big">Tout a trouvé preneur</h3><p>Il ne reste aucune pièce des collections précédentes.</p><a href="catalogue.html" class="btn-s">Voir le catalogue</a></div></div></section>`;
         return;
       }
       const total = groups.reduce((n, g) => n + g.arts.length, 0);
-      root.innerHTML = `<section class="chap"><div class="m-wrap"><div class="sh"><span class="sh-n">01</span><h2>Tout <i>déstocker</i></h2><span class="sh-meta">${total} pièce${total > 1 ? 's' : ''} restante${total > 1 ? 's' : ''}</span></div>
+      root.innerHTML = `<section class="chap"><div class="m-wrap"><div class="sh"><span class="sh-n">01</span><h2>Tout déstocker</h2><span class="sh-meta">${total} pièce${total > 1 ? 's' : ''} restante${total > 1 ? 's' : ''}</span></div>
         ${groups.map(g => `<div class="grp-head"><h3>${esc(g.col.nom)}</h3><span>${g.arts.length} pièce${g.arts.length > 1 ? 's' : ''}</span></div><div class="pgrid">${g.arts.map(card).join('')}</div>`).join('')}</div></section>`;
     } catch (e) {
       console.error('[Archives] Erreur:', e);

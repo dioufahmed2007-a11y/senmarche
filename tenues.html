@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tenues — Univers Fille — SenMarché</title>
+<title>Tenues | Univers Fille | SenMarché</title>
 <meta name="description" content="Abayas, voiles, robes, pantalons et hauts : choisis ta partie. Paiement à la récupération.">
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="logo.png">
@@ -479,15 +479,12 @@ html{scroll-padding-top:116px}
   <h1 class="hero-title disp"><span>Tenues</span><span class="ht-2 out">pour chaque envie</span></h1>
   <div class="hero-row">
     <div class="hero-tags"><span>Taille à choisir</span><span>Vérifié avant envoi</span><span>Paiement à la récupération</span></div>
-    <a href="#route" class="btn-s">Choisir ma partie →</a>
+    <a href="#route" class="btn-s">Choisir ma partie</a>
   </div>
 </header>
 
 <!-- BANDE -->
-<div class="street-tape" aria-hidden="true"><div class="street-track">
-  <span>Abayas</span><span>Voiles &amp; hijabs</span><span>Robes</span><span>Pantalons</span><span>Hauts</span><span>Ensembles</span>
-  <span>Abayas</span><span>Voiles &amp; hijabs</span><span>Robes</span><span>Pantalons</span><span>Hauts</span><span>Ensembles</span>
-</div></div>
+
 
 <div class="container" id="route"><div class="route">
   <p class="route-lead">Cette page a <b>2 parties</b>. Choisis la tienne :</p>
@@ -499,8 +496,8 @@ html{scroll-padding-top:116px}
 
 <!-- barre qui suit pendant le défilement -->
 <div class="tabbar" id="tabbar" aria-label="Parties de la page">
-  <a data-k="abayas" href="#abayas">1 · Abayas &amp; voiles</a>
-  <a data-k="tendances" href="#tendances">2 · Tendances</a>
+  <a data-k="abayas" href="#abayas">1, Abayas &amp; voiles</a>
+  <a data-k="tendances" href="#tendances">2, Tendances</a>
 </div>
 
 <!-- PARTIE 1 : ABAYAS & VOILES (sobre) -->
@@ -559,17 +556,17 @@ html{scroll-padding-top:116px}
 <!-- COMPLÈTE TON LOOK -->
 <section class="sec"><div class="container">
   <nav class="seg" aria-label="Rayons"><span class="on" aria-current="page"><b>Tenues</b><small>abayas, voiles, mode</small></span><a class="off" href="cosmetiques.html"><b>Maquillage &amp; bijoux</b><small>maquillage, parfums, bijoux</small></a><a class="off" href="soins.html"><b>Soins</b><small>crèmes, sérums, routine</small></a></nav>
-  <div class="sh"><span class="sh-n">01</span><h2>Complète <i>ton look</i></h2><span class="mono">Beauté &amp; soins</span></div>
+  <div class="sh"><span class="sh-n">01</span><h2>Complète ton look</h2><span class="mono">Beauté &amp; soins</span></div>
   <div class="drops">
-    <a href="cosmetiques.html" class="drop"><div class="drop-bg" style="background-image:url('cat-cosmetiques.jpg')"></div><div class="drop-body"><span class="drop-tag">Beauté</span><h3 class="drop-title disp">Cosmétiques</h3><p class="drop-desc">Gloss, teint, yeux, ongles, parfums.</p><span class="drop-go">Voir le rayon →</span></div></a>
-    <a href="soins.html" class="drop"><div class="drop-bg" style="background-image:url('cat-soins.jpg')"></div><div class="drop-body"><span class="drop-tag">Peau</span><h3 class="drop-title disp">Soins</h3><p class="drop-desc">Crèmes, sérums, ou ta routine perso.</p><span class="drop-go">Voir le rayon →</span></div></a>
+    <a href="cosmetiques.html" class="drop"><div class="drop-bg" style="background-image:url('cat-cosmetiques.jpg')"></div><div class="drop-body"><span class="drop-tag">Beauté</span><h3 class="drop-title disp">Cosmétiques</h3><p class="drop-desc">Gloss, teint, yeux, ongles, parfums.</p><span class="drop-go">Voir le rayon</span></div></a>
+    <a href="soins.html" class="drop"><div class="drop-bg" style="background-image:url('cat-soins.jpg')"></div><div class="drop-body"><span class="drop-tag">Peau</span><h3 class="drop-title disp">Soins</h3><p class="drop-desc">Crèmes, sérums, ou ta routine perso.</p><span class="drop-go">Voir le rayon</span></div></a>
   </div>
 </div></section>
 
 <!-- FIN -->
 <section class="sec"><div class="container">
   <div class="closing">
-    <h3>Pas ta taille, <i>pas ton modèle</i> ?</h3>
+    <h3>Pas ta taille, pas ton modèle ?</h3>
     <p>Dis-nous ce que tu cherches : une taille, une couleur, une pièce précise. On te répond sur WhatsApp.</p>
     <div class="row"><a href="https://wa.me/221778038874?text=Bonjour%20SenMarch%C3%A9%2C%20je%20cherche%20une%20tenue%20pr%C3%A9cise" target="_blank" rel="noopener" class="btn-s">Écrire sur WhatsApp</a><a href="demande-speciale.html" class="btn-s btn-o">Demande spéciale</a></div>
   </div>
@@ -672,9 +669,9 @@ html{scroll-padding-top:116px}
     const isOut = (a.quantite || 0) <= 0, lowStock = !isOut && (a.quantite || 0) <= 3;
     const photo = imgUrl(a.photo_url, 600);
     let badges = '';
-    if (opts.offre) badges += `<span class="p-badge offre">✿ Offre</span>`;
+    if (opts.offre) badges += `<span class="p-badge offre">Offre</span>`;
     if (a.prix_min_fcfa && a.prix_min_fcfa > prix) badges += `<span class="p-badge stock">−${Math.round((1 - prix / a.prix_min_fcfa) * 100)} %</span>`;
-    if (lowStock) badges += `<span class="p-badge stock">⚡ Stock limité</span>`;
+    if (lowStock) badges += `<span class="p-badge stock">Stock limité</span>`;
     const needsSize = !!(window.SE && SE.needsSize && SE.needsSize(a));
     const button = (isOut || needsSize) ? `<button class="p-action view" data-ref="${esc(a.reference)}">${needsSize && !isOut ? 'Choisir la taille' : "Voir l'article"}</button>` : `<button class="p-action add" data-cart-add="${esc(a.reference)}">Ajouter au panier</button>`;
     const img = photo ? `<img src="${esc(photo)}" alt="${esc(nom)}" loading="lazy" onerror="${NOIMG}">` : '';
@@ -721,7 +718,7 @@ html{scroll-padding-top:116px}
   function drawBar(k){
     const P = PARTS[k], st = S[k];
     const pills = P.rayons.map((r, i) => ({ i, t: r.t, n: st.items.filter(a => r.re.test(norm(a.nom))).length })).filter(x => x.n > 0);
-    $('fbar-' + k).innerHTML = (pills.length ? `<button type="button" class="filter-pill${st.rayon === -1 ? ' active' : ''}" data-r="-1">Tout · ${st.items.length}</button>` + pills.map(x => `<button type="button" class="filter-pill${st.rayon === x.i ? ' active' : ''}" data-r="${x.i}">${esc(x.t)} · ${x.n}</button>`).join('') : '')
+    $('fbar-' + k).innerHTML = (pills.length ? `<button type="button" class="filter-pill${st.rayon === -1 ? ' active' : ''}" data-r="-1">Tout, ${st.items.length}</button>` + pills.map(x => `<button type="button" class="filter-pill${st.rayon === x.i ? ' active' : ''}" data-r="${x.i}">${esc(x.t)}, ${x.n}</button>`).join('') : '')
       + `<select class="sort-select" data-k="${k}" aria-label="Trier"><option value="default"${st.sort === 'default' ? ' selected' : ''}>Trier par</option><option value="prix_asc"${st.sort === 'prix_asc' ? ' selected' : ''}>Prix ↑</option><option value="prix_desc"${st.sort === 'prix_desc' ? ' selected' : ''}>Prix ↓</option></select>`;
   }
   function drawGrid(k){
@@ -745,7 +742,7 @@ html{scroll-padding-top:116px}
     $('look-grid').innerHTML = cardHtml(haut) + '<span class="look-plus" aria-hidden="true">+</span>' + cardHtml(bas);
     $('look-grid').querySelectorAll('.reveal-stagger').forEach(el => el.classList.add('visible'));
     const tot = (haut.prix_vente_fcfa || 0) + (bas.prix_vente_fcfa || 0);
-    $('look-bar').innerHTML = `<div><b>${fprix(tot)}</b><br><span>Le look complet, tailles à choisir sur chaque fiche</span></div><a class="btn-s" href="#grid-tendances">Voir toutes les tendances →</a>`;
+    $('look-bar').innerHTML = `<div><b>${fprix(tot)}</b><br><span>Le look complet, tailles à choisir sur chaque fiche</span></div><a class="btn-s" href="#grid-tendances">Voir toutes les tendances</a>`;
     updateUI();
   }
   ['abayas', 'tendances'].forEach(k => {

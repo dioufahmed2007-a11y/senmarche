@@ -4,7 +4,7 @@
 <script>document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility="";},4000);</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1.0" />
-<title>Suivi de commande — SenMarché</title>
+<title>Suivi de commande | SenMarché</title>
 <link rel="icon" href="logo.png" />
 <link rel="manifest" href="manifest.json" />
 <link rel="stylesheet" href="tokens.css">
@@ -111,7 +111,7 @@
   background:var(--or);border-color:var(--or);
   color:#fff;
   box-shadow:0 0 0 6px rgba(212,107,69,.18);
-  animation:pulse-big 2s infinite;
+  
 }
 @keyframes pulse-big{
   0%,100%{box-shadow:0 0 0 6px rgba(212,107,69,.18)}
@@ -131,7 +131,7 @@
 
 /* Estimation */
 .eta-box{
-  background:rgba(212,175,55,.08);border-left:3px solid var(--or);
+  background:rgba(212,175,55,.08);border:1px solid var(--or);
   padding:14px 16px;border-radius:8px;
   margin-bottom:16px;display:flex;align-items:center;gap:12px;
 }
@@ -255,7 +255,7 @@ body{--bd2:color-mix(in srgb,var(--ink) 14%,transparent)}
 .bt-step.active .bt-lbl{color:var(--ink)}.bt-step.current .bt-lbl{color:var(--ink)!important;font-weight:800}
 .trk-title{font:800 clamp(1.4rem,3.4vw,1.9rem)/1.1 var(--m-display);letter-spacing:-.03em;margin:0 0 6px}
 .trk-sub{font:500 .95rem/1.5 var(--m-body);color:var(--stone);margin:0 0 14px}
-.trk-todo{border-left:3px solid var(--m-safran);padding:6px 0 6px 14px}.trk-todo span{display:block;font:700 .68rem var(--m-body);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin-bottom:3px}.trk-todo p{margin:0;font:600 .92rem/1.5 var(--m-body)}
+.trk-todo{border:1px solid var(--m-safran);padding:6px 0 6px 14px}.trk-todo span{display:block;font:700 .68rem var(--m-body);letter-spacing:.12em;text-transform:uppercase;color:var(--stone);margin-bottom:3px}.trk-todo p{margin:0;font:600 .92rem/1.5 var(--m-body)}
 .trk-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:18px;align-items:start}
 @media(max-width:860px){.trk-grid{grid-template-columns:1fr}}
 .detail-card{background:var(--card);border:1px solid var(--bd2)!important;border-radius:16px!important;padding:20px 22px!important;margin-bottom:16px!important}
@@ -289,7 +289,7 @@ body{--bd2:color-mix(in srgb,var(--ink) 14%,transparent)}
 </nav>
 
 <main style="padding-top:56px" class="page-wrap">
-  <a href="compte.html" class="back-link">← Retour à mon compte</a>
+  <a href="compte.html" class="back-link">Retour à mon compte</a>
   
   <div id="loading" class="loading-page">
     <div class="spinner"></div>
@@ -486,7 +486,7 @@ function render(cmd){
   }
   
   // Points de retrait — affichés quand la commande est prête (hors livraison)
-  // ⚠️ COORDONNÉES PLACEHOLDER pour le dépôt — à remplacer par la vraie position à Thiès
+  // COORDONNÉES PLACEHOLDER pour le dépôt — à remplacer par la vraie position à Thiès
   const DEPOT_LAT = 14.7910, DEPOT_LNG = -16.9359;
   const DEPOT_ADDR = 'Dépôt SenMarché, Thiès, Sénégal';
   const DEPOT_POINT = { id:'depot', label:'Dépôt SenMarché', adresse: DEPOT_ADDR, lat: DEPOT_LAT, lng: DEPOT_LNG };
@@ -509,26 +509,26 @@ function render(cmd){
         </button>`).join('');
       mapHTML = `
         <div class="detail-card" id="depot-map-card">
-          <h3>📍 Choisissez votre point de retrait</h3>
-          <p style="font-size:.85rem;color:var(--stone);margin-bottom:.85rem">Plusieurs points sont disponibles pour cette commande — choisissez celui qui vous arrange.</p>
+          <h3>Choisissez votre point de retrait</h3>
+          <p style="font-size:.85rem;color:var(--stone);margin-bottom:.85rem">Plusieurs points sont disponibles pour cette commande, choisissez celui qui vous arrange.</p>
           <div id="pickup-choices">${choicesHTML}</div>
           <p id="pickup-error" style="font-size:.8rem;color:var(--red);display:none;margin-top:.5rem"></p>
         </div>`;
     } else {
       const point = pointChoisi || pointsRetrait[0];
       const dirUrl = `https://www.google.com/maps/search/?api=1&query=${point.lat},${point.lng}`;
-      const shareUrl = 'https://wa.me/?text=' + encodeURIComponent('📍 ' + (point.label || 'Point de retrait SenMarché') + (point.adresse ? ' — ' + point.adresse : '') + '\n' + dirUrl);
+      const shareUrl = 'https://wa.me/?text=' + encodeURIComponent('📍 ' + (point.label || 'Point de retrait SenMarché') + (point.adresse ? ', ' + point.adresse : '') + '\n' + dirUrl);
       mapHTML = `
         <div class="detail-card" id="depot-map-card" data-lat="${point.lat}" data-lng="${point.lng}">
-          <h3>${cmd.statut === 'prete_retrait' ? '📍 Où récupérer votre commande' : '📍 Où vous pourrez la récupérer'}</h3>
+          <h3>${cmd.statut === 'prete_retrait' ? 'Où récupérer votre commande' : 'Où vous pourrez la récupérer'}</h3>
           <div id="leaflet-map" style="height:260px;border-radius:8px;overflow:hidden;border:1px solid rgba(212,175,55,.1);margin-bottom:.85rem;background:#1a1a1a"></div>
           <p style="font-size:.85rem;color:var(--ink);margin-bottom:.15rem"><strong>${point.label||''}</strong></p>
           <p style="font-size:.8rem;color:var(--stone);margin-bottom:.5rem">${point.adresse||''}${point.horaires ? ' · ' + escH(point.horaires) : ''}</p>
           <p id="depot-distance" style="font-size:.78rem;color:var(--muted);margin-bottom:.85rem"></p>
           <div style="display:flex;gap:.6rem;flex-wrap:wrap">
-            <a href="${dirUrl}" target="_blank" rel="noopener" class="btn-action" style="background:var(--or);color:#fff;flex:1;text-align:center;min-width:160px">🧭 Ouvrir dans Maps</a>
-            <button id="btn-locate-me" class="btn-action btn-back" style="flex:1;min-width:160px">📌 Tracer l'itinéraire</button>
-            <a href="${shareUrl}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:160px">📲 Envoyer la position</a>
+            <a href="${dirUrl}" target="_blank" rel="noopener" class="btn-action" style="background:var(--or);color:#fff;flex:1;text-align:center;min-width:160px">Ouvrir dans Maps</a>
+            <button id="btn-locate-me" class="btn-action btn-back" style="flex:1;min-width:160px">Tracer l'itinéraire</button>
+            <a href="${shareUrl}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:160px">Envoyer la position</a>
           </div>
         </div>`;
     }
@@ -539,11 +539,11 @@ function render(cmd){
     if (!(dl && dg)) { const mm = String(cmd.notes || '').match(/maps\?q=(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)/); if (mm) { dl = parseFloat(mm[1]); dg = parseFloat(mm[2]); } }
     const gUrl = (dl && dg) ? 'https://www.google.com/maps/search/?api=1&query=' + dl + ',' + dg : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cmd.adresse_livraison || '');
     mapHTML = `<div class="detail-card" id="depot-map-card"${(dl && dg) ? ' data-lat="' + dl + '" data-lng="' + dg + '"' : ''}>
-      <h3>📍 Adresse de livraison</h3>
+      <h3>Adresse de livraison</h3>
       ${(dl && dg) ? '<div id="leaflet-map" style="height:220px;border-radius:8px;overflow:hidden;border:1px solid var(--border);margin-bottom:.85rem;background:#e9e4da"></div>' : ''}
       <p style="font-size:.9rem;color:var(--ink);margin:0 0 .75rem"><strong>${escH(cmd.adresse_livraison || 'Adresse à confirmer')}</strong></p>
-      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a href="${gUrl}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:150px">🧭 Ouvrir dans Maps</a>
-      <a href="https://wa.me/?text=${encodeURIComponent('📍 Livraison SenMarché — ' + (cmd.adresse_livraison || '') + '\n' + gUrl)}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:150px">📲 Envoyer la position</a></div>
+      <div style="display:flex;gap:.6rem;flex-wrap:wrap"><a href="${gUrl}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:150px">Ouvrir dans Maps</a>
+      <a href="https://wa.me/?text=${encodeURIComponent('Livraison SenMarché, ' + (cmd.adresse_livraison || '') + '\n' + gUrl)}" target="_blank" rel="noopener" class="btn-action btn-back" style="flex:1;text-align:center;min-width:150px">Envoyer la position</a></div>
     </div>`;
   }
 
@@ -552,9 +552,9 @@ function render(cmd){
   if (!isAnnulee && cmd.statut === 'livree') {
     invoiceHTML = `
       <div class="detail-card">
-        <h3>🧾 Facture</h3>
+        <h3>Facture</h3>
         <p style="font-size:.85rem;color:var(--stone);margin-bottom:.85rem">Votre facture est prête. Vous pouvez l'imprimer ou l'enregistrer en PDF.</p>
-        <button id="btn-show-invoice" class="btn-action" style="background:var(--ink);color:#fff;width:100%;text-align:center">📄 Voir la facture</button>
+        <button id="btn-show-invoice" class="btn-action" style="background:var(--ink);color:#fff;width:100%;text-align:center">Voir la facture</button>
       </div>`;
   }
 
@@ -574,7 +574,7 @@ function render(cmd){
     
     trackerHTML = `
       <div class="big-tracker">
-        <h2>📊 Suivi de votre commande</h2>
+        <h2>Suivi de votre commande</h2>
         <div class="bt-line">
           <div class="bt-fill" style="width:calc(${progressPct}% - ${progressPct < 100 ? '0px' : '0px'})"></div>
           ${dots}
@@ -613,27 +613,27 @@ function render(cmd){
   }
   let lateHTML = '';
   if (cmd.statut === 'nouvelle' && cmd.created_at && (Date.now() - new Date(cmd.created_at).getTime()) > 12 * 3600 * 1000) {
-    lateHTML = `<div class="detail-card"><h3>⏱ Cela prend plus de temps que prévu</h3><p style="font-size:.85rem;color:var(--stone);margin:0 0 .75rem">Votre commande n’est pas encore confirmée. Écrivez-nous pour qu’on la traite en priorité.</p><a class="btn-action btn-wa" target="_blank" rel="noopener" href="${waTo('Bonjour, ma commande ' + cmd.numero + ' n’est pas encore confirmée. Pouvez-vous la traiter ?')}">💬 Relancer sur WhatsApp</a></div>`;
+    lateHTML = `<div class="detail-card"><h3>Cela prend plus de temps que prévu</h3><p style="font-size:.85rem;color:var(--stone);margin:0 0 .75rem">Votre commande n’est pas encore confirmée. Écrivez-nous pour qu’on la traite en priorité.</p><a class="btn-action btn-wa" target="_blank" rel="noopener" href="${waTo('Bonjour, ma commande ' + cmd.numero + ' n’est pas encore confirmée. Pouvez-vous la traiter ?')}">Relancer sur WhatsApp</a></div>`;
   }
   let feeHTML = '';
   if (isLivraison && !isAnnulee) {
     feeHTML = frais > 0
-      ? `<div class="detail-card"><h3>🚚 Prix de la livraison</h3><p style="font-size:1.4rem;font-weight:700;color:var(--ink);margin:0 0 .25rem">${SE.fprix(frais)}</p><p style="font-size:.85rem;color:var(--stone);margin:0 0 .75rem">Total à payer à la livraison : <strong>${SE.fprix(due)}</strong> (articles ${SE.fprix(netArticles)} + livraison).</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-action btn-wa" style="flex:1;text-align:center" target="_blank" rel="noopener" href="${waTo('Bonjour, j’accepte la livraison à ' + SE.fprix(frais) + ' pour la commande ' + cmd.numero)}">✅ J’accepte</a><a class="btn-action btn-back" style="flex:1;text-align:center" target="_blank" rel="noopener" href="${waTo('Bonjour, le prix de livraison de la commande ' + cmd.numero + ' (' + SE.fprix(frais) + ') ne me convient pas. Pouvons-nous en discuter ?')}">❌ Je refuse / discuter</a></div></div>`
-      : `<div class="detail-card"><h3>🚚 Prix de la livraison</h3><p style="font-size:.9rem;color:var(--ink);margin:0 0 .25rem"><strong>En cours de calcul</strong></p><p style="font-size:.85rem;color:var(--stone);margin:0">Notre équipe calcule le prix selon votre adresse. Il s’affichera ici avant 12 h, et vous serez prévenu sur WhatsApp si vous l’avez demandé.</p></div>`;
+      ? `<div class="detail-card"><h3>Prix de la livraison</h3><p style="font-size:1.4rem;font-weight:700;color:var(--ink);margin:0 0 .25rem">${SE.fprix(frais)}</p><p style="font-size:.85rem;color:var(--stone);margin:0 0 .75rem">Total à payer à la livraison : <strong>${SE.fprix(due)}</strong> (articles ${SE.fprix(netArticles)} + livraison).</p><div style="display:flex;gap:.6rem;flex-wrap:wrap"><a class="btn-action btn-wa" style="flex:1;text-align:center" target="_blank" rel="noopener" href="${waTo('Bonjour, j’accepte la livraison à ' + SE.fprix(frais) + ' pour la commande ' + cmd.numero)}">J’accepte</a><a class="btn-action btn-back" style="flex:1;text-align:center" target="_blank" rel="noopener" href="${waTo('Bonjour, le prix de livraison de la commande ' + cmd.numero + ' (' + SE.fprix(frais) + ') ne me convient pas. Pouvons-nous en discuter ?')}">Je refuse / discuter</a></div></div>`
+      : `<div class="detail-card"><h3>Prix de la livraison</h3><p style="font-size:.9rem;color:var(--ink);margin:0 0 .25rem"><strong>En cours de calcul</strong></p><p style="font-size:.85rem;color:var(--stone);margin:0">Notre équipe calcule le prix selon votre adresse. Il s’affichera ici avant 12 h, et vous serez prévenu sur WhatsApp si vous l’avez demandé.</p></div>`;
   }
   const cancelHTML = (!isAnnulee && (cmd.statut === 'nouvelle' || cmd.statut === 'confirmee'))
-    ? `<a class="btn-action btn-back" target="_blank" rel="noopener" href="${waTo('Bonjour, je souhaite annuler ma commande ' + cmd.numero)}">✖ Demander l’annulation</a>` : '';
-  const histHTML = `<div class="detail-card" id="hist-card"><h3>🕒 Historique</h3><div id="hist-list" style="font-size:.85rem;color:var(--stone)">Commande passée le ${date}.</div></div>`;
+    ? `<a class="btn-action btn-back" target="_blank" rel="noopener" href="${waTo('Bonjour, je souhaite annuler ma commande ' + cmd.numero)}">Demander l’annulation</a>` : '';
+  const histHTML = `<div class="detail-card" id="hist-card"><h3>Historique</h3><div id="hist-list" style="font-size:.85rem;color:var(--stone)">Commande passée le ${date}.</div></div>`;
 
   let editHTML = '';
   if (!isAnnulee && cmd.statut !== 'livree') {
-    editHTML = `<div class="detail-card" id="edit-card"><h3>✏️ Modifier mes informations</h3>
+    editHTML = `<div class="detail-card" id="edit-card"><h3>Modifier mes informations</h3>
       <p style="font-size:.85rem;color:var(--stone);margin:0 0 .75rem">Vous pouvez les changer tant que la commande n’est pas livrée.</p>
       <button type="button" id="edit-toggle" class="btn-action btn-back" style="width:100%;text-align:center">Modifier</button>
       <div id="edit-form" style="display:none;margin-top:.9rem">
         <label for="e-tel">Téléphone</label><input id="e-tel" type="tel" value="${escH(cmd.client_tel || '')}">
         ${isLivraison ? `<label for="e-adr">Adresse de livraison</label><input id="e-adr" value="${escH(cmd.adresse_livraison || '')}">
-        <button type="button" id="e-loc" class="btn-action btn-back" style="width:100%;text-align:center;margin-bottom:.7rem">📍 Utiliser ma position actuelle</button>` : ''}
+        <button type="button" id="e-loc" class="btn-action btn-back" style="width:100%;text-align:center;margin-bottom:.7rem">Utiliser ma position actuelle</button>` : ''}
         <label for="e-note">Remarque pour nous</label><textarea id="e-note" rows="2" placeholder="Ex. appeler avant de venir"></textarea>
         <button type="button" id="e-save" class="btn-action" style="background:var(--ink);color:#fff;width:100%;text-align:center">Enregistrer</button>
         <p id="e-msg" style="font-size:.82rem;color:var(--stone);margin:.6rem 0 0"></p>
@@ -687,7 +687,7 @@ function render(cmd){
         ${leftOnly ? '' : invoiceHTML}
         <div class="actions">${cancelHTML}
           <a href="https://wa.me/${tel}?text=${wamsg}" target="_blank" rel="noopener" class="btn-action btn-wa">Contacter SenMarché</a>
-          <a href="compte.html" class="btn-action btn-back">← Retour à mon compte</a>
+          <a href="compte.html" class="btn-action btn-back">Retour à mon compte</a>
         </div>
       </div>
     </div>
@@ -733,7 +733,7 @@ function render(cmd){
       const el = document.getElementById('hist-list');
       if (error || !data || !data.length || !el) return;
       const LB = { nouvelle:'Commande reçue', confirmee:'Commande confirmée', en_preparation:'Préparation en cours', prete_retrait:'Prête au retrait', en_livraison:'En route', livree: isLivraison ? 'Livrée' : 'Récupérée', annulee:'Annulée' };
-      el.innerHTML = data.slice().reverse().map(h => `<div style="display:flex;gap:.75rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="min-width:104px;color:var(--stone)">${fmtD(h.created_at)}</span><span style="color:var(--ink)">${LB[h.statut] || escH(h.statut)}${h.note ? ' — ' + escH(h.note) : ''}</span></div>`).join('');
+      el.innerHTML = data.slice().reverse().map(h => `<div style="display:flex;gap:.75rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.06)"><span style="min-width:104px;color:var(--stone)">${fmtD(h.created_at)}</span><span style="color:var(--ink)">${LB[h.statut] || escH(h.statut)}${h.note ? ', ' + escH(h.note) : ''}</span></div>`).join('');
     } catch (e) {}
   })();
 
@@ -753,7 +753,7 @@ function render(cmd){
       if (!navigator.geolocation) { distEl.textContent = "Géolocalisation non disponible sur cet appareil."; return; }
       const lat = parseFloat(mapCard.dataset.lat);
       const lng = parseFloat(mapCard.dataset.lng);
-      locateBtn.textContent = '📡 Localisation…';
+      locateBtn.textContent = 'Localisation…';
       navigator.geolocation.getCurrentPosition(
         async pos => {
           const { latitude, longitude } = pos.coords;
@@ -765,9 +765,9 @@ function render(cmd){
             const km = haversineKm(latitude, longitude, lat, lng);
             distEl.textContent = `Vous êtes à environ ${km.toFixed(1)} km à vol d'oiseau.`;
           }
-          locateBtn.textContent = "📌 Tracer l'itinéraire";
+          locateBtn.textContent = "Tracer l'itinéraire";
         },
-        () => { distEl.textContent = "Position non autorisée. Active la localisation pour voir l'itinéraire."; locateBtn.textContent = "📌 Tracer l'itinéraire"; }
+        () => { distEl.textContent = "Position non autorisée. Active la localisation pour voir l'itinéraire."; locateBtn.textContent = "Tracer l'itinéraire"; }
       );
     });
   }
@@ -833,7 +833,7 @@ async function drawRoute(map, fromLat, fromLng, toLat, toLng, distEl) {
 
   const km = (route.distance / 1000).toFixed(1);
   const min = Math.round(route.duration / 60);
-  distEl.textContent = `${km} km · environ ${min} min en voiture.`;
+  distEl.textContent = `${km} km, environ ${min} min en voiture.`;
 }
 
 function haversineKm(lat1, lon1, lat2, lon2) {
@@ -864,7 +864,7 @@ function showInvoice(cmd, items) {
       <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:2rem;flex-wrap:wrap;gap:1rem">
         <div>
           <div style="font-size:1.4rem;font-weight:700">Sen·Marché <span style="font-style:italic;color:#B8941E">Boutique</span></div>
-          <div style="font-size:.78rem;color:#666;margin-top:.3rem">Thiès, Sénégal · +221 77 803 88 74</div>
+          <div style="font-size:.78rem;color:#666;margin-top:.3rem">Thiès, Sénégal, +221 77 803 88 74</div>
         </div>
         <div style="text-align:right">
           <div style="font-size:1.1rem;font-weight:700;letter-spacing:.05em">FACTURE</div>
@@ -899,7 +899,7 @@ function showInvoice(cmd, items) {
         <svg viewBox="0 0 160 160" width="128" height="128" style="transform:rotate(-9deg);mix-blend-mode:multiply" aria-label="Tampon SenMarché">
           <defs><path id="stp" d="M80,80 m-57,0 a57,57 0 1,1 114,0 a57,57 0 1,1 -114,0"/></defs>
           <circle cx="80" cy="80" r="75" fill="none" stroke="#A3193F" stroke-width="3.5"/><circle cx="80" cy="80" r="69" fill="none" stroke="#A3193F" stroke-width="1"/><circle cx="80" cy="80" r="41" fill="none" stroke="#A3193F" stroke-width="1.5"/>
-          <text font-family="Arial Black,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#A3193F" letter-spacing="2.4"><textPath href="#stp" textLength="350" lengthAdjust="spacing">SENMARCHÉ · THIÈS · SÉNÉGAL ·</textPath></text>
+          <text font-family="Arial Black,Arial,sans-serif" font-size="12.5" font-weight="800" fill="#A3193F" letter-spacing="2.4"><textPath href="#stp" textLength="350" lengthAdjust="spacing">SENMARCHÉ, THIÈS, SÉNÉGAL ·</textPath></text>
           <text x="80" y="78" text-anchor="middle" font-family="Arial Black,Arial,sans-serif" font-size="19" font-weight="900" fill="#A3193F">PAYÉ</text>
           <text x="80" y="95" text-anchor="middle" font-family="Arial,sans-serif" font-size="9" font-weight="700" fill="#A3193F">${stampDate}</text>
         </svg>
@@ -913,20 +913,20 @@ function showInvoice(cmd, items) {
         </div>
       </div>
       <p style="font-size:.72rem;color:#999;text-align:center;border-top:1px solid #e5e0d8;padding-top:1rem">
-        Paiement effectué à la récupération · Merci de votre confiance — SenMarché
+        Paiement effectué à la récupération, Merci de votre confiance — SenMarché
       </p>
       <div class="no-print" style="display:flex;gap:.6rem;margin-top:1.5rem;flex-wrap:wrap">
-        <button id="invoice-print" style="flex:1;min-width:160px;padding:.85rem;background:#1a1a1a;color:#fff;border:none;border-radius:4px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Public Sans',sans-serif">🖨️ Imprimer / PDF</button>
-        <a id="invoice-wa" target="_blank" rel="noopener" style="flex:1;min-width:160px;padding:.85rem;background:#25D366;color:#fff;border:none;border-radius:4px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Public Sans',sans-serif;text-align:center;text-decoration:none;display:block">💬 Envoyer par WhatsApp</a>
+        <button id="invoice-print" style="flex:1;min-width:160px;padding:.85rem;background:#1a1a1a;color:#fff;border:none;border-radius:4px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Public Sans',sans-serif">Imprimer / PDF</button>
+        <a id="invoice-wa" target="_blank" rel="noopener" style="flex:1;min-width:160px;padding:.85rem;background:#25D366;color:#fff;border:none;border-radius:4px;font-size:.85rem;font-weight:600;cursor:pointer;font-family:'Public Sans',sans-serif;text-align:center;text-decoration:none;display:block">Envoyer par WhatsApp</a>
       </div>
     </div>`;
   document.body.appendChild(overlay);
 
   // Lien WhatsApp pré-rempli avec le récap de la facture (WhatsApp ne permet pas
   // de joindre un fichier automatiquement depuis un lien web — seul le texte est pré-rempli)
-  const waLines = (items||[]).map(it => `• ${it.nom||'—'} ×${it.qte||1} — ${SE.fprix((it.prix||0)*(it.qte||1))}`).join('\n');
+  const waLines = (items||[]).map(it => `• ${it.nom||'—'} ×${it.qte||1}, ${SE.fprix((it.prix||0)*(it.qte||1))}`).join('\n');
   const waText = encodeURIComponent(
-    `Facture SenMarché — ${cmd.numero||''}\n${date}\n\n${waLines}\n\nTotal : ${SE.fprix(cmd.total_ttc||0)}\n\nMerci de votre confiance !`
+    `Facture SenMarché, ${cmd.numero||''}\n${date}\n\n${waLines}\n\nTotal : ${SE.fprix(cmd.total_ttc||0)}\n\nMerci de votre confiance !`
   );
   document.getElementById('invoice-wa').href = `https://wa.me/221778038874?text=${waText}`;
 

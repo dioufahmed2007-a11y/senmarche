@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Collection — SenMarché</title>
+<title>Collection | SenMarché</title>
 <meta name="description" content="Une collection SenMarché : pièces sélectionnées, vérifiées avant envoi. Paiement à la récupération.">
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="logo.png">
@@ -100,7 +100,7 @@
   }
 
   function setHero(col) {
-    document.title = `${col.nom} — SenMarché`;
+    document.title = `${col.nom}, SenMarché`;
     document.getElementById('col-title').innerHTML = esc(col.nom).replace(/(\d{4})/, '<em>$1</em>');
     document.getElementById('col-desc').textContent = col.description || '';
     if (col.image_url) {
@@ -130,7 +130,7 @@
     root.innerHTML = `
       <section class="chap chap--tight"><div class="m-wrap"><div class="stage rv"><div class="vit">
         <div class="vit-win"><div class="vit-frame tz-frame" style="--bl:${bl}px">${frame}<span class="tz-q">?</span></div><span class="vit-floor"></span><span class="vit-sticker">Bientôt</span></div>
-        <div class="vit-info"><span class="eyebrow">Avant-première</span><h2 class="vit-name">Le rideau se lève bientôt</h2>
+        <div class="vit-info"><h2 class="vit-name">Le rideau se lève bientôt</h2>
           <div class="vit-desc"><p>${esc(col.description || 'Une nouvelle collection arrive.')}</p><p>Voici une première pièce, volontairement un peu floue. Plus la date approche, plus elle se dévoile.</p></div>
           ${cd}
           <form class="tzs-form" id="tz-form" novalidate><input id="tz-nom" autocomplete="given-name" placeholder="Ton prénom"><input id="tz-tel" type="tel" autocomplete="tel" placeholder="Ton numéro WhatsApp"><button type="submit" class="btn-s" id="tz-btn">Me prévenir</button></form>
@@ -175,12 +175,12 @@
         if (data) arts = data;
       }
 
-      if (col.statut === 'a_venir') { document.getElementById('chero').classList.add('chero--compact'); document.getElementById('col-badge').textContent = '✦ Prochain arrivage'; meta(['Avant-première', arts.length ? arts.length + ' pièces' : '']); renderTeaser(col, arts); return; }
+      if (col.statut === 'a_venir') { document.getElementById('chero').classList.add('chero--compact'); document.getElementById('col-badge').textContent = 'Prochain arrivage'; meta(['Avant-première', arts.length ? arts.length + ' pièces' : '']); renderTeaser(col, arts); return; }
       document.getElementById('col-badge').textContent = '● Disponible maintenant';
 
       const parts = []; let n = 0;
       if (!arts.length) {
-        parts.push(`<section class="chap"><div class="m-wrap"><div class="empty-note"><h3 class="t-big">Cette collection <i>se prépare</i></h3><p>Les pièces arrivent bientôt.</p><a href="catalogue.html" class="btn-s">Voir le catalogue</a></div></div></section>`);
+        parts.push(`<section class="chap"><div class="m-wrap"><div class="empty-note"><h3 class="t-big">Cette collection se prépare</h3><p>Les pièces arrivent bientôt.</p><a href="catalogue.html" class="btn-s">Voir le catalogue</a></div></div></section>`);
       } else {
         /* ── looks (tables looks + look_articles, sinon colonne guides) ── */
         let looks = [];
@@ -209,7 +209,7 @@
         parts.push(`<section class="chap chap--tight"><div class="m-wrap">${head(n, 'En <i>vitrine</i>')}
           <div class="stage rv"><div class="vit">
             <div class="vit-win"><div class="vit-frame ${feat.photo_url ? '' : 'noimg'}">${photo(feat.photo_url, 900, feat.nom)}</div><span class="vit-floor"></span><span class="vit-sticker">${chosen ? 'Pièce<br>maîtresse' : 'À ne pas<br>manquer'}</span></div>
-            <div class="vit-info"><span class="eyebrow">Réf. ${esc(feat.reference)}</span><h3 class="vit-name">${esc(feat.nom)}</h3>
+            <div class="vit-info"><h3 class="vit-name">${esc(feat.nom)}</h3>
               <div class="vit-desc">${MUI.paras(feat.description || 'Une pièce centrale de cette collection.')}</div>
               <div class="vit-price"><b>${fprix(feat.prix_vente_fcfa)}</b>${d.pct ? `<s>${fprix(d.ref)}</s><em>−${d.pct}%</em>` : ''}</div>
               <div class="vit-actions">${out ? '<span class="btn-s is-off">Indisponible</span>' : `<button class="btn-s" data-cart-add="${esc(feat.reference)}">Ajouter au panier</button>`}<a href="produit.html?ref=${esc(feat.reference)}" class="btn-s btn-lite">Voir la pièce</a></div>
@@ -249,8 +249,8 @@
       const { data: nxt } = await SE.sb.from('collections').select('*').eq('statut', 'a_venir').neq('id', col.id).limit(1);
       const next = nxt && nxt.length ? nxt[0] : null;
       parts.push(`<section class="chap"><div class="m-wrap"><div class="next rv">${next
-        ? `<span class="eyebrow">La prochaine collection</span><h2>${esc(next.nom)}</h2><p>${esc(next.description || '')}</p><a href="collection.html?id=${esc(next.id)}" class="btn-s">Voir l'avant-goût</a>`
-        : `<span class="eyebrow">Et après ?</span><h2>D'autres pièces <i>arrivent</i></h2><a href="catalogue.html" class="btn-s">Voir le catalogue</a>`}</div></div></section>`);
+        ? `<h2>${esc(next.nom)}</h2><p>${esc(next.description || '')}</p><a href="collection.html?id=${esc(next.id)}" class="btn-s">Voir l'avant-goût</a>`
+        : `<h2>D'autres pièces arrivent</h2><a href="catalogue.html" class="btn-s">Voir le catalogue</a>`}</div></div></section>`);
 
       root.innerHTML = parts.join('');
 
@@ -264,7 +264,7 @@
             const tile = cb.querySelector(`.cb-tile[data-ref="${CSS.escape(b.dataset.ref)}"]`); if (tile) tile.classList.toggle('off', !on);
             if (on) { sum += +b.dataset.prix; k++; }
           });
-          total.textContent = fprix(sum); count.textContent = k ? `Ta sélection · ${k} pièce${k > 1 ? 's' : ''}` : 'Rien de sélectionné';
+          total.textContent = fprix(sum); count.textContent = k ? `Ta sélection, ${k} pièce${k > 1 ? 's' : ''}` : 'Rien de sélectionné';
           add.disabled = !k; add.style.opacity = k ? '' : '.45';
         };
         boxes.forEach(b => b.addEventListener('change', refresh)); refresh();

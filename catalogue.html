@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Catalogue — SenMarché</title>
+<title>Catalogue | SenMarché</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preload" href="font-archivo.woff2" as="font" type="font/woff2" crossorigin>
@@ -199,7 +199,7 @@ button{cursor:pointer;font-family:inherit}
 
 <main>
 <div class="chead"><div class="pw">
-<div class="sh"><span class="sh-n" id="sh-count">0</span><h2 id="h1">Tout le <i>catalogue</i></h2><span class="mono" id="sub">Tous les articles disponibles chez SenMarché.</span></div>
+<div class="sh"><span class="sh-n" id="sh-count">0</span><h2 id="h1">Tout le catalogue</h2><span class="mono" id="sub">Tous les articles disponibles chez SenMarché.</span></div>
 <div class="sbar" id="sbar"><input id="search" type="search" placeholder="Chercher un article, une référence…" autocomplete="off"><button id="s-x" aria-label="Effacer la recherche">×</button></div>
 </div></div>
 <div class="pw">
@@ -324,7 +324,7 @@ function qrows() {
   const cats = CATS.map(x => ({ x, n: ARTS.filter(a => a.categorie_id === x.id && (!S.stock || inStock(a))).length })).filter(o => o.n > 0 && (!S.unis.length || S.unis.includes(univers(o.x.id))));
   $('q-cat').innerHTML = cats.length > 1 ? cats.map(o => `<button class="qc sm${S.cats.includes(o.x.id) ? ' on' : ''}" data-q="c:${o.x.id}">${esc(o.x.nom)}<em>${o.n}</em></button>`).join('') : '';
   const f = S.etats.length + (S.min !== null ? 1 : 0) + (S.max !== null ? 1 : 0);
-  $('f-open').textContent = f ? `Filtres · ${f}` : 'Filtres';
+  $('f-open').textContent = f ? `Filtres, ${f}` : 'Filtres';
 }
 document.querySelector('.qrows').addEventListener('click', e => {
   const b = e.target.closest('[data-q]'); if (!b) return;
@@ -362,7 +362,7 @@ async function boot() {
   if (us.length > 1) { $('f-uni').innerHTML = us.map(u => `<label class="fo"><input type="checkbox" data-u="${u}"> ${UNI[u]}<span class="n">${uc[u]}</span></label>`).join(''); }
 
   if (S.cats.length === 1 && catName[S.cats[0]]) {
-    const n = catName[S.cats[0]]; { const w = String(n).split(' '); $('h1').innerHTML = esc(w.slice(0, -1).join(' ')) + (w.length > 1 ? ' ' : '') + '<i>' + esc(w[w.length - 1]) + '</i>'; } $('sub').textContent = 'Tous les articles de la catégorie ' + n + '.'; document.title = n + ' — SenMarché';
+    const n = catName[S.cats[0]]; { const w = String(n).split(' '); $('h1').innerHTML = esc(w.slice(0, -1).join(' ')) + (w.length > 1 ? ' ' : '') + '<i>' + esc(w[w.length - 1]) + '</i>'; } $('sub').textContent = 'Tous les articles de la catégorie ' + n + '.'; document.title = n + ', SenMarché';
   }
   $('search').value = S.q;
 

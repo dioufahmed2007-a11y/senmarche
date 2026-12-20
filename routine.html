@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ma routine — SenMarché</title>
+<title>Ma routine | SenMarché</title>
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
 <link rel="stylesheet" href="tokens.css">
@@ -32,7 +32,7 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
 .btn.ghost{background:none;color:var(--muted);padding-left:0}
 .rnav{display:flex;align-items:center;justify-content:space-between;margin-top:14px}
 .load{text-align:center;margin:auto;padding:40px 0}
-.drop{width:46px;height:46px;margin:0 auto 18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ac);animation:pulse 1.2s ease-in-out infinite}
+.drop{width:46px;height:46px;margin:0 auto 18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ac);}
 @keyframes pulse{50%{transform:rotate(-45deg) scale(1.25);opacity:.6}}
 .tabs{display:flex;gap:8px;margin:6px 0 18px}
 .tab{flex:1;font:inherit;font-weight:600;color:var(--ink);border:1.5px solid var(--border);border-radius:99px;padding:11px;background:var(--card);cursor:pointer}
@@ -44,13 +44,13 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
 .stp .no{font-size:.75rem;color:var(--ac);font-weight:700;text-transform:uppercase;letter-spacing:.05em}
 .stp b{display:block;color:var(--ink);margin:2px 0}
 .stp small{display:block;color:var(--muted);line-height:1.45;margin-top:4px}
-.stp.na{border-style:dashed;border-left:4px solid var(--border)}
+.stp.na{border-style:dashed;border:1px solid var(--border)}
 .tot{display:flex;justify-content:space-between;font-weight:700;color:var(--ink);margin:16px 0}
 .plan{background:color-mix(in srgb,var(--ac) 8%,var(--card));border-radius:var(--r16,16px);padding:14px 16px;margin:6px 0 4px}.plan p{margin:6px 0 0;font-size:.9rem}
 .rt{width:100%;box-sizing:border-box}#v{min-width:0}.tot{gap:1rem}
 .chip{display:inline-block;font-size:.78rem;padding:4px 10px;border-radius:99px;background:color-mix(in srgb,var(--ac) 12%,var(--card));color:var(--ink);margin:0 6px 6px 0}.trail{margin:0 0 10px}
 .opt.pop{animation:pop .55s ease}@keyframes pop{40%{transform:translateY(-6px) scale(1.03)}100%{transform:scale(1.01)}}
-.stp{border-left:4px solid var(--ac)}.ph{width:84px;height:84px;flex:none;border-radius:var(--r8,10px);display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:color-mix(in srgb,var(--ac) 10%,var(--card))}.stp img{flex:none}
+.stp{border:1px solid var(--ac)}.ph{width:84px;height:84px;flex:none;border-radius:var(--r8,10px);display:flex;align-items:center;justify-content:center;font-size:1.9rem;background:color-mix(in srgb,var(--ac) 10%,var(--card))}.stp img{flex:none}
 .row{flex-direction:column}.row .btn{width:100%;text-align:center;box-sizing:border-box;white-space:normal;line-height:1.25}
 .hero{background:linear-gradient(155deg,color-mix(in srgb,var(--ac) 16%,var(--card)),var(--card) 70%);border:1px solid color-mix(in srgb,var(--ac) 20%,transparent);border-radius:26px;padding:30px 22px 22px;position:relative;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-50px;top:-50px;width:170px;height:170px;border-radius:50%;background:color-mix(in srgb,var(--ac) 14%,transparent)}
@@ -70,7 +70,7 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
 </head>
 <body>
 <main class="rt">
-  <div class="rt-top"><a href="soins.html">← Soins</a><span id="cnt" style="color:var(--muted);font-size:.85rem"></span></div>
+  <div class="rt-top"><a href="soins.html">Soins</a><span id="cnt" style="color:var(--muted);font-size:.85rem"></span></div>
   <div class="bar"><i id="bar"></i></div>
   <div id="v"></div>
 </main>
@@ -200,7 +200,7 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
 
   function intro() {
     qi = 0; setBar();
-    $('v').innerHTML = `<div class="scr hero"><span class="kick">SENMARCHÉ · SOINS</span><h1>Ta routine soin,<br><i>sur mesure</i></h1>
+    $('v').innerHTML = `<div class="scr hero"><span class="kick">SENMARCHÉ, SOINS</span><h1>Ta routine soin,<br>sur mesure</h1>
       <p>Réponds à quelques questions et reçois une routine du matin et du soir avec les produits de la boutique, et un guide PDF pour savoir comment les utiliser.</p>
       <div class="pills"><span>2 minutes</span><span>Matin et soir</span><span>Sans compte</span></div>
       <div class="st4"><div><b style="background:#A3193F">1</b>Nettoyer</div><div><b style="background:#6FA382">2</b>Cibler</div><div><b style="background:#E8905A">3</b>Hydrater</div><div><b style="background:#A3193F">4</b>Protéger</div></div>
@@ -216,7 +216,7 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
       <p class="warn">${q.k === 'libre' ? 'Évite les informations personnelles sensibles.' : 'Ces informations sont transmises à l’équipe SenMarché pour adapter ta routine.'}</p>
       ${last && !accName() ? `<input id="nm" maxlength="20" value="${esc(ans.nom || '')}" placeholder="Ton prénom (facultatif)" style="${INP}">` : ''}
       ${last && !accName() && (ans.traitement || ans.produits) ? `<input id="tel" maxlength="20" value="${esc(ans.tel || '')}" placeholder="Ton numéro WhatsApp, pour qu’on te réponde (facultatif)" style="${INP}">` : ''}
-      <div class="rnav"><button class="btn ghost" id="bk">← Retour</button><button class="btn" id="nx" ${q.req && !v ? 'disabled' : ''}>${last ? 'Voir ma routine' : 'Suivant'}</button></div>
+      <div class="rnav"><button class="btn ghost" id="bk">Retour</button><button class="btn" id="nx" ${q.req && !v ? 'disabled' : ''}>${last ? 'Voir ma routine' : 'Suivant'}</button></div>
       ${q.req ? '<p class="warn"><a href="#" id="unk">Je ne connais pas le nom</a></p>' : ''}</div>`;
     const keep = () => { ans[q.k] = $('free').value.trim(); if (last) { ans.nom = accName() || ($('nm') ? $('nm').value.trim() : ''); ans.tel = $('tel') ? $('tel').value.trim() : ''; } };
     $('free').oninput = () => { if (q.req) $('nx').disabled = !$('free').value.trim(); };
@@ -237,7 +237,7 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
     $('v').innerHTML = `<div class="scr">${tr ? `<div class="trail">${tr}</div>` : ''}<h2>${esc(q.t)}</h2>${q.hint ? `<p style="margin-bottom:6px">${esc(q.hint)}</p>` : ''}
       <div class="why"><b>Pourquoi cette question ?</b> ${esc(q.why)}</div>
       ${q.o.map(([k, l]) => `<button type="button" class="opt${(q.multi ? cur.includes(k) : cur === k) ? ' on' : ''}" data-k="${k}">${esc(l)}</button>`).join('')}
-      <div class="rnav"><button class="btn ghost" id="bk">← Retour</button>${q.multi ? `<button class="btn" id="nx" ${cur.length ? '' : 'disabled'}>Suivant</button>` : ''}</div></div>`;
+      <div class="rnav"><button class="btn ghost" id="bk">Retour</button>${q.multi ? `<button class="btn" id="nx" ${cur.length ? '' : 'disabled'}>Suivant</button>` : ''}</div></div>`;
     $('bk').onclick = () => { qi--; qi ? ask() : intro(); };
     if (q.multi) $('nx').onclick = go;
     const paint = l => document.querySelectorAll('.opt').forEach(o => o.classList.toggle('on', l.includes(o.dataset.k)));
@@ -284,7 +284,7 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
       const fill = c => d.setFillColor(c[0], c[1], c[2]), tc = c => d.setTextColor(c[0], c[1], c[2]), INK = [42, 26, 31];
       let y = 0, pg = 1;
       const bgp = () => { fill([251, 246, 239]); d.rect(0, 0, W, H, 'F'); };
-      const foot = () => { d.setFont('helvetica', 'normal'); d.setFontSize(8.5); tc([95, 79, 84]); d.text(T('SenMarché · Conseils cosmétiques, pas un avis médical'), M, H - 24); d.text(String(pg), W - M, H - 24, { align: 'right' }); };
+      const foot = () => { d.setFont('helvetica', 'normal'); d.setFontSize(8.5); tc([95, 79, 84]); d.text(T('SenMarché, Conseils cosmétiques, pas un avis médical'), M, H - 24); d.text(String(pg), W - M, H - 24, { align: 'right' }); };
       const need = h => { if (y + h > H - 50) { foot(); d.addPage(); pg++; bgp(); y = M; } };
       const slot = s => picks[s] && picks[s] !== 'deja' ? slotOf(s, picks[s].a) : (s === 'proteger' ? 'M' : s === 'cibler' ? 'S' : 'MS');
       bgp(); fill([163, 25, 63]); d.rect(0, 0, W, 130, 'F'); fill([184, 48, 90]); d.circle(W - 50, 10, 80, 'F');
@@ -335,7 +335,7 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
   function done(have, total) {
     $('bar').style.width = '100%'; $('cnt').textContent = '';
     $('v').innerHTML = `<div class="scr" style="text-align:center"><div class="ok">✓</div><h2>Ta routine est dans ton panier</h2>
-      <p>${have.length} produit${have.length > 1 ? 's' : ''} · ${fmt(total)}. Il ne te reste qu’à passer commande.</p>
+      <p>${have.length} produit${have.length > 1 ? 's' : ''}, ${fmt(total)}. Il ne te reste qu’à passer commande.</p>
       <div class="row"><a class="btn" href="panier.html">Voir mon panier et commander</a>
       <button type="button" class="btn" id="mypdf2" style="background:var(--card);color:var(--ink);border:1.5px solid var(--ac)">Télécharger ma routine en PDF</button></div>
       <div class="rnav" style="justify-content:center"><a class="btn ghost" href="soins.html">Continuer mes achats</a></div></div>`;
@@ -351,10 +351,10 @@ body.dark,html.dark body{--ac:#E24F7E;--ac-on:#1a0a10}
     let n = 0;
     const card = x => {
       n++; const d = 'style="animation-delay:' + (n * 0.18) + 's"';
-      if (x.p === 'deja') return `<div class="stp na" ${d}><div><span class="no">${n}. ${NAME[x.s]} · ${wh(x)}</span><b>Tu as déjà ce produit</b><small>Garde ton produit actuel pour cette étape. ${esc(HOW[x.s])}</small></div></div>`;
+      if (x.p === 'deja') return `<div class="stp na" ${d}><div><span class="no">${n}. ${NAME[x.s]}, ${wh(x)}</span><b>Tu as déjà ce produit</b><small>Garde ton produit actuel pour cette étape. ${esc(HOW[x.s])}</small></div></div>`;
       if (!x.p) return `<div class="stp na" ${d}><div><span class="no">${NAME[x.s]}</span><b>Bientôt en boutique</b><small>On n’a pas encore le bon produit pour cette étape. <a href="${WA}${encodeURIComponent('Bonjour, je cherche un produit pour l’étape ' + NAME[x.s] + ' de ma routine')}">Demande-nous sur WhatsApp</a>.</small></div></div>`;
       const a = x.p.a, ph = img(a.photo_url, 200);
-      return `<div class="stp" ${d}>${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<div class="ph">${{ nettoyer: '💧', cibler: '✨', hydrater: '🌿', proteger: '☀️' }[x.s]}</div>`}<div><span class="no">${n}. ${NAME[x.s]} · ${wh(x)}</span><b>${esc(a.nom)}</b><span style="color:var(--ink)">${fmt(P(a))}</span>
+      return `<div class="stp" ${d}>${ph ? `<img src="${esc(ph)}" alt="" loading="lazy">` : `<div class="ph">${{ nettoyer: '💧', cibler: '✨', hydrater: '🌿', proteger: '☀️' }[x.s]}</div>`}<div><span class="no">${n}. ${NAME[x.s]}, ${wh(x)}</span><b>${esc(a.nom)}</b><span style="color:var(--ink)">${fmt(P(a))}</span>
         ${x.p.why.length ? `<small>${esc(x.p.why.filter(w => w.startsWith('Convient')).concat(x.p.why.filter(w => !w.startsWith('Convient')).length ? ['Pensé pour : ' + x.p.why.filter(w => !w.startsWith('Convient')).join(', ')] : []).join(' · '))}</small>` : ''}<small>${esc(HOW[x.s])}</small></div></div>`;
     };
     $('v').innerHTML = `<div class="scr"><h2>${ans.nom ? 'Ta routine, ' + esc(ans.nom) : 'Ta routine'}</h2><p>Pour une peau ${SKN[ans.peau] || ''}${pf.co.length ? ' qui veut agir sur : ' + pf.co.map(c => CL[c]).join(' et ') : ''}, on a retenu ${have.length} produit${have.length > 1 ? 's' : ''}${pf.sp ? ', sans parfum' : ''}.</p><p>Voici tes produits, dans l’ordre où les utiliser.</p>

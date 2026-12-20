@@ -54,7 +54,7 @@
     return `<article class="dcol dcol-soon rv">
       <div class="dcol-teaser">${pieces}</div>
       <div>
-        <span class="dcol-tag">✦ Bientôt</span>
+        <span class="dcol-tag">Bientôt</span>
         <h3 class="dcol-name">${esc(col.nom)}</h3>
         ${col.description ? `<p class="dcol-desc">${esc(col.description)}</p>` : ''}
         ${cdHtml}
@@ -72,13 +72,13 @@
     return `<article class="dcol dcol-live rv">
       <div class="dcol-head"><div><span class="dcol-tag dcol-tag--live">● Disponible maintenant</span>
         <h3 class="dcol-name">${esc(col.nom)}</h3>${col.description ? `<p class="dcol-desc">${esc(col.description)}</p>` : ''}</div>
-        <a href="collection.html?id=${esc(col.id)}" class="btn-s">Voir la collection →</a></div>
+        <a href="collection.html?id=${esc(col.id)}" class="btn-s">Voir la collection</a></div>
       ${arts ? `<div class="dcol-arts">${arts}</div>` : ''}
-      <p class="dcol-note">Stock limité · Paiement à la récupération</p></article>`;
+      <p class="dcol-note">Stock limité, Paiement à la récupération</p></article>`;
   }
 
   function renderFallback() {
-    return `<div class="empty-note"><h3 class="t-big">Pas de collection <i>pour le moment</i></h3>
+    return `<div class="empty-note"><h3 class="t-big">Pas de collection pour le moment</h3>
       <p>Les prochaines arrivent bientôt. En attendant, tout est dans le catalogue.</p>
       <a href="catalogue.html" class="btn-s">Voir le catalogue</a></div>`;
   }
@@ -87,7 +87,7 @@
     const avenir = collections.filter(c => c.statut === 'a_venir');
     const enCours = collections.filter(c => c.statut === 'en_cours');
     if (!avenir.length && !enCours.length) return renderFallback();
-    const header = opts.header === false ? '' : `<div class="sh"><span class="sh-n">✦</span><h2>Collections &amp; <i>drops</i></h2></div>`;
+    const header = opts.header === false ? '' : `<div class="sh"><span class="sh-n">✦</span><h2>Collections &amp; drops</h2></div>`;
     return `${header}<div class="dcol-list">${[...enCours.map(renderEnCours), ...avenir.map(renderAVenir)].join('')}</div>`;
   }
 

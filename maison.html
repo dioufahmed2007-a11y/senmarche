@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Maison &amp; Électroménager — SenMarché</title>
+<title>Maison &amp; Électroménager | SenMarché</title>
 <meta name="description" content="Électroménager, cuisine, salon, chambre : équipe chaque pièce de ta maison chez SenMarché.">
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="logo.png">
@@ -629,19 +629,16 @@ body.maison .subchips .filter-pill.active{color:var(--ink);background:none;box-s
   <h1 class="hero-title disp"><span>Maison</span><span class="ht-2 out">chaque pièce, bien équipée</span></h1>
   <div class="hero-row">
     <div class="hero-tags"><span>Électroménager, cuisine, salon, chambre</span><span>Vérifié avant envoi</span><span>Paiement à la récupération</span></div>
-    <a href="#pieces" class="btn-s">Voir les produits →</a>
+    <a href="#pieces" class="btn-s">Voir les produits</a>
   </div>
 </header>
 
 <!-- BANDE -->
-<div class="street-tape" aria-hidden="true"><div class="street-track">
-  <span>Cuisine</span><span>Vaisselle</span><span>Salon</span><span>Chambre</span><span>Électroménager</span><span>Déco</span>
-<span>Cuisine</span><span>Vaisselle</span><span>Salon</span><span>Chambre</span><span>Électroménager</span><span>Déco</span>
-</div></div>
+
 
 <!-- 01 PAR ENVIE : bandeau sombre pour le contraste -->
 <section class="sec band-soft" id="envies"><div class="container">
-  <div class="sh"><span class="sh-n">01</span><h2>Par <i>rayon</i></h2><span class="mono" id="grid-count"></span></div>
+  <div class="sh"><span class="sh-n">01</span><h2>Par rayon</h2><span class="mono" id="grid-count"></span></div>
     <div class="cats-strip" id="cats" role="group" aria-label="Choisir un rayon"></div>
   <div class="toolbar" id="toolbar"></div>
   <div class="subchips" id="subchips"></div>
@@ -655,14 +652,14 @@ body.maison .subchips .filter-pill.active{color:var(--ink);background:none;box-s
 
 <!-- 02 COFFRETS & OFFRES (seulement s'il y en a) -->
 <section class="sec" id="packs-sec" hidden><div class="container">
-  <div class="sh"><span class="sh-n">02</span><h2>Coffrets <i>&amp; offres</i></h2><span class="mono">Ensemble, c'est moins cher</span></div>
+  <div class="sh"><span class="sh-n">02</span><h2>Coffrets &amp; offres</h2><span class="mono">Ensemble, c'est moins cher</span></div>
   <div class="prod-grid" id="grid-packs"></div>
 </div></section>
 
 <!-- CONSEIL -->
 <section class="sec"><div class="container">
 <div class="advice">
-<div><h3>Quel appareil <i>pour toi</i> ?</h3><p>Frigo, climatiseur, machine à laver : dis-nous la taille de ta famille et ton budget, on te conseille sur WhatsApp.</p></div>
+<div><h3>Quel appareil pour toi ?</h3><p>Frigo, climatiseur, machine à laver : dis-nous la taille de ta famille et ton budget, on te conseille sur WhatsApp.</p></div>
 <a class="btn-s" target="_blank" rel="noopener" href="https://wa.me/221778038874?text=Bonjour%20SenMarch%C3%A9%2C%20j%E2%80%99ai%20besoin%20d%E2%80%99un%20conseil%20pour%20un%20appareil%20(maison)">Demander conseil</a>
 </div>
 </div></section>
@@ -670,9 +667,9 @@ body.maison .subchips .filter-pill.active{color:var(--ink);background:none;box-s
 <!-- FIN -->
 <section class="sec"><div class="container">
   <div class="closing">
-    <h3>Un appareil, <i>un modèle précis</i> ?</h3>
+    <h3>Un appareil, un modèle précis ?</h3>
     <p>Dis-nous la marque ou le modèle, on te le déniche.</p>
-    <div class="row"><a href="demande-speciale.html" class="btn-s">Demande spéciale →</a><a href="https://wa.me/221778038874?text=Bonjour%20SenMarch%C3%A9%2C%20je%20cherche%20un%20produit%20pr%C3%A9cis" target="_blank" rel="noopener" class="btn-s btn-o">Écrire sur WhatsApp</a></div>
+    <div class="row"><a href="demande-speciale.html" class="btn-s">Demande spéciale</a><a href="https://wa.me/221778038874?text=Bonjour%20SenMarch%C3%A9%2C%20je%20cherche%20un%20produit%20pr%C3%A9cis" target="_blank" rel="noopener" class="btn-s btn-o">Écrire sur WhatsApp</a></div>
   </div>
 </div></section>
 
@@ -775,7 +772,7 @@ body.maison .subchips .filter-pill.active{color:var(--ink);background:none;box-s
     let badges = '';
     if (opts.offre) badges += `<span class="p-badge offre">Offre</span>`;
     if (a.prix_min_fcfa && a.prix_min_fcfa > prix) badges += `<span class="p-badge stock">−${Math.round((1 - prix / a.prix_min_fcfa) * 100)} %</span>`;
-    if (lowStock) badges += `<span class="p-badge stock">⚡ Stock limité</span>`;
+    if (lowStock) badges += `<span class="p-badge stock">Stock limité</span>`;
     const needsSize = !!(window.SE && SE.needsSize && SE.needsSize(a));
     const button = (isOut || needsSize) ? `<button class="p-action view" data-ref="${esc(a.reference)}">${needsSize && !isOut ? 'Choisir la taille' : "Voir l'article"}</button>` : `<button class="p-action add" data-cart-add="${esc(a.reference)}">Ajouter au panier</button>`;
     const img = photo ? `<img src="${esc(photo)}" alt="${esc(nom)}" loading="lazy" onerror="${NOIMG}">` : '';
@@ -867,7 +864,7 @@ body.maison .subchips .filter-pill.active{color:var(--ink);background:none;box-s
   }
   function drawCats(){
     const chip = (f, label, n) => `<button type="button" class="cat-chip${st.f === f ? ' active' : ''}" data-f="${f}" aria-pressed="${st.f === f}"><span class="ic">${svg(f)}</span><span class="l">${label}</span><small>${n}</small></button>`;
-    const soins = `<a class="cat-chip link" href="soins.html"><span class="ic">${svg('peau')}</span><span class="l">Crèmes &amp; soins</span><small>autre page →</small></a>`;
+    const soins = `<a class="cat-chip link" href="soins.html"><span class="ic">${svg('peau')}</span><span class="l">Crèmes &amp; soins</span><small>autre page</small></a>`;
     const bij = count('bij') < 2 ? `<div class="cat-chip link" style="opacity:.75;cursor:default"><span class="ic">${svg('bij')}</span><span class="l">Bijoux</span><small>bientôt</small></div>` : '';
     $('cats').innerHTML = (ITEMS.length ? ZONES.map(z => count(z.k) >= 1 ? chip(z.k, z.t, count(z.k)) : '').join('') : '') ;
   }
@@ -877,13 +874,13 @@ body.maison .subchips .filter-pill.active{color:var(--ink);background:none;box-s
     if (!subs || base.length < SUB_MIN) return off();
     const rows = subs.map((s, i) => ({ i, t: s.t, n: base.filter(a => subOk(s, a)).length })).filter(x => x.n > 0);
     if (rows.length < 2) return off();
-    const pill = (i, label, n) => `<button type="button" class="filter-pill${st.sub === i ? ' active' : ''}" data-s="${i}">${label} · ${n}</button>`;
+    const pill = (i, label, n) => `<button type="button" class="filter-pill${st.sub === i ? ' active' : ''}" data-s="${i}">${label}, ${n}</button>`;
     $('subchips').innerHTML = '<span class="sublabel">Affiner</span>' + pill(-1, 'Tout ' + zname(st.f).toLowerCase(), base.length) + rows.map(x => pill(x.i, x.t, x.n)).join('');
   }
   function drawTools(){
     const nPP = ITEMS.filter(isPetit).length;
     $('toolbar').innerHTML = ITEMS.length ? `<input type="search" class="cq" id="cq" placeholder="Rechercher un produit" value="${esc(st.q)}" aria-label="Rechercher">`
-      + (nPP ? `<label class="pp-toggle${st.pp ? ' on' : ''}"><input type="checkbox" id="pp"${st.pp ? ' checked' : ''}> Petits prix <small>moins de ${PETIT.toLocaleString('fr-FR')} FCFA · ${nPP}</small></label>` : '')
+      + (nPP ? `<label class="pp-toggle${st.pp ? ' on' : ''}"><input type="checkbox" id="pp"${st.pp ? ' checked' : ''}> Petits prix <small>moins de ${PETIT.toLocaleString('fr-FR')} FCFA, ${nPP}</small></label>` : '')
       + `<select class="sort-select" id="sort" aria-label="Trier"><option value="default"${st.sort === 'default' ? ' selected' : ''}>Trier par</option><option value="prix_asc"${st.sort === 'prix_asc' ? ' selected' : ''}>Prix ↑</option><option value="prix_desc"${st.sort === 'prix_desc' ? ' selected' : ''}>Prix ↓</option></select>` : '';
     const q = $('cq'); if (q) q.addEventListener('input', e => { st.q = e.target.value; drawGrid(); });
   }
@@ -892,12 +889,12 @@ body.maison .subchips .filter-pill.active{color:var(--ink);background:none;box-s
     const list = applyFilter(), on = st.f !== 'all' || st.pp || st.q.trim();
     $('grid-count').textContent = ITEMS.length + ' produit' + (ITEMS.length > 1 ? 's' : '');
     const soinQ = st.q.trim() && SOIN_WORDS.test(norm(st.q));
-    $('activeline').innerHTML = ITEMS.length ? `<span>${list.length} résultat${list.length > 1 ? 's' : ''}${st.f !== 'all' ? ' · ' + esc(zname(st.f)) : ''}${st.pp ? ' · petits prix' : ''}${soinQ ? '<span class="soin-note">Tu cherches un soin ? <a href="soins.html">Les crèmes et sérums sont dans Soins →</a></span>' : ''}</span>${on ? '<button type="button" id="reset">Tout afficher</button>' : ''}` : '';
+    $('activeline').innerHTML = ITEMS.length ? `<span>${list.length} résultat${list.length > 1 ? 's' : ''}${st.f !== 'all' ? ' · ' + esc(zname(st.f)) : ''}${st.pp ? ' · petits prix' : ''}${soinQ ? '<span class="soin-note">Tu cherches un soin ? <a href="soins.html">Les crèmes et sérums sont dans Soins</a></span>' : ''}</span>${on ? '<button type="button" id="reset">Tout afficher</button>' : ''}` : '';
     const rs = $('reset'); if (rs) rs.addEventListener('click', () => { st.f = 'all'; st.sub = -1; st.pp = false; st.q = ''; st.sort = 'default'; drawAll(); });
     if (!list.length){
       const none = !ITEMS.length;
       $('more').innerHTML = '';
-      if (soinQ){ $('grid').innerHTML = '<div class="nores"><h3>Ça se trouve dans Soins</h3><p>Les crèmes, sérums et nettoyants ont leur propre page, avec leurs filtres.</p><a class="btn-s" href="soins.html">Aller dans Soins →</a></div>'; return; }
+      if (soinQ){ $('grid').innerHTML = '<div class="nores"><h3>Ça se trouve dans Soins</h3><p>Les crèmes, sérums et nettoyants ont leur propre page, avec leurs filtres.</p><a class="btn-s" href="soins.html">Aller dans Soins</a></div>'; return; }
       $('grid').innerHTML = `<div class="nores"><h3>${none ? 'Bientôt de nouveaux produits' : 'Rien pour ça, pour l\'instant'}</h3><p>${none ? 'Rien ici pour le moment.' : 'Aucun produit ne correspond.'} Dis-nous ce que tu cherches, on te le trouve.</p><a class="btn-s" target="_blank" rel="noopener" href="${WA}${encodeURIComponent('Bonjour SenMarché, je cherche en beauté : ' + (st.f !== 'all' ? zname(st.f) + ' ' : '') + (st.q || ''))}">Écrire sur WhatsApp</a></div>`;
       return;
     }

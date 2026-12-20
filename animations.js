@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    SENMARCHÉ — ANIMATIONS.JS v4 (refactorisé)
-   Sons · Splash · Transitions · Vol panier · Reveal · Menu mobile
+   Sons, Splash, Transitions, Vol panier, Reveal, Menu mobile
    ═══════════════════════════════════════════════════════════════ */
 (function () {
   'use strict';
@@ -174,7 +174,7 @@
   }
 
   /* ─────────────────────────────────────────────────────────
-     VOL PANIER — image qui vole vers l'icône panier
+     VOL PANIER, image qui vole vers l'icône panier
   ───────────────────────────────────────────────────────── */
   function flyToCart(imgEl) {
     const cartEl = document.querySelector('.nav-badge')?.closest('a')
@@ -286,7 +286,7 @@
   /* ─────────────────────────────────────────────────────────
      REVEAL AU SCROLL — IntersectionObserver
   ───────────────────────────────────────────────────────── */
-  function initReveal() {
+  function initReveal() { const mark=()=>document.querySelectorAll('.reveal:not(.vis)').forEach(el=>el.classList.add('vis')); mark(); window.addEventListener('content:loaded',mark); return;
     const io = new IntersectionObserver(entries => {
       entries.forEach(e => {
         if (e.isIntersecting) { e.target.classList.add('vis'); io.unobserve(e.target); }
