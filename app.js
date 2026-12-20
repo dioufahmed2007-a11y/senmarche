@@ -540,7 +540,7 @@ SE.Commandes = {
     let saved = false;
     if (SE.sb){
       try {
-        const { data, error } = await SE.sb.from('commandes').insert([record]).select();
+        const { data, error } = await SE.sb.from('commandes').insert([record]);
         if (error) throw error;
         saved = true;
         console.log('[SenMarché] Commande créée:', numero);
@@ -690,7 +690,7 @@ SE.initWishlist = () => {
     const ref = btn.dataset.ref;
     const active = SE.Wishlist.toggle(ref);
     btn.classList.toggle('active', active);
-    btn.textContent = active ? '♥' : '♡';
+    if(!btn.querySelector('svg')) btn.textContent = active ? '♥' : '♡'; btn.setAttribute('aria-pressed', active);
     document.querySelectorAll('[data-wish-count]').forEach(el => {
       const n = SE.Wishlist.count();
       el.textContent = n;
@@ -1087,3 +1087,13 @@ SE.Onboarding = {
     document.getElementById('se-ob-next').textContent = this._idx === this._cards.length - 1 ? 'Terminer' : 'Suivant';
   },
 };
+
+
+/* Sons branchés sur le panier et les favoris, sans toucher à leurs fonctions */
+(function(){
+  const wrap=(o,k,fn)=>{ if(!o||typeof o[k]!=='function') return; const f=o[k]; o[k]=function(){ const r=f.apply(this,arguments); try{ fn(r) }catch(e){} return r; }; };
+  wrap(SE.Cart,'add',()=>window.SEFX&&SEFX.play('add'));
+  wrap(SE.Wishlist,'toggle',r=>window.SEFX&&SEFX.play(r?'fav':'unfav'));
+  /* Image introuvable : on retire l'icône cassée, la tuile de la carte reste propre */
+  document.addEventListener('error',e=>{ const i=e.target; if(i&&i.tagName==='IMG'&&!i.dataset.broken){ i.dataset.broken='1'; i.style.visibility='hidden'; } },true);
+})();

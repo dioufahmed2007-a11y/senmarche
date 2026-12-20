@@ -5,7 +5,7 @@
    - Cache-first pour les fonts et images
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'senmarche-v4';
+const CACHE_NAME = 'senmarche-v4-b';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -54,6 +54,7 @@ self.addEventListener('activate', event => {
 self.addEventListener('fetch', event => {
   try { if (/tile\.openstreetmap\.org|arcgisonline\.com|cartocdn\.com/.test(new URL(event.request.url).hostname)) return; } catch (e) {}
   const { request } = event;
+  if (request.method !== 'GET' || !/^https?:/.test(request.url)) return;
   const url = new URL(request.url);
 
   /* Supabase → Network-first (toujours fresh) */
