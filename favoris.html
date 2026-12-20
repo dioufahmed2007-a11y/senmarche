@@ -101,7 +101,7 @@
     return;
   }
   
-  document.getElementById('sub').textContent = `${favArts.length} article${favArts.length>1?'s':''} en favoris.`;
+  document.getElementById('sub').textContent = `${favArts.length} article${favArts.length>1?'s':''} en favoris.` + (refs.length > favArts.length ? ` ${refs.length - favArts.length} ${refs.length - favArts.length>1?'ne sont':'n’est'} plus disponible${refs.length - favArts.length>1?'s':''}.` : '');
   document.getElementById('grid').innerHTML = favArts.map(SE.productCard).join('');
 })();
 </script>

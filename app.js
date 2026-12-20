@@ -686,6 +686,7 @@ SE.initWishlist = () => {
   document.addEventListener('click', e => {
     const btn = e.target.closest('.p-wish');
     if (!btn) return;
+    if (e.defaultPrevented) return;   /* la page a déjà traité ce clic (évite le double basculement) */
     e.preventDefault(); e.stopPropagation();
     const ref = btn.dataset.ref;
     const active = SE.Wishlist.toggle(ref);
