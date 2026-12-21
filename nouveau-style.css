@@ -1,0 +1,18 @@
+/* NOUVEAU STYLE (règle 60-30-10) : l'accent reste sur l'achat, le prix et l'état actif.
+   Cette feuille est ajoutée en dernier. Pour revenir à l'ancien style, retire la ligne <link ... nouveau-style.css> des pages. */
+
+/* Étiquettes, autocollants et badges : neutres */
+.sticker,.drop-tag,.p-badge.neuf,.p-badge.stock,.p-badge.offre{background:var(--bg2)!important;color:var(--ink)!important;border:1px solid var(--border)!important;box-shadow:none!important}
+.sticker{transform:none!important}
+
+/* Petits textes décoratifs, mots colorés dans les titres, compte à rebours, étiquettes de hero */
+.mono,.hero-tags,.chrono-val,.sh h2 i,.mkt-text h3 i,.hero-title i,.hero-title em{color:var(--ink)!important}
+.hero-s-top .mono{color:var(--stone)!important}
+.chrono-unit,.hero-tags{border-color:var(--border)!important}
+.sh-n{-webkit-text-stroke-color:var(--border)!important}
+
+/* Pastilles d'icônes des questions fréquentes */
+.faq-q .ic{background:var(--bg2)!important;color:var(--ink)!important;border-color:var(--border)!important}
+
+/* Soulignements de titres : fin trait neutre */
+h2{border-bottom-color:var(--border)!important}
