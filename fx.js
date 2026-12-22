@@ -187,13 +187,60 @@
     else if (/sport|fitness|foot|combat|boxe|running/i.test(cat)) s = 'Complète ta tenue de sport';
     if (h.textContent !== s) h.textContent = s;
   }
+  /* Icônes fines à la place des emojis (les emojis venant de la base de données sont convertis à l'affichage) */
+  var EMO = /[\u{1F300}-\u{1FAFF}\u{2600}-\u{2604}\u{2607}-\u{2712}\u{2715}-\u{27BF}\u{2B50}\u{231A}-\u{23FF}][\uFE0F\u200D]*/gu;
+  var IC = {
+    cart: '<circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.7 12.4a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.5L21 8H6"/>',
+    trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 6H4v2a3 3 0 0 0 3 3M16 6h4v2a3 3 0 0 1-3 3"/><path d="M12 13v4M8 21h8M10 17h4"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>',
+    shop: '<path d="M3 21h18M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/>',
+    truck: '<path d="M2 6h11v10H2zM13 9h4l4 4v3h-8"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/>',
+    card: '<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/>',
+    check: '<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+    star: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    gift: '<rect x="3" y="8" width="18" height="4"/><path d="M12 8v13M5 12v9h14v-9"/><path d="M12 8c-2 0-4-1-4-3s3-2 4 3zM12 8c2 0 4-1 4-3s-3-2-4 3z"/>',
+    chat: '<path d="M4 5h16v11H9l-5 4z"/>',
+    pin: '<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.4"/>',
+    phone: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+    heart: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>',
+    tag: '<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.2"/>',
+    user: '<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+    shield: '<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+  };
+  var AL = { '\u{1F6D2}': 'cart', '\u{1F6CD}': 'cart', '\u{1F3C6}': 'trophy', '\u{1F310}': 'globe', '\u{1F3E2}': 'shop', '\u{1F3EC}': 'shop', '\u{1F3EA}': 'shop',
+    '\u{1F512}': 'lock', '\u{1F510}': 'lock', '\u{1F4E6}': 'box', '\u{1F69A}': 'truck', '\u{1F69B}': 'truck', '\u{1F4B3}': 'card', '\u2705': 'check', '\u2B50': 'star',
+    '\u{1F381}': 'gift', '\u{1F4AC}': 'chat', '\u{1F4CD}': 'pin', '\u{1F4F1}': 'phone', '\u2764': 'heart', '\u2665': 'heart', '\u{1F3F7}': 'tag', '\u{1F464}': 'user',
+    '\u{1F6E1}': 'shield', '\u23F0': 'clock', '\u23F1': 'clock', '\u{1F550}': 'clock' };
+  function iconSvg(n) { return '<span class="sefx-ic" aria-hidden="true"><svg viewBox="0 0 24 24">' + IC[n] + '</svg></span>'; }
+  function iconsIn(root) {
+    if (!root) return; var nodes = [];
+    if (root.nodeType === 3) nodes.push(root);
+    else if (root.nodeType === 1) { var w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT); while (w.nextNode()) nodes.push(w.currentNode); }
+    nodes.forEach(function (n) {
+      var s = n.nodeValue; if (!s) return; EMO.lastIndex = 0; if (!EMO.test(s)) return; EMO.lastIndex = 0;
+      var p = n.parentNode; if (!p || /^(SCRIPT|STYLE|TEXTAREA|NOSCRIPT)$/.test(p.nodeName)) return;
+      if (p.closest && p.closest('.p-wish,[data-noicon]')) return;
+      if (/^(OPTION|TITLE)$/.test(p.nodeName)) { n.nodeValue = s.replace(EMO, ''); return; }
+      var html = s.replace(/[&<>]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]; })
+        .replace(EMO, function (m) { var k = m.replace(/[\uFE0F\u200D]/g, ''); return AL[k] ? iconSvg(AL[k]) : ''; });
+      var tpl = document.createElement('template'); tpl.innerHTML = html; p.replaceChild(tpl.content, n);
+    });
+  }
+  var ics = document.createElement('style');
+  ics.textContent = '.sefx-ic{display:inline-block;width:1.1em;height:1.1em;vertical-align:-.18em;margin-right:.35em}.sefx-ic svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}';
+  document.head.appendChild(ics);
+
   function boot() {
     var raf = 0;
     function refresh() {
       soundBtn(); hearts(); lookTitle();
       var s = document.getElementById('stage'); if (s) FX.zoom(s);
     }
-    refresh();
+    refresh(); iconsIn(document.body);
+    new MutationObserver(function (ms) { ms.forEach(function (m) { m.addedNodes.forEach(function (x) { if (x.nodeType === 1 || x.nodeType === 3) iconsIn(x); }); }); }).observe(document.body, { childList: true, subtree: true });
     new MutationObserver(function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; refresh(); }); }).observe(document.body, { childList: true, subtree: true, characterData: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot); else boot();

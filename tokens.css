@@ -32,9 +32,9 @@
   --orange:    #E8904A;
 
   /* ── Typographie ── */
-  --ff-d: 'Newsreader', Georgia, serif;
-  --ff-b: 'Public Sans', system-ui, sans-serif;
-  --ff-m: 'JetBrains Mono', monospace;
+  --ff-d: 'El Messiri', Georgia, serif;
+  --ff-b: 'Bricolage Grotesque', system-ui, sans-serif;
+  --ff-m: 'Bricolage Grotesque', monospace;
 
   /* ── Espacements ── */
   --pad:    clamp(1rem, 5vw, 2.5rem);
@@ -67,15 +67,15 @@
    UNIVERS MAISON (Brico & Électroménager)
    S'active automatiquement sur la page maison.html
    ═══════════════════════════════════════════════════════════════ */
-body[data-univers="maison"]{--or:#F5A623;--or2:#FFB84D;--or-dim:rgba(245,166,35,.1);--or-line:rgba(245,166,35,.3);--ff-d:'Archivo',sans-serif;--ff-b:'Public Sans',system-ui,sans-serif}
+body[data-univers="maison"]{--or:#F5A623;--or2:#FFB84D;--or-dim:rgba(245,166,35,.1);--or-line:rgba(245,166,35,.3);--ff-d:'El Messiri',sans-serif;--ff-b:'Bricolage Grotesque',system-ui,sans-serif}
 :root[data-se-theme="light"] body[data-univers="maison"]{--bg:#EFEEE6;--bg2:#E5E4DA;--card:#F8F7F1;--card2:#E0DFD4;--border:rgba(30,30,20,.13);--ink:#1B1B18;--slate:#3A3A34;--stone:#66665D;--muted:#85857A;--or:#C2780A;--or2:#D98F1A}
 :root[data-se-theme="dark"] body[data-univers="maison"]{--bg:#1C1D22;--bg2:#23252B;--card:#2B2D34;--card2:#34363E;--border:rgba(255,255,255,.12);--ink:#ECEBE6;--slate:#CFCEC8;--stone:#A6A59E;--muted:#86857F}
 
-body[data-univers="fille"]{--or:#FF8FB1;--or2:#FFA6C4;--or-dim:rgba(255,143,177,.1);--or-line:rgba(255,143,177,.3);--ff-d:'Newsreader',serif;--ff-b:'Public Sans',system-ui,sans-serif}
+body[data-univers="fille"]{--or:#FF8FB1;--or2:#FFA6C4;--or-dim:rgba(255,143,177,.1);--or-line:rgba(255,143,177,.3);--ff-d:'El Messiri',serif;--ff-b:'Bricolage Grotesque',system-ui,sans-serif}
 :root[data-se-theme="light"] body[data-univers="fille"]{--bg:#F9EEF1;--bg2:#F3E2E8;--card:#FDF6F8;--card2:#F4E3EA;--border:rgba(214,92,135,.22);--ink:#3F2A33;--slate:#5E4650;--stone:#7A5E6C;--muted:#9C8391;--or:#D9568A;--or2:#E5709D}
 :root[data-se-theme="dark"] body[data-univers="fille"]{--bg:#231A20;--bg2:#2B2027;--card:#34262E;--card2:#3E2E37;--border:rgba(255,143,177,.2);--ink:#F3E9EE;--slate:#D9C9D1;--stone:#B39DA9;--muted:#8F7885}
 
-body[data-univers="sport"]{--or:#D0021B;--or2:#FF1A33;--or-dim:rgba(208,2,27,.1);--or-line:rgba(208,2,27,.3);--ff-d:'Archivo',sans-serif;--ff-b:'Public Sans',system-ui,sans-serif}
+body[data-univers="sport"]{--or:#D0021B;--or2:#FF1A33;--or-dim:rgba(208,2,27,.1);--or-line:rgba(208,2,27,.3);--ff-d:'El Messiri',sans-serif;--ff-b:'Bricolage Grotesque',system-ui,sans-serif}
 :root[data-se-theme="light"] body[data-univers="sport"]{--bg:#F1EAE9;--bg2:#E8DEDD;--card:#FAF5F4;--card2:#E3D7D6;--border:rgba(160,10,25,.2);--ink:#1F1213;--slate:#432E30;--stone:#6F5558;--muted:#8E7578;--or:#C20A1E;--or2:#D61A2E}
 :root[data-se-theme="dark"] body[data-univers="sport"]{--bg:#1C1819;--bg2:#231E1F;--card:#2A2425;--card2:#332C2D;--border:rgba(208,2,27,.32);--ink:#F3EFEE;--slate:#D2CBCB;--stone:#A99F9F;--muted:#877C7C;--or:#E3202F;--or2:#FF4455}
 

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head><script>try{var q=sessionStorage.getItem('se_rd'),c=navigator.connection||{},f=!(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||''));if(q){sessionStorage.removeItem('se_rd');if(f){var p=q.split('|');document.write('<style>#se-rd{position:fixed;inset:0;z-index:99998;background:#1C1819;color:#F3EFEE;display:grid;place-items:center;font:700 clamp(30px,7vw,64px) "El Messiri",serif}</style><div id="se-rd" data-k="'+p[0].replace(/[^rd]/g,'')+'">'+(p[1]||'').replace(/[<>&"]/g,'')+'</div>');setTimeout(function(){var e=document.getElementById('se-rd');e&&e.remove()},3500)}}}catch(e){}</script><script>try{var c2=navigator.connection||{};if(!sessionStorage.getItem('se_intro')&&!(matchMedia('(prefers-reduced-motion: reduce)').matches||c2.saveData||/2g|3g/.test(c2.effectiveType||''))){document.write('<style>#se-ov{position:fixed;inset:0;z-index:99999;background:#1C1819}</style><div id="se-ov"></div>');setTimeout(function(){var e=document.getElementById('se-ov');e&&e.remove()},4500)}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SenMarché | Le monde dans votre panier</title>
@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preload" href="font-archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font-elmessiri-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font-bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
@@ -20,9 +20,9 @@
    Préfixe --m- pour ne JAMAIS entrer en collision avec les variables
    que theme.js écrit sur <html> (--card, --ff-d, etc.). */
 :root{
-  --m-display:'Archivo',system-ui,sans-serif;
-  --m-serif:'Newsreader',Georgia,serif;
-  --m-body:'Public Sans',system-ui,sans-serif;
+  --m-display:'El Messiri',system-ui,sans-serif;
+  --m-serif:'El Messiri',Georgia,serif;
+  --m-body:'Bricolage Grotesque',system-ui,sans-serif;
   --gut:clamp(1.1rem,4.5vw,3rem);
 
   --m-vert:#0E4D3A;   --m-vert-2:#1F9670;
@@ -537,7 +537,7 @@ body.se-home .cta-cat .cta-title{font-family:var(--m-display);font-weight:800;fo
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="images.js"></script>
-<script src="fx.js" defer></script><script src="app.js"></script>
+<script src="ouverture.js" defer></script><script src="fx.js" defer></script><script src="app.js"></script>
 <script>
 (async function(){
   if (typeof SE !== 'undefined' && SE.initSupabase) SE.initSupabase();

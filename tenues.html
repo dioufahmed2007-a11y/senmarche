@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head>
+<head><script>try{var q=sessionStorage.getItem('se_rd'),c=navigator.connection||{},f=!(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||''));if(q){sessionStorage.removeItem('se_rd');if(f){var p=q.split('|');document.write('<style>#se-rd{position:fixed;inset:0;z-index:99998;background:#1C1819;color:#F3EFEE;display:grid;place-items:center;font:700 clamp(30px,7vw,64px) "El Messiri",serif}</style><div id="se-rd" data-k="'+p[0].replace(/[^rd]/g,'')+'">'+(p[1]||'').replace(/[<>&"]/g,'')+'</div>');setTimeout(function(){var e=document.getElementById('se-rd');e&&e.remove()},3500)}}}catch(e){}</script>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tenues | Univers Fille | SenMarché</title>
@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#FAF6F0">
 <link rel="icon" type="image/png" href="logo.png">
 <link rel="manifest" href="manifest.json">
-<link rel="preload" href="font-archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="font-elmessiri-700.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="font-bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="base.css">
@@ -267,7 +267,7 @@ body.se-mode .hero-row .btn-s{background:var(--m-bissap);color:var(--m-on-bissap
 @keyframes sway{0%,100%{rotate:-1.5deg}50%{rotate:2deg}}
 
 /* ═════════ FILLE v4 — ligne manuscrite sous le titre ═════════ */
-.hero-title .ht-2.out{font-family:'Parisienne','Newsreader',cursive;font-weight:400;font-style:normal;font-variation-settings:normal;text-transform:none;letter-spacing:.01em;-webkit-text-stroke:0;color:var(--m-acc-bissap);font-size:.5em;line-height:1;margin-top:-.04em;padding-left:.04em}
+.hero-title .ht-2.out{font-family:'El Messiri','El Messiri',cursive;font-weight:400;font-style:normal;font-variation-settings:normal;text-transform:none;letter-spacing:.01em;-webkit-text-stroke:0;color:var(--m-acc-bissap);font-size:.5em;line-height:1;margin-top:-.04em;padding-left:.04em}
 
 /* ═════════ TENUES — une page, deux ambiances ═════════
    abayas & voiles = calme, sobre (vert)  |  tendances = plus libre (rose) */
@@ -402,7 +402,7 @@ html{scroll-padding-top:70px}
 .zone-title{margin:.5rem 0 0;font-size:clamp(2.8rem,10vw,6.6rem);line-height:.95;letter-spacing:-.035em}
 .zone-sub{margin:1rem 0 0;max-width:44ch;font:500 clamp(1rem,2vw,1.2rem)/1.5 var(--m-body);opacity:.92}
 .zone[data-zone="abayas"] .zone-title{font-family:var(--m-serif);font-style:italic;font-weight:400;font-variation-settings:normal;text-transform:none}
-.zone[data-zone="tendances"] .zone-sub{font-family:'Parisienne','Newsreader',cursive;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;opacity:1}
+.zone[data-zone="tendances"] .zone-sub{font-family:'El Messiri','El Messiri',cursive;font-size:clamp(1.9rem,4.4vw,3rem);line-height:1.05;opacity:1}
 .zone[data-zone="abayas"] .zone-band .arch{position:absolute;right:clamp(1rem,8vw,8rem);bottom:0;width:clamp(150px,24vw,300px);height:92%;border:1.5px solid color-mix(in srgb,var(--pt-on) 40%,transparent);border-bottom:0;border-radius:999px 999px 0 0;z-index:0}
 .zone[data-zone="abayas"] .zone-band .arch::after{content:'';position:absolute;inset:14px 14px 0;border:1px solid color-mix(in srgb,var(--pt-on) 26%,transparent);border-bottom:0;border-radius:999px 999px 0 0}
 .zone[data-zone="tendances"] .zone-band .deco{right:-2%;bottom:-18%;width:clamp(230px,36vw,500px);z-index:0}
@@ -592,7 +592,7 @@ html{scroll-padding-top:116px}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="images.js"></script>
-<script src="fx.js" defer></script><script src="app.js"></script>
+<script src="ouverture.js" defer></script><script src="fx.js" defer></script><script src="app.js"></script>
 <script>
 (() => {
   'use strict';

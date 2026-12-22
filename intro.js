@@ -17,12 +17,12 @@
       #sp-canvas{position:absolute;inset:0;width:100%;height:100%}
       .sp-center{position:relative;z-index:1;text-align:center;animation:spIn .9s cubic-bezier(.16,1,.3,1) .1s both}
       @keyframes spIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-      .sp-logo{font-family:'Newsreader','Cormorant Garamond',Georgia,serif;font-size:clamp(3rem,12vw,6rem);font-weight:300;color:#FAFAF7;letter-spacing:-.01em}
+      .sp-logo{font-family:'El Messiri','Cormorant Garamond',Georgia,serif;font-size:clamp(3rem,12vw,6rem);font-weight:300;color:#FAFAF7;letter-spacing:-.01em}
       .sp-logo span{color:#D4AF37}
-      .sp-sub{font-family:'Public Sans','DM Sans',sans-serif;font-size:clamp(.65rem,2vw,.85rem);font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:rgba(212,175,55,.6);margin-top:.6rem;animation:spIn .9s cubic-bezier(.16,1,.3,1) .25s both}
+      .sp-sub{font-family:'Bricolage Grotesque','DM Sans',sans-serif;font-size:clamp(.65rem,2vw,.85rem);font-weight:500;letter-spacing:.35em;text-transform:uppercase;color:rgba(212,175,55,.6);margin-top:.6rem;animation:spIn .9s cubic-bezier(.16,1,.3,1) .25s both}
       .sp-line{width:0;height:1px;background:linear-gradient(90deg,transparent,#D4AF37,transparent);margin:1.5rem auto;animation:spLine 1.3s cubic-bezier(.16,1,.3,1) .45s forwards}
       @keyframes spLine{from{width:0;opacity:.2}to{width:clamp(160px,35vw,260px);opacity:1}}
-      .sp-tag{font-family:'Newsreader','Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(.85rem,2.5vw,1.1rem);color:rgba(250,250,247,.4);letter-spacing:.04em;animation:spIn .9s cubic-bezier(.16,1,.3,1) .65s both}`;
+      .sp-tag{font-family:'El Messiri','Cormorant Garamond',Georgia,serif;font-style:italic;font-size:clamp(.85rem,2.5vw,1.1rem);color:rgba(250,250,247,.4);letter-spacing:.04em;animation:spIn .9s cubic-bezier(.16,1,.3,1) .65s both}`;
     document.head.appendChild(css);
     document.body.prepend(el);
     document.documentElement.style.overflow = 'hidden';

@@ -5,10 +5,10 @@
    Mode sombre : theme.js v7 pose data-se-theme="dark" sur <html>.
    ═══════════════════════════════════════════════════════════════ */
 :root{
-  --m-display:'Archivo',system-ui,sans-serif;
-  --m-serif:'Newsreader',Georgia,serif;
-  --m-body:'Public Sans',system-ui,sans-serif;
-  --m-mono:'JetBrains Mono',ui-monospace,monospace;
+  --m-display:'El Messiri',system-ui,sans-serif;
+  --m-serif:'El Messiri',Georgia,serif;
+  --m-body:'Bricolage Grotesque',system-ui,sans-serif;
+  --m-mono:'Bricolage Grotesque',ui-monospace,monospace;
   --gut:clamp(1.1rem,4.5vw,3rem);
 
   --m-vert:#0E4D3A;   --m-vert-2:#1F9670;

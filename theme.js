@@ -23,7 +23,7 @@
         '--or-dim': 'rgba(30,20,10,.06)', '--or-line': 'rgba(30,20,10,.15)',
         '--ink': '#1E160C', '--slate': '#3F3020', '--stone': '#6C5B4B', '--muted': '#85735F',
         '--green': '#16A34A', '--red': '#DC2626', '--blue': '#2563EB',
-        '--ff-d': "'Public Sans', system-ui, sans-serif", '--ff-b': "'Public Sans', system-ui, sans-serif",
+        '--ff-d': "'Bricolage Grotesque', system-ui, sans-serif", '--ff-b': "'Bricolage Grotesque', system-ui, sans-serif",
         '--hero-bg': 'linear-gradient(150deg, #F1ECE2 0%, #E8E1D4 100%)'
       }
     },
@@ -38,7 +38,7 @@
         '--or-dim': 'rgba(212,175,55,.1)', '--or-line': 'rgba(212,175,55,.2)',
         '--ink': '#ECE8E0', '--slate': '#CFCAC2', '--stone': '#A8A39B', '--muted': '#8A8680',
         '--green': '#4ADE80', '--red': '#F87171', '--blue': '#60A5FA',
-        '--ff-d': "'Newsreader', Georgia, serif", '--ff-b': "'Public Sans', system-ui, sans-serif",
+        '--ff-d': "'El Messiri', Georgia, serif", '--ff-b': "'Bricolage Grotesque', system-ui, sans-serif",
         '--hero-bg': 'linear-gradient(150deg, #1C1B1F 0%, #242328 100%)'
       }
     }
