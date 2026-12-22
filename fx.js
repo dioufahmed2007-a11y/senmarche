@@ -49,6 +49,10 @@
     open: function (t) { noise(t, 0.12, 0.34, 0.14, 320, 1500, 0.6); },
     close: function (t) { noise(t, 0.08, 0.28, 0.12, 1300, 280, 0.6); },
     zoom: function (t) { noise(t, 0.06, 0.14, 0.06, 1600, 2800, 1.2); },
+    rideau: function (t) { noise(t, 0.1, 0.5, 0.15, 250, 1400, 0.6); osc('sine', 90, t + 0.03, 0.03, 0.32, 0.1, 60); },
+    balai: function (t) { noise(t, 0.06, 0.38, 0.12, 400, 3000, 0.9); },
+    souffle: function (t) { noise(t, 0.25, 0.6, 0.06, 700, 1800, 0.5); },
+    cloche: function (t) { bell(784, t, 1.2, 0.07); bell(1175, t + 0.14, 1.4, 0.05); },
     ok: function (t) { [523, 659, 784, 1047].forEach(function (f, i) { bell(f, t + i * 0.1, 0.7, 0.06); }); }
   };
   var last = {};
