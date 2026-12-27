@@ -246,11 +246,14 @@ body.sport .p-card{background:#241012!important}
 body.sport .p-card .p-action{color:#F5EEEC!important;border-color:#F5EEEC!important}
 .sec-phrase .t-h2{max-width:none!important;margin:0 auto!important}
 
-/* Sport : filtres en blocs et bouton rouge, différents de Maison */
-body.sport .cats-strip{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px!important;border:0!important;overflow:visible}
-body.sport .cats-strip .cat-chip{display:flex!important;justify-content:space-between;align-items:center;gap:8px;width:auto;padding:16px 14px!important;margin:0;background:#241012!important;border:0!important;border-left:5px solid var(--cc,#E0262F)!important;border-radius:4px!important;color:#F5EEEC!important;white-space:normal;text-align:left}
+/* Sport : filtres en texte, grands et soulignés, sans cartes ; rouge seulement en accent */
+body.sport .sec{--bg:#141214;--bg2:#19171A;--card:#1D1A1E;--card2:#262228;--border:#332E35;background:#141214!important}
+body.sport .sec :is(input,select,button.filter-pill:not(.subchips *)){background-color:#1D1A1E!important}
+body.sport .p-card{background:#1D1A1E!important}
+body.sport .cats-strip{gap:34px!important;border-bottom:1px solid #332E35}
+body.sport .cats-strip .cat-chip{display:flex!important;align-items:baseline;gap:8px;width:auto;margin:0 0 -1px;padding:13px 0!important;background:none!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;font-size:1.15rem;font-weight:700;color:#A9A2AB!important}
 body.sport .cats-strip .cat-chip .ic{display:none!important}
-body.sport .cats-strip .cat-chip :is(.l,small){color:inherit!important;margin:0}
-body.sport .cats-strip .cat-chip.active{background:var(--cc,#E0262F)!important}
-body.sport .cats-strip .cat-chip.active :is(.l,small){color:#fff!important}
+body.sport .cats-strip .cat-chip :is(.l,small){color:inherit!important}
+body.sport .cats-strip .cat-chip.active{color:#fff!important;border-bottom-color:#E0262F!important}
+body.sport .subchips .filter-pill{background:none!important;border-radius:0!important;margin-right:21px}
 body.sport .p-card .p-action{background:#D01F2E!important;color:#fff!important;border:0!important}

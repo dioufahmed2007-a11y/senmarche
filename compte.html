@@ -1028,6 +1028,19 @@ html[data-se-theme="light"] .side-nav{box-shadow:var(--cp-lift)}
 .leaflet-control-layers{height:auto!important;min-height:0!important;width:auto!important;padding:8px 12px!important}
 .leaflet-control-layers label{display:flex!important;gap:6px;align-items:center;margin:2px 0!important;min-height:0!important}
 .leaflet-control-layers input{width:auto!important;height:auto!important;min-height:0!important;margin:0!important}
+/* Espacements sur la suite de Fibonacci (13, 21, 34) et colonnes 1 pour 2,618 */
+#logged .acc-layout{grid-template-columns:minmax(300px,1fr) minmax(0,2.618fr);gap:34px}
+#logged .acc-side{display:flex;flex-direction:column;gap:13px}
+#logged .acc-side>*{margin:0!important;width:100%}
+#logged .acc-side>hr{display:none}
+#logged .user-head{padding:13px 21px!important;border:1px solid var(--bd2);border-radius:12px;background:var(--card)}
+#logged .side-nav{padding:13px;border:1px solid var(--bd2);border-radius:12px;background:var(--card);box-shadow:none}
+#logged .acc-card{padding:34px!important}
+#logged .acc-card>h2{margin-bottom:21px!important}
+#logged .cg-rules,#logged .cg-box{margin:21px 0 0}
+#logged .ad-layout{gap:21px}
+.leaflet-control-layers section,.leaflet-control-layers-list{padding:0!important;margin:0!important}
+@media(max-width:920px){#logged .acc-card{padding:21px!important}}
 @media(max-width:920px){#logged .acc-layout,.acc-layout{grid-template-columns:minmax(0,1fr)}#logged .cg-rules>div{grid-template-columns:1fr;gap:4px}}
 </style>
 </head>
