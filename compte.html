@@ -1011,7 +1011,26 @@ html[data-se-theme="light"] .side-nav{box-shadow:var(--cp-lift)}
 .leaflet-control-layers label{font:600 .8rem var(--m-body);color:var(--ink);margin:2px 0}
 </style>
 
-<link rel="stylesheet" href="nouveau-style.css"></head>
+<link rel="stylesheet" href="nouveau-style.css"><style>
+/* Compte : tout aligné, un seul cadre par rubrique */
+#logged .acc-layout,.acc-layout{grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+#logged .acc-card{background:var(--card)!important;border:1px solid var(--bd2)!important;border-radius:12px!important;padding:clamp(1.1rem,2.6vw,2rem)!important;box-shadow:none!important}
+#logged .acc-card>h2{border:0!important;padding:0!important;margin:0 0 1.2rem!important}
+#logged .acc-card>h2::after{display:none!important}
+#logged :is(.cg-panel,.stats-grid,.stat,.cg-box,.tier-progress,.cg-rules>div){box-shadow:none!important}
+#logged .cg-panel .stats-grid{grid-template-columns:1fr 1fr;border:0;border-radius:0;background:none}
+#logged .stats-grid .stat:first-child{grid-column:1/-1;border-bottom:1px solid var(--bd2);padding:26px 20px}
+#logged .stats-grid .stat:first-child .stat-v{font-size:clamp(2.6rem,5vw,3.8rem);color:var(--m-acc-bissap)}
+#logged .stats-grid .stat:nth-child(2){border-left:0}
+#logged .cg-rules{display:block;margin:1.2rem 0;border:1px solid var(--bd2);border-radius:12px}
+#logged .cg-rules>div{display:grid;grid-template-columns:110px 1fr;gap:12px;background:none;border:0;border-radius:0;padding:14px 18px}
+#logged .cg-rules>div+div{border-top:1px solid var(--bd2)}
+.leaflet-control-layers{height:auto!important;min-height:0!important;width:auto!important;padding:8px 12px!important}
+.leaflet-control-layers label{display:flex!important;gap:6px;align-items:center;margin:2px 0!important;min-height:0!important}
+.leaflet-control-layers input{width:auto!important;height:auto!important;min-height:0!important;margin:0!important}
+@media(max-width:920px){#logged .acc-layout,.acc-layout{grid-template-columns:minmax(0,1fr)}#logged .cg-rules>div{grid-template-columns:1fr;gap:4px}}
+</style>
+</head>
 <body>
 <nav class="nav" id="nav">
   <a href="index.html" class="nav-logo">Sen<span style="color:var(--m-acc-bissap,var(--or))">·</span>Marché</a>

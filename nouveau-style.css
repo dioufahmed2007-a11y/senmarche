@@ -245,3 +245,12 @@ body.sport .sec :is(input,select,button.filter-pill){background-color:#241012!im
 body.sport .p-card{background:#241012!important}
 body.sport .p-card .p-action{color:#F5EEEC!important;border-color:#F5EEEC!important}
 .sec-phrase .t-h2{max-width:none!important;margin:0 auto!important}
+
+/* Sport : filtres en blocs et bouton rouge, différents de Maison */
+body.sport .cats-strip{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px!important;border:0!important;overflow:visible}
+body.sport .cats-strip .cat-chip{display:flex!important;justify-content:space-between;align-items:center;gap:8px;width:auto;padding:16px 14px!important;margin:0;background:#241012!important;border:0!important;border-left:5px solid var(--cc,#E0262F)!important;border-radius:4px!important;color:#F5EEEC!important;white-space:normal;text-align:left}
+body.sport .cats-strip .cat-chip .ic{display:none!important}
+body.sport .cats-strip .cat-chip :is(.l,small){color:inherit!important;margin:0}
+body.sport .cats-strip .cat-chip.active{background:var(--cc,#E0262F)!important}
+body.sport .cats-strip .cat-chip.active :is(.l,small){color:#fff!important}
+body.sport .p-card .p-action{background:#D01F2E!important;color:#fff!important;border:0!important}
