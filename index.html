@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><script>try{var q=sessionStorage.getItem('se_rd'),c=navigator.connection||{},f=!(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||''));if(q){sessionStorage.removeItem('se_rd');if(f){var p=q.split('|');document.documentElement.insertAdjacentHTML('beforeend','<style>#se-rd{position:fixed;inset:0;z-index:99998;background:#1C1819;color:#F3EFEE;display:grid;place-items:center;overflow:hidden}#se-rd .t{font:700 clamp(30px,7vw,64px) "El Messiri",serif;opacity:0}</style><div id="se-rd" data-k="'+p[0].replace(/[^a-z]/g,'')+'"><span class="t">'+(p[1]||'').replace(/[<>&"]/g,'')+'</span></div>');setTimeout(function(){var e=document.getElementById('se-rd');e&&e.remove()},3500)}}}catch(e){}</script><script>try{var c2=navigator.connection||{};if(!sessionStorage.getItem('se_intro')&&!(matchMedia('(prefers-reduced-motion: reduce)').matches||c2.saveData||/2g|3g/.test(c2.effectiveType||''))){document.documentElement.insertAdjacentHTML('beforeend','<style>#se-ov{position:fixed;inset:0;z-index:99999;background:#1C1819}</style><div id="se-ov"></div>');setTimeout(function(){var e=document.getElementById('se-ov');e&&e.remove()},4500)}}catch(e){}</script>
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>SenMarché | Le monde dans votre panier</title>
@@ -417,28 +417,7 @@ body.se-home .hero-title{font-size:clamp(2.7rem,6.4vw,6.2rem)}
 </section>
 
 <!-- COMMENT ÇA MARCHE (safran) -->
-<section class="sec steps-sec">
-  <div class="m-wrap">
-    <div class="steps-head">
-      <div class="rv"><h2 class="t-h2">Trois étapes, zéro avance.</h2></div>
-      <div class="zone z-steps rv" id="z-steps"><span class="zmark" aria-hidden="true">1·2·3</span></div>
-    </div>
-    <div class="steps">
-      <div class="step rv">
-        <span class="step-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></span>
-        <span class="step-n" aria-hidden="true">1</span><span class="step-tag">Étape 1</span>
-        <h3>Vous choisissez</h3><p>Ajoutez vos articles au panier et validez la commande. Aucun paiement à cette étape.</p></div>
-      <div class="step rv">
-        <span class="step-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg></span>
-        <span class="step-n" aria-hidden="true">2</span><span class="step-tag">Étape 2</span>
-        <h3>On prépare</h3><p>On vérifie votre article avant l'envoi. Vous suivez l'avancement sur WhatsApp.</p></div>
-      <div class="step rv">
-        <span class="step-badge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="20" height="13" rx="2"/><circle cx="12" cy="12.5" r="2.5"/><path d="M6 6V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v1"/></svg></span>
-        <span class="step-n" aria-hidden="true">3</span><span class="step-tag">Étape 3</span>
-        <h3>Vous récupérez et payez</h3><p>Vous inspectez l'article au retrait, puis vous réglez en espèces, Wave ou Orange Money.</p></div>
-    </div>
-  </div>
-</section>
+<section class="sec"><div class="wrap"><p class="t-h2">Tu commandes sans rien avancer, tu paies à la récupération.</p></div></section>
 
 <!-- HISTOIRE (neutre) -->
 <section class="plain" style="padding-top:clamp(2rem,5vw,4rem)">
@@ -540,8 +519,7 @@ body.se-home .hero-title{font-size:clamp(2.7rem,6.4vw,6.2rem)}
 </a>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="images.js"></script>
-<script src="ouverture.js" defer></script><script src="fx.js" defer></script><script src="app.js"></script>
+<script src="images.js"></script><script src="fx.js" defer></script><script src="app.js"></script>
 <script>
 (async function(){
   if (typeof SE !== 'undefined' && SE.initSupabase) SE.initSupabase();

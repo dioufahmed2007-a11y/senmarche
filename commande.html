@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="fr">
-<head><script>try{var q=sessionStorage.getItem('se_rd'),c=navigator.connection||{},f=!(matchMedia('(prefers-reduced-motion: reduce)').matches||c.saveData||/2g|3g/.test(c.effectiveType||''));if(q){sessionStorage.removeItem('se_rd');if(f){var p=q.split('|');document.documentElement.insertAdjacentHTML('beforeend','<style>#se-rd{position:fixed;inset:0;z-index:99998;background:#1C1819;color:#F3EFEE;display:grid;place-items:center;overflow:hidden}#se-rd .t{font:700 clamp(30px,7vw,64px) "El Messiri",serif;opacity:0}</style><div id="se-rd" data-k="'+p[0].replace(/[^a-z]/g,'')+'"><span class="t">'+(p[1]||'').replace(/[<>&"]/g,'')+'</span></div>');setTimeout(function(){var e=document.getElementById('se-rd');e&&e.remove()},3500)}}}catch(e){}</script>
+<head>
 <script>document.documentElement.style.visibility="hidden";setTimeout(function(){document.documentElement.style.visibility="";},4000);</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1.0" />
@@ -314,8 +314,7 @@ body{--bd2:color-mix(in srgb,var(--ink) 14%,transparent)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="qrcode-generator.js"></script>
-<script src="ouverture.js" defer></script><script src="fx.js" defer></script><script src="app.js"></script>
+<script src="qrcode-generator.js"></script><script src="fx.js" defer></script><script src="app.js"></script>
 <script>
 const params = new URLSearchParams(window.location.search);
 const cmdId = params.get('id');

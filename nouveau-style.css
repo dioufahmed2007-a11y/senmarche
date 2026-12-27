@@ -222,3 +222,13 @@ body.sport .subchips .filter-pill{border-radius:10px!important}
 .sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem}
 .hero-tags span{border:0!important;padding:0!important;font-size:1.05rem!important}
 @media(min-width:900px){.cosm .hero-title{font-size:clamp(4rem,8vw,7.4rem)!important}.nav-links a{font-size:1rem!important}}
+
+/* Sobriété : fondu entre les pages, sans flou, coches ni effets */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.25s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+*,*::before,*::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.mkt-list li::before{content:''!important;width:6px!important;height:6px!important;margin-top:.55em;border-radius:50%!important;background:currentColor!important}
+[class*="card"],[class*="tile"],.zone,.mkt-block{border-radius:8px!important;box-shadow:none!important}
+a:not([class*="card"]):hover,button:hover{transform:none!important;box-shadow:none!important}
+#grid:empty::after{content:'Chargement des articles…';grid-column:1/-1;display:block;text-align:center;padding:2rem;opacity:.7}
