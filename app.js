@@ -82,10 +82,11 @@ SE.imgUrl = (url, w=800) => {
 /* Un article demande-t-il une taille ? (même règle que la page produit) */
 SE.needsSize = a => {
   if (!a) return false;
-  if (a.tailles || a.pointures) return true;
+  const liste = v => Array.isArray(v) ? v.length > 0 : String(v || '').replace(/[\[\]{}"',\s]/g, '') !== '';
+  if (liste(a.tailles) || liste(a.pointures)) return true;
   const n = ((a.categorie && a.categorie.nom) || '').toLowerCase();
   if (/voile|hijab|foulard|khimar|bonnet|sous-voile|[ée]charpe|[ée]pingle|broche|ceinture/i.test(a.nom || '')) return false;
-  return a.categorie_id === 1 || /mode|sport|feug|v[eê]tement|robe|jupe|pantalon|chemise|t-shirt|[ée]l[ée]gance|tendance|abaya/.test(n);
+  return /abaya|\brobe|jupe|pantalon|chemise|t-shirt|maillot|kimono|basket|chaussure|crampon/i.test(a.nom || '') || /mode|feug|v[eê]tement|abaya/.test(n);
 };
 
 /* ──────────────────────────────────────────────────────────────
@@ -706,8 +707,7 @@ SE.initCart = () => {
     if (!btn || btn.disabled) return;
     e.preventDefault();
     const ref = btn.dataset.cartAdd;
-    SE.Cart.add(ref);
-    if (SE.Track) SE.Track.addToCart(ref);
+    if (!e.seAdded) { e.seAdded = true; SE.Cart.add(ref); if (SE.Track) SE.Track.addToCart(ref); }
     btn.textContent = '✓ Dans le panier';
     btn.classList.add('added');
     SE.toast('Ajouté au panier');
@@ -1098,3 +1098,18 @@ SE.Onboarding = {
   /* Image introuvable : on retire l'icône cassée, la tuile de la carte reste propre */
   document.addEventListener('error',e=>{ const i=e.target; if(i&&i.tagName==='IMG'&&!i.dataset.broken){ i.dataset.broken='1'; i.style.visibility='hidden'; } },true);
 })();
+
+/* L'article s'envole vers le panier (pages sans animations.js) */
+document.addEventListener('click', e => {
+  if (window.SE_Anim) return;
+  const btn = e.target.closest('[data-cart-add]'); if (!btn) return;
+  const card = btn.closest('article, .p-card, .pcard'), cart = [...document.querySelectorAll('.nav-badge, a[href*="panier"], [aria-label*="anier"]')].find(x => x.getClientRects().length);
+  const src = card && card.querySelector('img, .p-ph, .p-image-wrap, .p-media'); if (!src || !cart || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const r = src.getBoundingClientRect(), c = cart.getBoundingClientRect(), f = src.cloneNode(true);
+  f.style.cssText += `;position:fixed;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px;margin:0;z-index:9998;pointer-events:none;overflow:hidden;border-radius:8px`;
+  document.body.appendChild(f);
+  const x = c.left + c.width / 2 - r.left - r.width / 2, y = c.top + c.height / 2 - r.top - r.height / 2;
+  f.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${x}px,${y}px) scale(.08)`, opacity: .2 }], { duration: 650, easing: 'cubic-bezier(.5,0,.3,1)' }).onfinish = () => {
+    f.remove(); cart.animate([{ transform: 'scale(1)' }, { transform: 'scale(1.35)' }, { transform: 'scale(1)' }], { duration: 300 });
+  };
+}, true);

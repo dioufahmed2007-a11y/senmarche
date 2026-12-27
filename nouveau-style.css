@@ -232,3 +232,16 @@ body.sport .subchips .filter-pill{border-radius:10px!important}
 [class*="card"],[class*="tile"],.zone,.mkt-block{border-radius:8px!important;box-shadow:none!important}
 a:not([class*="card"]):hover,button:hover{transform:none!important;box-shadow:none!important}
 #grid:empty::after{content:'Chargement des articles…';grid-column:1/-1;display:block;text-align:center;padding:2rem;opacity:.7}
+
+/* Onglet actif lisible, barre du haut opaque, moins de vide, Sport distinct de Maison */
+body .cat-chip.active .l,body .cat-chip.active small{color:var(--ink)!important;background:none!important}
+body .cat-chip.active .ic{background:var(--cc,var(--ink))!important;color:#fff}
+.nav,.site-nav,.topbar,nav.navbar{background:var(--bg)!important}
+.sec-phrase{padding:28px 0!important;text-align:center}
+.sec-phrase .t-h2{max-width:none;font-size:clamp(1.4rem,2.6vw,2.2rem)}
+body.sport .sec{--bg:#17090B;--bg2:#1F0D0F;--card:#241012;--card2:#2E1518;--ink:#F5EEEC;--stone:#BBA8A6;--border:#4A2428;background:#17090B!important;color:#F5EEEC}
+body.sport .sec :is(h2,h3,.p-name,.p-price,input,select,.filter-pill,#grid-count){color:#F5EEEC!important}
+body.sport .sec :is(input,select,button.filter-pill){background-color:#241012!important}
+body.sport .p-card{background:#241012!important}
+body.sport .p-card .p-action{color:#F5EEEC!important;border-color:#F5EEEC!important}
+.sec-phrase .t-h2{max-width:none!important;margin:0 auto!important}

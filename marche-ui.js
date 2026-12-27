@@ -99,7 +99,7 @@ window.MUI = (function () {
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-cart-add]'); if (!b) return;
       e.preventDefault(); e.stopPropagation();
-      cart.add(b.dataset.cartAdd);
+      if (!e.seAdded) { e.seAdded = true; cart.add(b.dataset.cartAdd); }
       const old = b.textContent; b.textContent = '✓'; setTimeout(() => { b.textContent = old; }, 1200);
     });
   }

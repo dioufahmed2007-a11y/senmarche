@@ -694,7 +694,7 @@ html{scroll-padding-top:116px}
   }
   function handleGridClick(e){
     const cartBtn = e.target.closest('[data-cart-add]'), viewBtn = e.target.closest('.p-action.view'), wishBtn = e.target.closest('.p-wish');
-    if (cartBtn){ e.preventDefault(); try{ SE.Cart.add(cartBtn.dataset.cartAdd); flyToCart(cartBtn); cartBtn.textContent = '✓ Ajouté'; setTimeout(() => { cartBtn.textContent = 'Ajouter au panier'; }, 2000); updateUI(); updateDrawer(); setTimeout(openDrawer, 400); }catch(err){ console.error(err); } }
+    if (cartBtn){ e.preventDefault(); try{ if(!e.seAdded){ e.seAdded = true; SE.Cart.add(cartBtn.dataset.cartAdd); } cartBtn.textContent = '✓ Ajouté'; setTimeout(() => { cartBtn.textContent = 'Ajouter au panier'; }, 2000); updateUI(); updateDrawer(); setTimeout(openDrawer, 400); }catch(err){ console.error(err); } }
     if (viewBtn){ e.preventDefault(); location.href = 'produit.html?ref=' + viewBtn.dataset.ref; }
     if (wishBtn){ e.preventDefault(); SE.Wishlist.toggle(wishBtn.dataset.ref); updateUI(); }
   }
