@@ -14,17 +14,17 @@
   const THEMES = {
     'clair': {
       label: 'Clair', desc: 'Blanc doux, énergie accessible', icon: '☀',
-      class: 'theme-clair', scheme: 'light', meta: '#F7F7F5',
-      preview: ['#F7F7F5', '#1A1A1A', '#E6E6E2'],
+      class: 'theme-clair', scheme: 'light', meta: '#ECEDE9',
+      preview: ['#ECEDE9', '#1A1A1A', '#DDDED8'],
       vars: {
-        '--bg': '#F7F7F5', '--bg2': '#EEEEEB', '--card': '#FFFFFF', '--card2': '#E6E6E2',
+        '--bg': '#ECEDE9', '--bg2': '#E4E5E0', '--card': '#F6F6F3', '--card2': '#DDDED8',
         '--border': 'rgba(30,20,10,.17)',
         '--or': '#1A1A1A', '--or2': '#333333', '--prix': '#8A6410',
         '--or-dim': 'rgba(30,20,10,.06)', '--or-line': 'rgba(30,20,10,.15)',
         '--ink': '#1E160C', '--slate': '#3F3020', '--stone': '#6C5B4B', '--muted': '#85735F',
         '--green': '#16A34A', '--red': '#DC2626', '--blue': '#2563EB',
         '--ff-d': "'Bricolage Grotesque', system-ui, sans-serif", '--ff-b': "'Bricolage Grotesque', system-ui, sans-serif",
-        '--hero-bg': 'linear-gradient(150deg, #F7F7F5 0%, #EEEEEB 100%)'
+        '--hero-bg': 'linear-gradient(150deg, #ECEDE9 0%, #E4E5E0 100%)'
       }
     },
     'sombre': {
