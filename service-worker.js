@@ -5,7 +5,7 @@
    - Cache-first pour les fonts et images
    ═══════════════════════════════════════════════════════════ */
 
-const CACHE_NAME = 'senmarche-v4-e';
+const CACHE_NAME = 'senmarche-v5';
 const STATIC_ASSETS = [
   '/',
   '/index.html',
@@ -19,7 +19,6 @@ const STATIC_ASSETS = [
   '/demande-speciale.html',
   '/a-propos.html',
   '/404.html',
-  '/styles.css',
   '/app.js',
   '/animations.js',
   '/logo.png',

@@ -1028,7 +1028,7 @@ body.sport .mkt-img.photos.one::after{display:none}
   const SOIN_WORDS = /(?!x)x/;
   function drawGrid(){
     const list = applyFilter(), on = st.f !== 'all' || st.pp || st.q.trim();
-    $('grid-count').textContent = ITEMS.length + ' produit' + (ITEMS.length > 1 ? 's' : '');
+    $('grid-count').textContent = ITEMS.length ? ITEMS.length + ' produit' + (ITEMS.length > 1 ? 's' : '') : '';
     const soinQ = st.q.trim() && SOIN_WORDS.test(norm(st.q));
     $('activeline').innerHTML = ITEMS.length ? `<span>${list.length} résultat${list.length > 1 ? 's' : ''}${st.f !== 'all' ? ' · ' + esc(zname(st.f)) : ''}${st.pp ? ' · petits prix' : ''}${soinQ ? '<span class="soin-note">Tu cherches un soin ? <a href="soins.html">Les crèmes et sérums sont dans Soins</a></span>' : ''}</span>${on ? '<button type="button" id="reset">Tout afficher</button>' : ''}` : '';
     const rs = $('reset'); if (rs) rs.addEventListener('click', () => { st.f = 'all'; st.sub = -1; st.pp = false; st.q = ''; st.sort = 'default'; drawAll(); });

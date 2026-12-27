@@ -1,5 +1,5 @@
 window.SE_IMAGES = {
-  hero:          'hero-boutique-crop.jpg',
+  hero:          'accueil-photo.jpg',
   tileMode:      'home-mode.jpg',
   tileMaison:    'tile-maison.jpg',
   tileFille:     'tile-fille.jpg',

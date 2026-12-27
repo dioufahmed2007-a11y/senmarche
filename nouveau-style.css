@@ -216,3 +216,9 @@ body.sport .subchips .filter-pill{border-radius:10px!important}
 .cat-chip,.filter-pill{background:none!important;border:0!important;border-radius:0!important;box-shadow:none!important;padding:10px 0!important;margin-bottom:-1px;color:var(--stone)!important;border-bottom:2px solid transparent!important;font-weight:600;white-space:nowrap}
 .cat-chip.active,.filter-pill.active{color:var(--ink)!important;border-bottom-color:var(--ink)!important;background:none!important}
 .filter-pill{margin-right:18px}
+
+/* Retouches de design : sans numéros, sans autocollants, menu lisible */
+.sh-n,.sticker{display:none!important}
+.sh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:.5rem 1rem}
+.hero-tags span{border:0!important;padding:0!important;font-size:1.05rem!important}
+@media(min-width:900px){.cosm .hero-title{font-size:clamp(4rem,8vw,7.4rem)!important}.nav-links a{font-size:1rem!important}}

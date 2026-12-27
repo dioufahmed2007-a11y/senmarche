@@ -338,8 +338,13 @@ body.se-home .cta-cat .cta-title{font-family:var(--m-display);font-weight:800;fo
 }
 @media(max-width:700px) and (prefers-reduced-motion:reduce){.ticker-track{height:auto}.ticker-track span{position:static;opacity:1;animation:none;justify-content:center;padding:.45rem 1rem!important}.ticker-track span:nth-child(n+2){display:none!important}}
 </style>
-<link rel="stylesheet" href="nouveau-style.css"></head>
+<link rel="stylesheet" href="nouveau-style.css"><style>
+body.se-home .hero-title{font-size:clamp(2.7rem,6.4vw,6.2rem)}
+@media(min-width:900px){.hero-title span{white-space:nowrap}.hero{grid-template-columns:1.5fr 1fr}}
+</style>
+</head>
 <body class="se-home">
+<script>document.body.classList.add('se-home')</script>
 
 <!-- NAV -->
 <nav class="nav" id="nav">
@@ -358,8 +363,7 @@ body.se-home .cta-cat .cta-title{font-family:var(--m-display);font-weight:800;fo
 <!-- HERO -->
 <header class="hero">
   <div class="hero-copy">
-    <p class="hero-eyebrow">Sen·Marché</p>
-    <h1 class="hero-title"><span>Le monde</span><span class="ht-s">dans votre</span><span>panier.</span></h1>
+    <h1 class="hero-title"><span>Le monde dans</span> <span class="ht-s">votre panier.</span></h1>
     <p class="hero-sub">Produits sélectionnés et vérifiés avant envoi. Récupération en point de retrait, paiement sur place.</p>
     <div class="hero-ctas">
       <a href="catalogue.html" class="b-m b-saf">Voir le catalogue</a>
