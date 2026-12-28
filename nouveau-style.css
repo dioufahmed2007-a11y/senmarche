@@ -302,3 +302,17 @@ body header.look:is(.look-sport,.look-mode) .hero-title,body header.look:is(.loo
 body header.look.look-mode .hero-title{font-size:clamp(3.4rem,8vw,8rem)!important}
 body header.look.look-mode .hero-title span.ht-2{font-size:.34em!important}
 body header.look.look-maison a[href^="#"],body header.look.look-maison button{background:#E5B567!important;color:#15110E!important}
+
+/* Maison : la photo occupe tout l'en-tête */
+body header.look.look-maison{min-height:clamp(520px,82vh,780px)!important;padding:55px 5%!important;justify-content:flex-end;isolation:isolate}
+body header.look.look-maison .collage{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;margin:0!important;z-index:-1}
+body header.look.look-maison .collage::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,9,8,.88) 0%,rgba(12,9,8,.55) 42%,rgba(12,9,8,0) 72%)}
+@media(max-width:800px){body header.look.look-maison{min-height:560px!important;padding:34px 21px!important}
+body header.look.look-maison .collage::after{background:linear-gradient(0deg,rgba(12,9,8,.92) 20%,rgba(12,9,8,.15) 75%)}}
+/* Sport : bande de photos alignée sur les produits */
+body.sport .sp-galerie .container{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+body.sport .sp-galerie img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;filter:grayscale(1) contrast(1.1)}
+@media(max-width:700px){body.sport .sp-galerie .container{grid-template-columns:repeat(2,1fr);gap:8px}}
+body.sport .sec .nores{background:#1D1A1E!important}
+body.sport .sec .nores :is(h3,p){color:#F5EEEC!important}
+body.sport .sec .nores a{color:#141214}
