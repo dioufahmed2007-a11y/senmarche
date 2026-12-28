@@ -257,3 +257,48 @@ body.sport .cats-strip .cat-chip :is(.l,small){color:inherit!important}
 body.sport .cats-strip .cat-chip.active{color:#fff!important;border-bottom-color:#E0262F!important}
 body.sport .subchips .filter-pill{background:none!important;border-radius:0!important;margin-right:21px}
 body.sport .p-card .p-action{background:#D01F2E!important;color:#fff!important;border:0!important}
+
+/* Ambiances par univers */
+.look{position:relative;overflow:hidden;min-height:600px!important;display:flex!important;flex-direction:column;justify-content:center;gap:21px;padding:34px 55% 34px 5%!important}
+.look>:is(.hero-s-bg,.hero-s-tint,.hero-s-shade,.sp-posters,[class*="deco"],[class*="art"],[class*="illu"],[class*="flor"],[class*="petal"],svg){display:none!important}
+.look::before,.look::after{display:none!important}
+.look>*:not(.collage){position:static!important;margin:0!important;max-width:100%}
+.look .hero-title{font-size:clamp(3rem,6vw,6.2rem)!important;line-height:.95!important}
+.look .hero-title span{display:block;white-space:normal!important}
+.look .hero-title .ht-2{font-size:.42em!important;line-height:1.15;margin-top:13px;-webkit-text-stroke:0!important}
+.look .collage{position:absolute;top:0;bottom:0;right:0;width:52%;display:grid;gap:8px}
+.look .collage img{width:100%;height:100%;object-fit:cover;min-height:0}
+/* Sport : collage noir et blanc, touche de rouge */
+.look-sport{background:#0C0B0D!important;color:#fff!important}
+.look-sport .collage{grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,1fr)}
+.look-sport .collage img{filter:grayscale(1) contrast(1.15)}
+.look-sport .hero-title{text-transform:uppercase;color:#fff!important}
+.look-sport .hero-title .ht-2{color:#E0262F!important}
+/* Fille : lumière chaude, bordeaux, sable et or */
+.look-fille{background:linear-gradient(115deg,#3A1F1C,#6B3A32)!important;color:#F6E3CB!important}
+.look-fille .hero-title,.look-fille .hero-title span,.look-fille .hero-tags span,.look-fille .hero-s-top *{color:#F6E3CB!important}
+.look-fille .collage{grid-template-columns:repeat(3,1fr);align-items:end;gap:13px;padding:55px 34px 0 0}
+.look-fille .collage img{height:80%;border-radius:999px 999px 0 0;filter:sepia(.28) saturate(1.05)}
+.look-fille .collage img:nth-child(2){height:96%}
+/* Mode : street, noir, grand */
+.look-mode{background:#111!important;color:#F2F0EA!important}
+.look-mode .hero-title{text-transform:uppercase;font-size:clamp(3.4rem,8vw,8rem)!important}
+.look-mode .hero-title span,.look-mode .hero-s-top *{color:#F2F0EA!important;-webkit-text-fill-color:currentColor!important}
+.look-mode .collage{grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr}
+.look-mode .collage img:first-child{grid-row:span 2}
+.look-mode .collage img{filter:grayscale(.7) contrast(1.1)}
+/* Maison : intérieur de nuit, lumière ambrée */
+.look-maison{background:#15110E!important;color:#F4E6D2!important}
+.look-maison .hero-title,.look-maison .hero-title span,.look-maison .hero-tags span,.look-maison .hero-s-top *{color:#F4E6D2!important}
+.look-maison .collage img{filter:saturate(1.1)}
+@media(max-width:800px){
+  .look{min-height:0!important;padding:0 21px 34px!important;justify-content:flex-start}
+  .look .collage{position:static;width:auto;height:300px;margin:0 -21px!important;flex:none}
+  .look-fille .collage{padding:21px 21px 0}
+}
+body header.look.look-maison{background:#15110E!important}
+body header.look.look-fille .hero-tags span{color:#F6E3CB!important}
+body header.look:is(.look-sport,.look-mode) .hero-title,body header.look:is(.look-sport,.look-mode) .hero-title span{text-transform:uppercase!important}
+body header.look.look-mode .hero-title{font-size:clamp(3.4rem,8vw,8rem)!important}
+body header.look.look-mode .hero-title span.ht-2{font-size:.34em!important}
+body header.look.look-maison a[href^="#"],body header.look.look-maison button{background:#E5B567!important;color:#15110E!important}

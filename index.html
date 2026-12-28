@@ -417,7 +417,6 @@ body.se-home .hero-title{font-size:clamp(2.7rem,6.4vw,6.2rem)}
 </section>
 
 <!-- COMMENT ÇA MARCHE (safran) -->
-<section class="sec sec-phrase"><div class="wrap"><p class="t-h2">Tu commandes sans rien avancer, tu paies à la récupération.</p></div></section>
 
 <!-- HISTOIRE (neutre) -->
 <section class="plain" style="padding-top:clamp(2rem,5vw,4rem)">
@@ -619,11 +618,6 @@ body.se-home .hero-title{font-size:clamp(2.7rem,6.4vw,6.2rem)}
 
   /* Témoignages */
   (function(){
-    const FALLBACK = [
-      {nom:'Fatou D.', note:5, texte:"Livraison rapide, colis bien protégé. La veste est exactement comme décrite.", commande:'Mode'},
-      {nom:'Moussa K.', note:5, texte:"Article reçu en parfait état. Le suivi WhatsApp est clair, on sait toujours où on en est.", commande:'Catalogue'},
-      {nom:'Aïssatou B.', note:4, texte:"Qualité supérieure à ce que j'imaginais pour le prix. Je reviendrai.", commande:'Maison'},
-    ];
     const stars = k => '★'.repeat(k) + '☆'.repeat(5-k);
     const cell = (t, i) => `<div class="temo-cell">
       <div class="temo-top"><span class="avatar c${i % 3}">${(t.nom || '?').trim().charAt(0).toUpperCase()}</span>
@@ -634,7 +628,7 @@ body.se-home .hero-title{font-size:clamp(2.7rem,6.4vw,6.2rem)}
     (async () => {
       try{ if (SE?.sb){ const { data, error } = await SE.sb.from('temoignages').select('nom,note,texte,commande').limit(6);
         if (!error && data && data.length){ strip.innerHTML = data.map(cell).join(''); return; } } }catch(e){}
-      strip.innerHTML = FALLBACK.map(cell).join('');
+      strip.closest('section').style.display = 'none';
     })();
   })();
 })();
