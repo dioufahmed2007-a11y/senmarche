@@ -316,3 +316,38 @@ body.sport .sp-galerie img{width:100%;aspect-ratio:3/4;object-fit:cover;border-r
 body.sport .sec .nores{background:#1D1A1E!important}
 body.sport .sec .nores :is(h3,p){color:#F5EEEC!important}
 body.sport .sec .nores a{color:#141214}
+
+/* Fille : photos nettes dans les arches */
+.look-fille .collage img{filter:none!important}
+/* Feug Jay : sobre, photo à droite, sans décor de fête foraine */
+body #panel-fj .fj-hero{background:#17161A!important;color:#F3F1EC!important;min-height:560px;display:flex;align-items:center;padding:55px 0}
+#panel-fj :is(.fj-awning,.fj-scallop,.fj-kick,.fj-chips,.fj-hangers,.pros-chips,.fj-band-k,.fj-step .n,.sh-n,.gico){display:none!important}
+#panel-fj .fj-inner{width:100%}
+#panel-fj .fj-inner>*{max-width:48%}
+#panel-fj .fj-title{font-size:clamp(3.6rem,9vw,7.5rem)!important;line-height:.95;color:#F3F1EC!important;margin:0 0 21px}
+#panel-fj .fj-title .out{color:#F2A900!important;-webkit-text-stroke:0!important;-webkit-text-fill-color:#F2A900!important}
+#panel-fj .fj-mean,#panel-fj .fj-mean i,#panel-fj .fj-lead{color:#F3F1EC!important;font-style:normal}
+#panel-fj .fj-mean{font-size:1.15rem;opacity:.75;margin-bottom:13px}
+#panel-fj .fj-ctas .fj-alt{color:#F3F1EC!important;border-color:#F3F1EC!important}
+#panel-fj .fj-photo{position:absolute;top:0;right:0;width:46%;height:100%;object-fit:cover}
+#panel-fj .fj-tagcard{transform:none!important;border-radius:8px}
+#panel-fj .fj-tagcard::before{display:none}
+#panel-fj .fj-steps{gap:34px}
+#panel-fj .fj-step{background:none;border:0;border-top:2px solid var(--ink);border-radius:0;padding:21px 0 0}
+#panel-fj :is(.pros-card,.gros-opt,.gros-form,.gros-wa){border-radius:8px!important;box-shadow:none!important;transform:none!important}
+@media(max-width:800px){body #panel-fj .fj-hero{display:block;padding:0 0 34px}
+#panel-fj .fj-photo{position:static;width:100%;height:320px;margin-bottom:21px}
+#panel-fj .fj-inner>*{max-width:100%}}
+#panel-fj .fj-photo{object-position:center top}
+/* Rien n'apparaît au défilement, pas d'icônes décoratives */
+.rv,.rv-ready .rv,.js .rv,.reveal{opacity:1!important;transform:none!important;animation:none!important;transition:none!important}
+.rico,.perks-icon,.sh-n{display:none!important}
+/* Sport : encadré et prix lisibles ; recherche entière sur téléphone */
+body.sport .sec div:has(>h3){background-color:#1D1A1E}
+body.sport .sec div:has(>h3) :is(h3,p){color:#F5EEEC!important}
+body.sport .sec div:has(>h3) a[href*="demande"]{background:#D01F2E!important;color:#fff!important;border-color:#D01F2E!important}
+body.sport .sec div:has(>h3) a[href*="wa.me"]{color:#F5EEEC!important;border-color:#F5EEEC!important}
+body.sport .p-card .p-price{color:#FF6B6B!important}
+@media(max-width:700px){body .sec input[type="search"],body .sec input[placeholder^="Rechercher"]{min-width:100%!important}
+body .sec :has(>input[placeholder^="Rechercher"]){flex-basis:100%;min-width:100%}}
+@media(max-width:700px){body .sec :has(>input[placeholder^="Rechercher"]){flex-wrap:wrap} body .sec :has(>:has(>input[placeholder^="Rechercher"])){flex-wrap:wrap;overflow:visible}}
