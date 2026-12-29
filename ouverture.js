@@ -1,11 +1,11 @@
 /* SenMarché : ouvertures. Une animation par destination, avec fondus et sons.
-   Rideau : seulement pour le lancement d'une collection. Balayage : Mode, Tendances, Tenues. Flou : Fille, Cosmétiques, Soins.
+   Rideau : seulement pour le lancement d'une collection. Balayage : Mode, Tendances, Tenues. Flou : Femme, Cosmétiques, Soins.
    Descente : Maison, Mon compte. Zoom : Sport. Lettres : Abayas. Cube : accueil, une fois par visite.
    Désactivées si connexion lente, économie de données ou « réduire les animations ». */
 (function () {
   var c = navigator.connection || {}, full = !(matchMedia('(prefers-reduced-motion: reduce)').matches || c.saveData || /2g|3g/.test(c.effectiveType || ''));
   var E = 'cubic-bezier(.22,.61,.36,1)';
-  var DEST = { collection: ['r', 'Collection'], mode: ['s', 'Mode'], tendances: ['s', 'Tendances'], tenues: ['s', 'Tenues'], fille: ['f', 'Fille'], cosmetiques: ['f', 'Cosmétiques'],
+  var DEST = { collection: ['r', 'Collection'], mode: ['s', 'Mode'], tendances: ['s', 'Tendances'], tenues: ['s', 'Tenues'], fille: ['f', 'Femme'], cosmetiques: ['f', 'Cosmétiques'],
     soins: ['f', 'Soins'], maison: ['d', 'Maison'], compte: ['d', 'Mon compte'], sport: ['z', 'Sport'], abayas: ['l', 'Abayas'] };
   var SND = { r: 'rideau', d: 'close', s: 'balai', f: 'souffle', z: 'zoom', l: 'fabric' };
   function snd(n) { try { if (window.SEFX) SEFX.play(n); } catch (e) {} }

@@ -351,3 +351,20 @@ body.sport .p-card .p-price{color:#FF6B6B!important}
 @media(max-width:700px){body .sec input[type="search"],body .sec input[placeholder^="Rechercher"]{min-width:100%!important}
 body .sec :has(>input[placeholder^="Rechercher"]){flex-basis:100%;min-width:100%}}
 @media(max-width:700px){body .sec :has(>input[placeholder^="Rechercher"]){flex-wrap:wrap} body .sec :has(>:has(>input[placeholder^="Rechercher"])){flex-wrap:wrap;overflow:visible}}
+
+/* Sport : les photos servent d'entrées vers les rayons */
+body.sport .sp-acts{display:grid;grid-template-columns:repeat(4,1fr);gap:13px}
+body.sport .sp-act{display:block;color:#F5EEEC;text-decoration:none}
+body.sport .sp-act img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;filter:grayscale(1) contrast(1.1);margin-bottom:13px}
+body.sport .sp-act b{display:block;font-size:1.15rem;border-left:0}
+body.sport .sp-act span{display:block;font-size:.9rem;opacity:.7;margin-top:4px}
+body.sport .sp-act:hover b,body.sport .sp-act:focus-visible b{color:#FF5A5F}
+@media(max-width:700px){body.sport .sp-acts{grid-template-columns:repeat(2,1fr);gap:21px 8px}}
+/* Fondu entre le texte et la photo */
+.mkt .mkt-img{-webkit-mask-image:linear-gradient(90deg,#000 62%,transparent);mask-image:linear-gradient(90deg,#000 62%,transparent)}
+.mkt.reverse .mkt-img{-webkit-mask-image:linear-gradient(270deg,#000 62%,transparent);mask-image:linear-gradient(270deg,#000 62%,transparent)}
+@media(max-width:800px){.mkt .mkt-img,.mkt.reverse .mkt-img{-webkit-mask-image:linear-gradient(180deg,#000 62%,transparent);mask-image:linear-gradient(180deg,#000 62%,transparent)}}
+/* Feug Jay : la tenue entière, sur le même gris que la photo */
+#panel-fj .fj-photo{object-fit:contain!important;object-position:center!important;background:#3F3F41;padding:21px 0;box-sizing:border-box}
+@media(max-width:800px){#panel-fj .fj-photo{height:420px}}
+.mkt .mkt-list li::before{background:#A31A40!important}

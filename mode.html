@@ -375,7 +375,7 @@ body.se-mode .p-badge.fj{background:var(--m-bissap);color:var(--m-on-bissap)}
 <nav class="nav" id="nav">
   <a href="index.html" class="nav-logo">Sen<span style="color:var(--m-acc-bissap)">·</span>Marché</a>
   <ul class="nav-links">
-    <li><a href="mode.html" class="active">Mode</a></li><li><a href="maison.html">Maison</a></li><li><a href="fille.html">Fille</a></li>
+    <li><a href="mode.html" class="active">Mode</a></li><li><a href="maison.html">Maison</a></li><li><a href="fille.html">Femme</a></li>
     <li><a href="sport.html">Sport</a></li><li><a href="catalogue.html">Catalogue</a></li><li><a href="collections.html">Collections</a></li>
   </ul>
   <div class="nav-right">
@@ -555,7 +555,7 @@ body.se-mode .p-badge.fj{background:var(--m-bissap);color:var(--m-on-bissap)}
       <p style="font-size:.84rem;color:var(--stone);line-height:1.65;max-width:240px;margin-bottom:1.25rem">Des articles sélectionnés et vérifiés, payés à la récupération.</p>
       <div class="pay-tags"><span class="pay-tag">Wave</span><span class="pay-tag">Orange Money</span><span class="pay-tag">Espèces</span></div>
     </div>
-    <nav class="footer-col"><h4>Univers</h4><ul><li><a href="mode.html">Mode</a></li><li><a href="fille.html">Fille</a></li><li><a href="sport.html">Sport</a></li><li><a href="maison.html">Maison</a></li><li><a href="catalogue.html">Catalogue</a></li></ul></nav>
+    <nav class="footer-col"><h4>Univers</h4><ul><li><a href="mode.html">Mode</a></li><li><a href="fille.html">Femme</a></li><li><a href="sport.html">Sport</a></li><li><a href="maison.html">Maison</a></li><li><a href="catalogue.html">Catalogue</a></li></ul></nav>
     <nav class="footer-col"><h4>Compte</h4><ul><li><a href="compte.html">Mon compte</a></li><li><a href="panier.html">Panier</a></li><li><a href="favoris.html">Favoris</a></li><li><a href="connexion.html">Connexion</a></li></ul></nav>
     <nav class="footer-col"><h4>Contact</h4><ul><li><a href="https://wa.me/221778038874" target="_blank" rel="noopener">WhatsApp</a></li><li><a href="a-propos.html">À propos</a></li><li><a href="demande-speciale.html">Demande spéciale</a></li><li><a href="cgv.html">CGV</a></li></ul></nav>
   </div>
@@ -824,7 +824,7 @@ body.se-mode .p-badge.fj{background:var(--m-bissap);color:var(--m-on-bissap)}
   let secondArts = [];
   const isNewArt = a => { const e = (a.etat || '').toLowerCase(); return !e || e.includes('neuf'); };
   /* Mode = seulement les habits. Tout le reste (cosmétiques, soins, maison…) n'apparaît pas ici.
-     Pour l'univers Fille : on garde uniquement ses vêtements (abayas, voiles, tendances…). */
+     Pour l'univers Femme : on garde uniquement ses vêtements (abayas, voiles, tendances…). */
   const EQUIP = /\bballons? (de|taille)|gants? (de )?(boxe|gardien|mma|combat)|haltere|kettlebell|yoga|protege|casque de|sac de frappe|punching|corde a sauter|gourde|bouteille|montre|\bvelos?\b|\bvtt\b|antivol|crampon|bandes? de boxe|serviette|frigo|refrigerateur|congelateur|machine a laver|climatiseur|ventilateur|aspirateur|bouilloire|mixeur|blender|casserole|poele|matelas|canape|\bvase\b|lampe/;
   const isHabit = a => {
     const n = (a.categorie && a.categorie.nom) || '';

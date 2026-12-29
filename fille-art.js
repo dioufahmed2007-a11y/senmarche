@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    SENMARCHÉ — fille-art.js
-   Illustrations vectorielles de la boutique Fille (aucune image à charger) :
+   Illustrations vectorielles de la boutique Femme (aucune image à charger) :
    hero (fenêtre en arche, bouquet, perles), une illustration par rayon, séparateur "fleuron".
    Pour mettre tes vraies photos : voir les fichiers fille-hero.jpg, cat-tenues.jpg, cat-soins.jpg, cat-cosmetiques.jpg
    ═══════════════════════════════════════════════════════════════ */

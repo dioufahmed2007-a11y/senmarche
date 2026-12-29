@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    SENMARCHÉ — boutique.js v2
-   Moteur commun des boutiques Fille (Tenues, Cosmétiques, Soins).
+   Moteur commun des boutiques Femme (Tenues, Cosmétiques, Soins).
    Chaque page = une fiche de réglages passée à Boutique.init({...}).
    Une boutique a deux vues :
      • la VITRINE (courte) : rayons, bons plans, coffrets comparés, indispensables
@@ -42,7 +42,7 @@ const initInner = function (cfg) {
   const items = () => ALL.filter(inPart);
 
   $('app').innerHTML =
-    '<section class="bh"><div class="pw"><div class="bc"><a href="fille.html">Fille</a><i>/</i><span>' + cfg.title + '</span></div>' +
+    '<section class="bh"><div class="pw"><div class="bc"><a href="fille.html">Femme</a><i>/</i><span>' + cfg.title + '</span></div>' +
     '<h1>' + cfg.title + ' ' + cfg.em + '</h1><p class="lead">' + cfg.lead + '</p>' +
     (parts ? '<div class="parts" id="parts"></div>' : '') +
     '<div class="hs"><input id="q" type="search" placeholder="' + E(cfg.placeholder || 'Chercher…') + '" autocomplete="off" aria-label="Chercher"></div></div></section>' +

@@ -1,6 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════
    SENMARCHÉ — fille.js
-   Tout l'univers Fille dans UNE seule page (fille.html) :
+   Tout l'univers Femme dans UNE seule page (fille.html) :
      fille.html            → l'accueil
      fille.html#tenues     → Tenues (Abayas & Voiles | Tendances)
      fille.html#cosmetiques→ Cosmétiques
@@ -143,9 +143,9 @@ function phare(a) {
   return '<div class="pf"><a class="im" href="' + link(a) + '"><img src="' + E(SE.imgUrl(a.photo_url, 800)) + '" alt="' + E(a.nom) + '"></a><div class="tx"><span class="tag" style="align-self:flex-start">Coup de cœur</span><h2>' + E(a.nom) + '</h2><div class="fp"><b>' + SE.fprix(price(a)) + '</b>' + (isDeal(a) ? '<s>' + SE.fprix(a.prix_min_fcfa) + '</s>' : '') + '</div>' + (left > 0 && left <= 5 ? '<span class="low">Plus que ' + left + ' en stock</span>' : '') + '<a class="btn-p on-plum" style="align-self:flex-start" href="' + link(a) + '">Je le veux</a></div></div>';
 }
 async function hub() {
-  document.title = 'Fille, SenMarché';
+  document.title = 'Femme, SenMarché';
   app.innerHTML =
-    '<section class="fh"><div class="fh-in"><div><span class="kick">Univers Fille</span><h1>Pour elle, avec douceur</h1><p class="lead">Tenues, soins et cosmétiques.</p>' +
+    '<section class="fh"><div class="fh-in"><div><span class="kick">Univers Femme</span><h1>Pour elle, avec douceur</h1><p class="lead">Tenues, soins et cosmétiques.</p>' +
     '<div class="fh-cta"><button class="btn-p on-plum" id="go-b">Découvrir</button><a class="btn-gl" href="#routine">Ma routine perso</a></div></div>' +
     '<div class="fh-art" id="hero-art"><img class="ph" src="fille-hero.jpg" alt="" onload="this.parentNode.classList.add(\'has-photo\')" onerror="this.remove()"></div></div></section>' +
     '<div class="pw"><section class="sec" id="boutiques">' + FL + '<h2>Nos boutiques</h2></section><div class="cats" id="cats"></div>' +
